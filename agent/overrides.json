@@ -1,1 +1,24 @@
-{}
+{
+ "micron technology|product development ai intern": {
+  "company": "Micron Technology",
+  "confidence": 93,
+  "jd_hash": "1aec227a747531f4",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a Bachelor's (rising Senior) or Master's degree in an engineering or AI related field.",
+   "grad": "Must be graduating no sooner than September 2027."
+  },
+  "read_at": 1796009074,
+  "tech": "AI/ML",
+  "title": "Product Development AI Intern",
+  "us": true,
+  "was": "needs review: grad"
+ }
+}
