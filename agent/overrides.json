@@ -1,4 +1,23 @@
 {
+ "bank of montreal|regulatory data analyst co op intern": {
+  "company": "Bank of Montreal",
+  "confidence": 85,
+  "jd_hash": "26e3b74256ddaf1e",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {},
+  "read_at": 1796057860,
+  "tech": "Data",
+  "title": "Regulatory Data Analyst Co-op Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "micron technology|product development ai intern": {
   "company": "Micron Technology",
   "confidence": 93,
