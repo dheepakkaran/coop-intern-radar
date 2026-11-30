@@ -18,6 +18,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "blacksmith|software engineering intern": {
+  "company": "Blacksmith",
+  "confidence": 92,
+  "jd_hash": "1e69f2d22dd3c6b2",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a degree in Computer Science, Engineering or a related field."
+  },
+  "read_at": 1796073136,
+  "tech": "Software",
+  "title": "Software Engineering Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "gusto|software engineer intern": {
   "company": "Gusto",
   "confidence": 93,
@@ -40,6 +61,28 @@
   "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: sponsorship"
+ },
+ "idaho national laboratory|digital twin development intern summer 2027": {
+  "company": "Idaho National Laboratory",
+  "confidence": 85,
+  "jd_hash": "356142dfe62c79f5",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "Authorization to work in the U.S. (including CPT and OPT)",
+   "degree": "Undergraduate freshman-senior, masters, or PhD student enrolled full time at an accredited college/university studying Computer Science, Data Science, Electrical or Nuclear Engineering, Applied Mathematics, or a closely related field"
+  },
+  "read_at": 1796073136,
+  "tech": "AI/ML",
+  "title": "Digital Twin Development Intern - Summer 2027",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "micron technology|product development ai intern": {
   "company": "Micron Technology",
@@ -128,5 +171,26 @@
   "title": "Data Science Leadership Development Program Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
+ },
+ "wex|software engineer intern": {
+  "company": "Wex",
+  "confidence": 85,
+  "jd_hash": "6f5119a5bb955df9",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ug_only",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "fails: degree",
+  "quotes": {
+   "degree": "Currently pursuing a Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related technical field."
+  },
+  "read_at": 1796073136,
+  "tech": "Software",
+  "title": "Software Engineer Intern",
+  "us": true,
+  "was": "match"
  }
 }
