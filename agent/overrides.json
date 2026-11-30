@@ -39,5 +39,27 @@
   "title": "Product Development AI Intern",
   "us": true,
   "was": "needs review: grad"
+ },
+ "sallie mae|analytics intern": {
+  "company": "Sallie Mae",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "This opportunity is intended for students who will complete their Bachelor's or Master's degree between December 2027 and June 2028 and are available for a full-time summer internship from June 2027 to August 2027.",
+   "grad": "This opportunity is intended for students who will complete their Bachelor's or Master's degree between December 2027 and June 2028 and are available for a full-time summer internship from June 2027 to August 2027."
+  },
+  "read_at": 1796059660,
+  "tech": "Data",
+  "title": "Analytics Intern",
+  "us": true,
+  "was": "unverified: no job description"
  }
 }
