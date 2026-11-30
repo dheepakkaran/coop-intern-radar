@@ -105,6 +105,48 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "kla|software quality engineering intern": {
+  "company": "KLA",
+  "confidence": 92,
+  "jd_hash": "903e8fa554fd8f58",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Students working towards a Master's Level Degree in Computer Science, Computer Engineering, Electrical Engineering or Information Technology."
+  },
+  "read_at": 1796080974,
+  "tech": "Software",
+  "title": "Software Quality Engineering Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "mariner finance|net developer intern": {
+  "company": "Mariner Finance",
+  "confidence": 90,
+  "jd_hash": "cb25a216a8220a62",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a post-secondary education program and pursuing a degree in Computer Science, Software Engineering, Information Technology, or a related field."
+  },
+  "read_at": 1796080974,
+  "tech": "Software",
+  "title": ".NET Developer Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "micron technology|product development ai intern": {
   "company": "Micron Technology",
   "confidence": 93,
