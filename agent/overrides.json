@@ -84,6 +84,27 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
+ "kla|engineering ai analytics for robotics intern": {
+  "company": "KLA",
+  "confidence": 92,
+  "jd_hash": "ac8c6a81a8680837",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a Bachelor's or Master's degree in Computer Science, Computer Engineering, Electrical Engineering, Robotics, Mechatronics Engineering, Data Science, or a related technical discipline."
+  },
+  "read_at": 1796074937,
+  "tech": "AI/ML",
+  "title": "Engineering AI Analytics for Robotics Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "micron technology|product development ai intern": {
   "company": "Micron Technology",
   "confidence": 93,
