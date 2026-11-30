@@ -18,8 +18,8 @@
   "us": true,
   "was": "needs review: degree"
  },
- "gusto inc|software engineer internship summer 2027": {
-  "company": "Gusto, Inc.",
+ "gusto|software engineer intern": {
+  "company": "Gusto",
   "confidence": 93,
   "jd_hash": "a676393395c914ae",
   "labels": {
@@ -35,9 +35,9 @@
    "grad": "Students pursuing a BS and/or MS degree in Computer Science, Software Engineering, or a related technical field with an expected graduation date between May 2028 and December 2028.",
    "sponsorship": "This role is not available for sponsorship."
   },
-  "read_at": 1796065060,
+  "read_at": 1796066861,
   "tech": "Software",
-  "title": "Software Engineer Internship (Summer 2027)",
+  "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: sponsorship"
  },
@@ -62,6 +62,29 @@
   "title": "Product Development AI Intern",
   "us": true,
   "was": "needs review: grad"
+ },
+ "protiviti|dallas internal audit and financial advisory intern 2027": {
+  "company": "Protiviti",
+  "confidence": 85,
+  "jd_hash": "bd5a433a306ebf02",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "not an AI/ML, Data or Software role",
+  "quotes": {
+   "degree": "Degree: Bachelor's or Master's degree in a relevant discipline (e.g., Accounting, Computer Science, Data Science, Engineering, Finance, Information Systems, Information Technology, Management Information Systems or related fields)",
+   "grad": "Graduation Status: Must be currently enrolled in a degree program and expected to graduate within 12 months after completion of the internship",
+   "sponsorship": "Visa Status: All applicants applying for U.S. job openings need authorization to work in the United States for Protiviti without sponsorship now or in the future"
+  },
+  "read_at": 1796066861,
+  "tech": null,
+  "title": "Dallas Internal Audit and Financial Advisory Intern - 2027",
+  "us": true,
+  "was": "match"
  },
  "sallie mae|analytics intern": {
   "company": "Sallie Mae",
