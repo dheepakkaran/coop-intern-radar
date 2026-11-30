@@ -61,5 +61,26 @@
   "title": "Analytics Intern",
   "us": true,
   "was": "unverified: no job description"
+ },
+ "travelers|data science leadership development program intern": {
+  "company": "Travelers",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing or obtained a Master's or PhD level degree."
+  },
+  "read_at": 1796061460,
+  "tech": "Data",
+  "title": "Data Science Leadership Development Program Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  }
 }
