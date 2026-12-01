@@ -1,4 +1,26 @@
 {
+ "amazon development center u s inc b02|quality assurance engineer summer us 2027": {
+  "company": "Amazon Development Center U.S., Inc. - B02",
+  "confidence": 85,
+  "jd_hash": "5db0dcd4d110443f",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Are enrolled in or have completed a Bachelor's degree in computer science, computer engineering, or related field",
+   "grad": "Applicants should have a minimum of one quarter/semester/trimester remaining in their studies after their internship concludes."
+  },
+  "read_at": 1796169001,
+  "tech": "Software",
+  "title": "Quality Assurance Engineer, Summer US 2027",
+  "us": true,
+  "was": "fails: degree"
+ },
  "amazon|software developer engineer intern": {
   "company": "Amazon",
   "confidence": 88,
@@ -106,28 +128,6 @@
  "genworth financial|software engineering intern": {
   "company": "Genworth Financial",
   "confidence": 92,
-  "jd_hash": "eb14a6cd8ed413e0",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "sponsors"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a degree in Computer Science, Software Engineering, or related field.",
-   "sponsorship": "This role is eligible for employment visa sponsorship."
-  },
-  "read_at": 1796148997,
-  "tech": "Software",
-  "title": "Software Engineering Intern",
-  "us": true,
-  "was": "needs review: sponsorship, degree"
- },
- "genworth|software engineering intern": {
-  "company": "Genworth",
-  "confidence": 88,
   "jd_hash": "eb14a6cd8ed413e0",
   "labels": {
    "citizenship": "not_required",
@@ -431,6 +431,27 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "shamrock foods company|data analytics engineer intern": {
+  "company": "Shamrock Foods Company",
+  "confidence": 90,
+  "jd_hash": "5c8b5ce90f47c1c8",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "1+ year(s) educational experience and currently pursuing a degree from an accredited college or university with a focus on Data/Business Analytics, Data Science, Information Systems Management, or related field"
+  },
+  "read_at": 1796169001,
+  "tech": "Data",
+  "title": "Data Analytics Engineer Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "simons foundation|hpc benchmarking intern": {
   "company": "Simons Foundation",
   "confidence": 92,
@@ -449,6 +470,27 @@
   "read_at": 1796167201,
   "tech": "Software",
   "title": "HPC Benchmarking Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "synopsys|technical engineering intern": {
+  "company": "Synopsys",
+  "confidence": 95,
+  "jd_hash": "d9efea4f43c29050",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Educational background : Currently pursuing a Master's degree in Computer Engineering, Electrical Engineering, Computer Science, Artificial Intelligence, Machine Learning, Data Science, or a related technical field"
+  },
+  "read_at": 1796169001,
+  "tech": "AI/ML",
+  "title": "Technical-Engineering Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
@@ -491,6 +533,28 @@
   "read_at": 1796061460,
   "tech": "Data",
   "title": "Data Science Leadership Development Program Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "vanguard|investment management fintech strategies imfs internship": {
+  "company": "Vanguard",
+  "confidence": 93,
+  "jd_hash": "638ce23d8be35362",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "sponsors"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "An undergraduate degree in a quantitative discipline and currently pursuing a master's degree.",
+   "sponsorship": "Vanguard is offering visa sponsorship for this position."
+  },
+  "read_at": 1796169001,
+  "tech": "AI/ML",
+  "title": "Investment Management Fintech Strategies (IMFS) Internship",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
