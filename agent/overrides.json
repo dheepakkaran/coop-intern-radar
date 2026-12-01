@@ -256,6 +256,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "opensesame|ai internship summer 2027": {
+  "company": "OpenSesame",
+  "confidence": 85,
+  "jd_hash": "ad9835ee1839b565",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Eligibility and location: Must be a current student enrolled in a college/university program or have graduated within the past 12 months (undergraduate, postgraduate, or associate programs accepted)."
+  },
+  "read_at": 1796167201,
+  "tech": "AI/ML",
+  "title": "AI Internship - Summer 2027",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "protiviti|dallas internal audit and financial advisory intern 2027": {
   "company": "Protiviti",
   "confidence": 85,
@@ -409,6 +430,48 @@
   "title": "Analytics Intern",
   "us": true,
   "was": "unverified: no job description"
+ },
+ "simons foundation|hpc benchmarking intern": {
+  "company": "Simons Foundation",
+  "confidence": 92,
+  "jd_hash": "d97bfc06402f96a3",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled B.S. or M.S. in computer science, engineering or related technical discipline."
+  },
+  "read_at": 1796167201,
+  "tech": "Software",
+  "title": "HPC Benchmarking Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "tencent|data science intern": {
+  "company": "Tencent",
+  "confidence": 90,
+  "jd_hash": "edeb454720a1975e",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "A master's degree or PHD in computer science, machine learning, or math/statistics, relevant internship experience is a plus"
+  },
+  "read_at": 1796167201,
+  "tech": "Data",
+  "title": "Data Science Intern",
+  "us": true,
+  "was": "needs review: degree"
  },
  "travelers|data science leadership development program intern": {
   "company": "Travelers",
