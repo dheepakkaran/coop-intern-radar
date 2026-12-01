@@ -39,7 +39,7 @@
   "us": true,
   "was": "needs review: degree"
  },
- "blacksmith|software engineering intern": {
+ "blacksmith|software engineer intern": {
   "company": "Blacksmith",
   "confidence": 92,
   "jd_hash": "1e69f2d22dd3c6b2",
@@ -52,11 +52,11 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a degree in Computer Science, Engineering or a related field."
+   "degree": "- Currently pursuing a degree in Computer Science, Engineering or a related field."
   },
-  "read_at": 1796073136,
+  "read_at": 1796086375,
   "tech": "Software",
-  "title": "Software Engineering Intern",
+  "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: degree"
  },
@@ -256,26 +256,5 @@
   "title": "Data Science Leadership Development Program Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
- },
- "wex|software engineer intern": {
-  "company": "Wex",
-  "confidence": 85,
-  "jd_hash": "6f5119a5bb955df9",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ug_only",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "fails: degree",
-  "quotes": {
-   "degree": "Currently pursuing a Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related technical field."
-  },
-  "read_at": 1796073136,
-  "tech": "Software",
-  "title": "Software Engineer Intern",
-  "us": true,
-  "was": "match"
  }
 }
