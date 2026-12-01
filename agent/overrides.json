@@ -60,6 +60,93 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "daycos|software engineer intern": {
+  "company": "Daycos",
+  "confidence": 90,
+  "jd_hash": "96fbf6a32801b668",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a degree, certificate, or technical training in Computer Science, Software Engineering, Information Technology, or a related field, or demonstrating equivalent self-directed learning."
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Engineer Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "galaxy|2027 data center finance intern nyc": {
+  "company": "Galaxy",
+  "confidence": 92,
+  "jd_hash": "394db67b568460fd",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "not an AI/ML, Data or Software role",
+  "quotes": {
+   "degree": "Undergraduate or master's students graduating between December 2027 and June 2028",
+   "grad": "Undergraduate or master's students graduating between December 2027 and June 2028"
+  },
+  "read_at": 1796148997,
+  "tech": null,
+  "title": "2027 Data Center Finance Intern - NYC",
+  "us": true,
+  "was": "match"
+ },
+ "genworth financial|software engineering intern": {
+  "company": "Genworth Financial",
+  "confidence": 92,
+  "jd_hash": "eb14a6cd8ed413e0",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "sponsors"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Software Engineering, or related field.",
+   "sponsorship": "This role is eligible for employment visa sponsorship."
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Engineering Intern",
+  "us": true,
+  "was": "needs review: sponsorship, degree"
+ },
+ "genworth|software engineering intern": {
+  "company": "Genworth",
+  "confidence": 88,
+  "jd_hash": "eb14a6cd8ed413e0",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "sponsors"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Software Engineering, or related field.",
+   "sponsorship": "This role is eligible for employment visa sponsorship."
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Engineering Intern",
+  "us": true,
+  "was": "needs review: sponsorship, degree"
+ },
  "gusto|software engineer intern": {
   "company": "Gusto",
   "confidence": 93,
@@ -192,6 +279,115 @@
   "us": true,
   "was": "match"
  },
+ "racetrac|software developer intern": {
+  "company": "RaceTrac",
+  "confidence": 88,
+  "jd_hash": "30e1a16bf47a38f7",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Current enrollment in a college or university majoring in Computer Science, Software Engineering, Information Technology, or a related field."
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Developer Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "robinhood|enterprise risk management intern summer 2027": {
+  "company": "Robinhood",
+  "confidence": 85,
+  "jd_hash": "53203562e0796f29",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "not an AI/ML, Data or Software role",
+  "quotes": {
+   "degree": "Currently enrolled in a full-time master's program in Business, Economics, Data Analytics, Data Science, or a related field, with an expected graduation date in Winter 2027 or Spring 2028",
+   "grad": "Currently enrolled in a full-time master's program in Business, Economics, Data Analytics, Data Science, or a related field, with an expected graduation date in Winter 2027 or Spring 2028"
+  },
+  "read_at": 1796148997,
+  "tech": null,
+  "title": "Enterprise Risk Management Intern (Summer 2027)",
+  "us": true,
+  "was": "match"
+ },
+ "robinhood|software engineer intern ios": {
+  "company": "Robinhood",
+  "confidence": 92,
+  "jd_hash": "a0f60efa1ebdb4bf",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028",
+   "grad": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028"
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Engineer Intern - iOS",
+  "us": true,
+  "was": "needs review: degree, grad"
+ },
+ "robinhood|software engineering intern ios": {
+  "company": "Robinhood",
+  "confidence": 92,
+  "jd_hash": "a0f60efa1ebdb4bf",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028",
+   "grad": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028"
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Engineering Intern, iOS",
+  "us": true,
+  "was": "needs review: degree, grad"
+ },
+ "robinhood|software engineering intern ios summer 2027": {
+  "company": "Robinhood",
+  "confidence": 92,
+  "jd_hash": "a0f60efa1ebdb4bf",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028",
+   "grad": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028"
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Engineering Intern, iOS (Summer 2027)",
+  "us": true,
+  "was": "needs review: degree, grad"
+ },
  "sallie mae|analytics intern": {
   "company": "Sallie Mae",
   "confidence": 88,
@@ -234,6 +430,27 @@
   "title": "Data Science Leadership Development Program Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
+ },
+ "west bend insurance|it intern it software engineer": {
+  "company": "West Bend Insurance",
+  "confidence": 85,
+  "jd_hash": "87a8a345d1232396",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Students enrolled in a Computer Science, Engineering, or IT related program who have strong critical thinking skills and love solving problems should consider joining our team!"
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "IT Intern - IT Software Engineer",
+  "us": true,
+  "was": "needs review: degree"
  },
  "zebra technologies|product management intern gen ai": {
   "company": "Zebra Technologies",
