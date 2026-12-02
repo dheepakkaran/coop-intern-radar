@@ -252,29 +252,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "keysight technologies|applied ai intern rag agents": {
-  "company": "Keysight Technologies",
-  "confidence": 85,
-  "jd_hash": "87c4aedd9c0280ce",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a BS or MS in Computer Science, Computer Engineering, Electrical Engineering or a related field.",
-   "grad": "Candidates must be enrolled in an accredited college or university as of September 2027.",
-   "sponsorship": "Visa Sponsorship is not available for this position."
-  },
-  "read_at": 1796084575,
-  "tech": "AI/ML",
-  "title": "Applied AI Intern - RAG & Agents",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
  "opensesame|ai intern": {
   "company": "OpenSesame",
   "confidence": 85,
