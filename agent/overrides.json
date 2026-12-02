@@ -126,27 +126,6 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "daycos|software engineer intern": {
-  "company": "Daycos",
-  "confidence": 90,
-  "jd_hash": "96fbf6a32801b668",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a degree, certificate, or technical training in Computer Science, Software Engineering, Information Technology, or a related field, or demonstrating equivalent self-directed learning."
-  },
-  "read_at": 1796148997,
-  "tech": "Software",
-  "title": "Software Engineer Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "first premier bank|software development intern": {
   "company": "First PREMIER Bank",
   "confidence": 88,
