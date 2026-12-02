@@ -63,6 +63,27 @@
   "us": false,
   "was": "match"
  },
+ "asml|virtual training simulation engineering intern virtual training development": {
+  "company": "ASML",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a bachelor's degree or master's degree in Computer Science, Software Engineering, Game Development, Extended Reality (XR), Simulation Engineering, Instructional Design, or a related technical field."
+  },
+  "read_at": 1796172622,
+  "tech": "Software",
+  "title": "Virtual Training Simulation Engineering Intern - Virtual Training Development",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "breeze airways|data science intern": {
   "company": "Breeze Airways",
   "confidence": 92,
@@ -105,6 +126,25 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "formlabs|business systems engineer intern": {
+  "company": "Formlabs",
+  "confidence": 85,
+  "jd_hash": "8625735b8adfa307",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {},
+  "read_at": 1796172622,
+  "tech": "Software",
+  "title": "Business Systems Engineer Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "galaxy|2027 data center finance intern nyc": {
   "company": "Galaxy",
   "confidence": 92,
@@ -126,28 +166,6 @@
   "title": "2027 Data Center Finance Intern - NYC",
   "us": true,
   "was": "match"
- },
- "genworth financial|software engineering intern": {
-  "company": "Genworth Financial",
-  "confidence": 92,
-  "jd_hash": "eb14a6cd8ed413e0",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "sponsors"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a degree in Computer Science, Software Engineering, or related field.",
-   "sponsorship": "This role is eligible for employment visa sponsorship."
-  },
-  "read_at": 1796148997,
-  "tech": "Software",
-  "title": "Software Engineering Intern",
-  "us": true,
-  "was": "needs review: sponsorship, degree"
  },
  "gusto|software engineer intern": {
   "company": "Gusto",
@@ -171,6 +189,48 @@
   "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: sponsorship"
+ },
+ "intuitive|ai solutions engineering intern global operations": {
+  "company": "Intuitive",
+  "confidence": 88,
+  "jd_hash": "8768bd8baefddc4f",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Current enrollment in a Computer Science, Data Science, Engineering, Operations Research, Information Systems, or related degree-seeking program at the Bachelor's or Master's level."
+  },
+  "read_at": 1796172622,
+  "tech": "AI/ML",
+  "title": "AI Solutions Engineering Intern, Global Operations",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "intuitive|data science analytics engineering intern": {
+  "company": "Intuitive",
+  "confidence": 92,
+  "jd_hash": "8768bd8baefddc4f",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Current enrollment in a Computer Science, Data Science, Engineering, Operations Research, Information Systems, or related degree-seeking program at the Bachelor's or Master's level."
+  },
+  "read_at": 1796172622,
+  "tech": "Data",
+  "title": "Data Science & Analytics Engineering Intern",
+  "us": true,
+  "was": "needs review: degree"
  },
  "keysight technologies|applied ai intern rag agents": {
   "company": "Keysight Technologies",
@@ -390,6 +450,29 @@
   "us": true,
   "was": "needs review: degree, grad"
  },
+ "s p global|summer intern index design": {
+  "company": "S&P Global",
+  "confidence": 90,
+  "jd_hash": "fb1bd574f92f0461",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "rejected",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "fails: cpt",
+  "quotes": {
+   "cpt": "This role is limited to persons with indefinite right to work in the United States.",
+   "degree": "Pursuing an undergraduate or graduate degree with graduation no later than 2028, preferably in Finance, Economics, Computer Science, Engineering, or another quantitative field.",
+   "grad": "Pursuing an undergraduate or graduate degree with graduation no later than 2028, preferably in Finance, Economics, Computer Science, Engineering, or another quantitative field."
+  },
+  "read_at": 1796172622,
+  "tech": "Software",
+  "title": "Summer Intern - Index Design",
+  "us": true,
+  "was": "match"
+ },
  "shamrock foods company|data analytics engineer intern": {
   "company": "Shamrock Foods Company",
   "confidence": 90,
@@ -453,9 +536,9 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
- "vanguard|investment management fintech strategies imfs internship": {
+ "vanguard|investment management fintech strategies intern": {
   "company": "Vanguard",
-  "confidence": 93,
+  "confidence": 92,
   "jd_hash": "638ce23d8be35362",
   "labels": {
    "citizenship": "not_required",
@@ -469,9 +552,28 @@
    "degree": "An undergraduate degree in a quantitative discipline and currently pursuing a master's degree.",
    "sponsorship": "Vanguard is offering visa sponsorship for this position."
   },
-  "read_at": 1796169001,
+  "read_at": 1796172622,
   "tech": "AI/ML",
-  "title": "Investment Management Fintech Strategies (IMFS) Internship",
+  "title": "Investment Management Fintech Strategies Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "wayve|intern": {
+  "company": "Wayve",
+  "confidence": 88,
+  "jd_hash": "8c0cc3bc102c8e5b",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {},
+  "read_at": 1796172622,
+  "tech": "AI/ML",
+  "title": "Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
