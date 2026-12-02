@@ -297,6 +297,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "opensesame|ai intern": {
+  "company": "OpenSesame",
+  "confidence": 85,
+  "jd_hash": "ad9835ee1839b565",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Eligibility and location: Must be a current student enrolled in a college/university program or have graduated within the past 12 months (undergraduate, postgraduate, or associate programs accepted)."
+  },
+  "read_at": 1796182757,
+  "tech": "AI/ML",
+  "title": "AI Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "opensesame|ai internship summer 2027": {
   "company": "OpenSesame",
   "confidence": 85,
