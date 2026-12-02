@@ -210,29 +210,6 @@
   "us": true,
   "was": "needs review: sponsorship, degree"
  },
- "gusto|software engineer intern": {
-  "company": "Gusto",
-  "confidence": 93,
-  "jd_hash": "a676393395c914ae",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Students pursuing a BS and/or MS degree in Computer Science, Software Engineering, or a related technical field with an expected graduation date between May 2028 and December 2028.",
-   "grad": "Students pursuing a BS and/or MS degree in Computer Science, Software Engineering, or a related technical field with an expected graduation date between May 2028 and December 2028.",
-   "sponsorship": "This role is not available for sponsorship."
-  },
-  "read_at": 1796066861,
-  "tech": "Software",
-  "title": "Software Engineer Intern",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
  "intuitive surgical|ai solutions engineer intern global operations": {
   "company": "Intuitive Surgical",
   "confidence": 92,
