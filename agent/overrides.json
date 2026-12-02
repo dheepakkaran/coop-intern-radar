@@ -147,6 +147,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "first premier bank|software development intern": {
+  "company": "First PREMIER Bank",
+  "confidence": 88,
+  "jd_hash": "57df81ec5c16e772",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Skills and Qualifications Applicant should be enrolled in or pursuing higher education"
+  },
+  "read_at": 1796228067,
+  "tech": "Software",
+  "title": "Software Development Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "formlabs|business systems engineer intern": {
   "company": "Formlabs",
   "confidence": 85,
@@ -191,6 +212,28 @@
  "genworth financial|software engineering intern": {
   "company": "Genworth Financial",
   "confidence": 92,
+  "jd_hash": "eb14a6cd8ed413e0",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "sponsors"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Software Engineering, or related field.",
+   "sponsorship": "This role is eligible for employment visa sponsorship."
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Engineering Intern",
+  "us": true,
+  "was": "needs review: sponsorship, degree"
+ },
+ "genworth|software engineering intern": {
+  "company": "Genworth",
+  "confidence": 88,
   "jd_hash": "eb14a6cd8ed413e0",
   "labels": {
    "citizenship": "not_required",
@@ -577,25 +620,6 @@
   "title": "Business Intelligence Intern",
   "us": true,
   "was": "needs review: degree"
- },
- "wayve|intern": {
-  "company": "Wayve",
-  "confidence": 88,
-  "jd_hash": "8c0cc3bc102c8e5b",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "unclear",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {},
-  "read_at": 1796172622,
-  "tech": "AI/ML",
-  "title": "Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
  },
  "west bend insurance|it intern it software engineer": {
   "company": "West Bend Insurance",
