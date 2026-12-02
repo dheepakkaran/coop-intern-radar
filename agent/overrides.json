@@ -188,6 +188,28 @@
   "us": true,
   "was": "match"
  },
+ "genworth financial|software engineering intern": {
+  "company": "Genworth Financial",
+  "confidence": 92,
+  "jd_hash": "eb14a6cd8ed413e0",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "sponsors"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Software Engineering, or related field.",
+   "sponsorship": "This role is eligible for employment visa sponsorship."
+  },
+  "read_at": 1796148997,
+  "tech": "Software",
+  "title": "Software Engineering Intern",
+  "us": true,
+  "was": "needs review: sponsorship, degree"
+ },
  "gusto|software engineer intern": {
   "company": "Gusto",
   "confidence": 93,
