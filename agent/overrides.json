@@ -276,27 +276,6 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "kla|software quality engineering intern": {
-  "company": "KLA",
-  "confidence": 92,
-  "jd_hash": "903e8fa554fd8f58",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Students working towards a Master's Level Degree in Computer Science, Computer Engineering, Electrical Engineering or Information Technology."
-  },
-  "read_at": 1796080974,
-  "tech": "Software",
-  "title": "Software Quality Engineering Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "opensesame|ai intern": {
   "company": "OpenSesame",
   "confidence": 85,
@@ -338,29 +317,6 @@
   "title": "AI Internship - Summer 2027",
   "us": true,
   "was": "needs review: degree"
- },
- "protiviti|dallas internal audit and financial advisory intern 2027": {
-  "company": "Protiviti",
-  "confidence": 85,
-  "jd_hash": "bd5a433a306ebf02",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {
-   "degree": "Degree: Bachelor's or Master's degree in a relevant discipline (e.g., Accounting, Computer Science, Data Science, Engineering, Finance, Information Systems, Information Technology, Management Information Systems or related fields)",
-   "grad": "Graduation Status: Must be currently enrolled in a degree program and expected to graduate within 12 months after completion of the internship",
-   "sponsorship": "Visa Status: All applicants applying for U.S. job openings need authorization to work in the United States for Protiviti without sponsorship now or in the future"
-  },
-  "read_at": 1796066861,
-  "tech": null,
-  "title": "Dallas Internal Audit and Financial Advisory Intern - 2027",
-  "us": true,
-  "was": "match"
  },
  "racetrac|enterprise analytics intern": {
   "company": "RaceTrac",
@@ -578,6 +534,27 @@
   "title": "Investment Management Fintech Strategies Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
+ },
+ "vibrantz technologies|business intelligence intern": {
+  "company": "Vibrantz Technologies",
+  "confidence": 90,
+  "jd_hash": "4b117022a52bf47b",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Information Systems, Data Analytics, Engineering, or a related field, or equivalent self-directed learning and project work."
+  },
+  "read_at": 1796217268,
+  "tech": "Data",
+  "title": "Business Intelligence Intern",
+  "us": true,
+  "was": "needs review: degree"
  },
  "wayve|intern": {
   "company": "Wayve",
