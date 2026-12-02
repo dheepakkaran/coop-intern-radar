@@ -8,11 +8,32 @@
 
   const marks = store.get("radar.marks", {}); // url -> "applied" | "skip" | "save"
   const st = Object.assign(
-    { view: "match", win: 1, kind: "all", fields: [], places: [], term: "", q: "", hideDone: true, cc: false },
+    { board: "all", mine: false, repost: false, win: 1, kind: "all", fields: [], places: [], term: "", q: "", hideDone: true, cc: false },
     store.get("radar.filters", {})
   );
+  delete st.view;   // pre-2026-12-02 "My matches / All / Reposted" tabs are now the My checks + Reposted toggles
   if (![1, 2].includes(st.win)) st.win = 1;
-  if (!["match", "all", "repost"].includes(st.view)) st.view = "match";
+  // job-board tabs: each role goes under the board behind its apply link (lists-only roles included)
+  const BOARDS = [
+    ["all", "All boards", null, "Every board below. Tick <b>My checks</b> to keep only roles that pass all four checks."],
+    ["gh", "Greenhouse", /(^|\.)greenhouse\.io$/, "<b>Free public API</b> (boards-api.greenhouse.io) · polled directly every 30 min · exact posting time"],
+    ["ashby", "Ashby", /(^|\.)ashbyhq\.com$/, "<b>Free public API</b> (api.ashbyhq.com posting API) · polled directly every 30 min · exact posting time"],
+    ["lever", "Lever", /(^|\.)lever\.co$/, "<b>Free public API</b> (api.lever.co/v0/postings) · polled directly every 30 min · exact posting time"],
+    ["sr", "SmartRecruiters", /(^|\.)smartrecruiters\.com$/, "<b>Free public API</b> (api.smartrecruiters.com) · polled directly · exact posting time"],
+    ["workable", "Workable", /(^|\.)workable\.com$/, "<b>Free public API</b> (apply.workable.com) · roles come in through the lists for now, boards not polled directly yet"],
+    ["wd", "Workday", /(^|\.)myworkday(jobs|site)\.com$/, "<b>No official API</b>: the careers page's own JSON (/wday/cxs/…) · polled directly · dates by day only (\"Posted 3 Days Ago\")"],
+    ["oracle", "Oracle Cloud", /(^|\.)oraclecloud\.com$/, "Oracle Cloud careers JSON · polled directly, newest first"],
+    ["big", "Amazon · Google · Apple", /(^|\.)(amazon\.jobs|google\.com|apple\.com)$/, "The companies' own career sites · polled directly"],
+    ["other", "Other boards", null, "iCIMS, UltiPro, company sites and more · through the lists only; the description is read from the apply page"],
+  ];
+  const boardOf = (j) => {
+    if (j._board) return j._board;
+    let host = "";
+    try { host = new URL(j.url).hostname.toLowerCase(); } catch { /* bad URL */ }
+    const hit = BOARDS.find(([, , rx]) => rx && rx.test(host));
+    return (j._board = hit ? hit[0] : "other");
+  };
+  if (!BOARDS.some(([k]) => k === st.board)) st.board = "all";
   st.fields = st.fields || [];
   st.places = st.places || [];
   let data = { meta: null, jobs: [] };
@@ -199,8 +220,8 @@
   const ccDone = (j) => j.by === "agent" || j.checked === true;
   function visible(j, now) {
     // fresh jobs only in My matches / All; a job that was posted earlier and only showed up again lives in "Reposted"
-    if ((st.view === "repost") !== !!j.reposted) return false;
-    if (st.view !== "all" && j.match === false) return false;
+    if (!sameView(j)) return false;
+    if (st.board !== "all" && boardOf(j) !== st.board) return false;
     if (j.posted < now - st.win * 86400) return false;
     if (st.kind !== "all" && j.kind !== st.kind) return false;
     if (st.fields.length && !st.fields.includes(j.field)) return false;
@@ -215,11 +236,15 @@
     return true;
   }
 
+  // My checks = only roles that pass all four checks; Reposted only = roles first posted before the window
+  function sameView(j) { return st.repost === !!j.reposted && (!st.mine || j.match !== false); }
+
   let fieldsFor = null;
   function buildFields() {  // field chips for the jobs of the current view only
-    if (fieldsFor === st.view) return;
-    fieldsFor = st.view;
-    const pool = data.jobs.filter((j) => (st.view === "repost") === !!j.reposted && (st.view === "all" || j.match !== false));
+    const key = `${st.board}|${st.mine}|${st.repost}`;
+    if (fieldsFor === key) return;
+    fieldsFor = key;
+    const pool = data.jobs.filter((j) => sameView(j) && (st.board === "all" || boardOf(j) === st.board));
     const fields = [...new Set(pool.map((j) => j.field))]
       .sort((x, y) => (TECH.indexOf(x) + 1 || 9) - (TECH.indexOf(y) + 1 || 9) || x.localeCompare(y));
     st.fields = st.fields.filter((f) => fields.includes(f));
@@ -227,9 +252,27 @@
     chips($("fields"), "fields");
   }
 
+  function buildBoards(now) {  // tab counts follow every filter except the board itself
+    const board = st.board;
+    st.board = "all";
+    const pool = data.jobs.filter((j) => visible(j, now));
+    st.board = board;
+    const n = (k) => (k === "all" ? pool.length : pool.filter((j) => boardOf(j) === k).length);
+    $("board").innerHTML = BOARDS.map(([k, label]) => {
+      const c = n(k);
+      return `<button data-v="${k}" role="tab" class="${c ? "" : "empty"}" aria-selected="${k === board}">${esc(label)}<span>${c}</span></button>`;
+    }).join("");
+    $("board").querySelectorAll("button").forEach((b) => {
+      b.classList.toggle("on", b.dataset.v === board);
+      b.onclick = () => { st.board = b.dataset.v; save(); render(); };
+    });
+    $("boardnote").innerHTML = (BOARDS.find(([k]) => k === board) || BOARDS[0])[3];
+  }
+
   function render() {
     buildFields();
     const now = Date.now() / 1000;
+    buildBoards(now);
     const list = data.jobs.filter((j) => visible(j, now));
     $("jobs").innerHTML = list.map(row).join("");
     $("empty").hidden = list.length > 0;
@@ -290,9 +333,6 @@
     $("k48").textContent = matches.length;
     $("kcc").innerHTML = matches.length ? `${verified}<small>of ${matches.length}</small>` : "–";
     $("kall").textContent = freshJobs.length;
-    $("vmatch").textContent = matches.length;
-    $("vall").textContent = freshJobs.length;
-    $("vrepost").textContent = d.jobs.filter((j) => j.reposted && j.match !== false).length;
 
     const tech = freshJobs.filter((j) => j.why_not !== NOT_TECH).length;
     $("funnel").innerHTML = [[freshJobs.length, "US co-ops & internships"], [tech, "tech roles"],
@@ -326,10 +366,11 @@
     if (!terms.includes(st.term)) { st.term = ""; save(); }   // a saved term no job has today would empty the list
     $("term").value = st.term;
 
-    seg($("view"), "view", String);
     seg($("win"), "win", Number);
     seg($("kind"), "kind", String);
     chips($("places"), "places");
+    toggle("mineOnly", "mine");
+    toggle("repostOnly", "repost");
     toggle("ccOnly", "cc");
     toggle("hideDone", "hideDone");
     $("q").value = st.q;

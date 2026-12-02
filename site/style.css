@@ -244,3 +244,11 @@ details[open] summary::before { content: "– "; }
 .kind.repost { background: var(--warn-bg, rgb(217 119 6 / .12)); color: var(--warn, #b45309); }
 .kind.nodate { background: transparent; color: var(--muted); border: 1px dashed var(--line2); }
 .health.dead b { color: var(--warn); }
+
+/* job-board tabs (2026-12-02) */
+.tabs.boards { overflow-x: auto; scrollbar-width: thin; gap: 20px; }
+.tabs.boards button { white-space: nowrap; flex: none; }
+.tabs.boards button.empty { opacity: .45; }
+.boardnote { margin: 10px 0 0; font-size: 13px; color: var(--muted); min-height: 1.2em; }
+.boardnote b { color: var(--fg); font-weight: 600; }
+.toggle.mine { color: var(--fg); font-weight: 600; }

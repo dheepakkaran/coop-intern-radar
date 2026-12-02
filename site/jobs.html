@@ -30,11 +30,8 @@
     <ol class="funnel" id="funnel" aria-label="How the list is narrowed"></ol>
   </section>
 
-  <div class="tabs" id="view" role="tablist" aria-label="View">
-    <button data-v="match" role="tab">My matches<span id="vmatch"></span></button>
-    <button data-v="all" role="tab">All co-op &amp; intern<span id="vall"></span></button>
-    <button data-v="repost" role="tab" title="Matches that showed up again in the window but were first posted earlier">Reposted<span id="vrepost"></span></button>
-  </div>
+  <div class="tabs boards" id="board" role="tablist" aria-label="Job board"></div>
+  <p class="boardnote" id="boardnote"></p>
 
   <section class="toolbar" aria-label="Filters">
     <div class="row">
@@ -54,6 +51,8 @@
       <div class="chips" id="places" aria-label="Location"><button data-v="Boston/MA">Boston / MA</button><button data-v="Remote">Remote</button></div>
       <select id="term" aria-label="Term"><option value="">Any term</option></select>
       <span class="grow"></span>
+      <label class="toggle mine" title="Only roles that pass all four checks: US, tech, work authorization (F-1 / CPT), education (master's, May 2028)"><input type="checkbox" id="mineOnly"><span></span>My checks</label>
+      <label class="toggle" title="Roles that showed up again in the window but were first posted earlier"><input type="checkbox" id="repostOnly"><span></span>Reposted only</label>
       <label class="toggle"><input type="checkbox" id="ccOnly"><span></span>Claude Code verified</label>
       <label class="toggle"><input type="checkbox" id="hideDone"><span></span>Hide applied &amp; skipped</label>
     </div>
@@ -107,7 +106,7 @@
       <summary>Sources &amp; status</summary>
       <p id="health" class="health"></p>
       <p id="dead" class="health dead" hidden></p>
-      <p class="health">Lists: <a href="https://github.com/SimplifyJobs/Summer2027-Internships">SimplifyJobs</a>, <a href="https://github.com/vanshb03/Summer2027-Internships">vanshb03</a> (every 30 min). Company boards: Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Oracle Cloud, plus Amazon, Google and Apple (every 30 min for active boards, ~3 h for quiet ones). Save / Applied / Skip stay in this browser. <a href="https://github.com/dheepakkaran/coop-intern-radar">Code</a></p>
+      <p class="health">Lists: <a href="https://github.com/SimplifyJobs/Summer2027-Internships">SimplifyJobs</a>, <a href="https://github.com/vanshb03/Summer2027-Internships">vanshb03</a> (every 30 min). Company boards: Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Oracle Cloud, plus Amazon, Google and Apple (every 30 min for active boards, ~3 h for quiet ones). The tabs group roles by the job board behind each apply link; Workable, iCIMS and other boards come in through the lists. Save / Applied / Skip stay in this browser. <a href="https://github.com/dheepakkaran/coop-intern-radar">Code</a></p>
     </details>
   </footer>
 </div>
