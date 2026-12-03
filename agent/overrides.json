@@ -21,6 +21,27 @@
   "us": true,
   "was": "fails: degree"
  },
+ "bloomberg industry group|engineer intern ai enablement": {
+  "company": "Bloomberg Industry Group",
+  "confidence": 88,
+  "jd_hash": "5343a3733556f246",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Machine Learning, Sciences, Maths, or related field."
+  },
+  "read_at": 1796262342,
+  "tech": "AI/ML",
+  "title": "Engineer Intern - AI Enablement",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "diamond foundry|front end engineering team intern": {
   "company": "Diamond Foundry",
   "confidence": 90,
@@ -210,6 +231,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "kla|computer vision algorithm engineering intern": {
+  "company": "KLA",
+  "confidence": 94,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a Master's or Ph.D. degree in Computer Science, Electrical Engineering, Robotics, or a related field with a strong focus on computer vision or image processing."
+  },
+  "read_at": 1796262342,
+  "tech": "AI/ML",
+  "title": "Computer Vision / Algorithm Engineering Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "m t bank|technology intern": {
   "company": "M&T Bank",
   "confidence": 88,
@@ -250,6 +292,27 @@
   "title": "Research Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
+ },
+ "national laboratory of the rockies|graduate intern power system protection study for ibrs and data centers": {
+  "company": "National Laboratory of the Rockies",
+  "confidence": 85,
+  "jd_hash": "2a2d558a1559cc33",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "not an AI/ML, Data or Software role",
+  "quotes": {
+   "degree": "Graduate: Must be enrolled as a full-time student in a master's degree program from an accredited institution."
+  },
+  "read_at": 1796262342,
+  "tech": null,
+  "title": "Graduate Intern - Power System Protection Study for IBRs and Data Centers",
+  "us": true,
+  "was": "match"
  },
  "opensesame|ai intern": {
   "company": "OpenSesame",
@@ -293,9 +356,9 @@
   "us": true,
   "was": "needs review: degree"
  },
- "podium|software engineering intern": {
+ "podium|software engineer intern": {
   "company": "Podium",
-  "confidence": 88,
+  "confidence": 92,
   "jd_hash": "65ad1a4eb08e75ec",
   "labels": {
    "citizenship": "not_required",
@@ -309,9 +372,9 @@
    "degree": "Student in Computer Science, Software Engineering, or related degree, graduating in December 2027 or May/December 2028",
    "grad": "Student in Computer Science, Software Engineering, or related degree, graduating in December 2027 or May/December 2028"
   },
-  "read_at": 1796254866,
+  "read_at": 1796262342,
   "tech": "Software",
-  "title": "Software Engineering Intern",
+  "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: degree, grad"
  },
