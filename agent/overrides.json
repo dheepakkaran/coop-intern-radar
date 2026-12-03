@@ -481,6 +481,30 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "visa|associate cybersecurity engineer intern 2027 ashburn va": {
+  "company": "Visa",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a Bachelor's or Master's Degree in Computer Science, Computer Engineering, Computer Information Systems/Management Information Systems (CIS/MIS), Cybersecurity, Business, or a related field.",
+   "grad": "Graduating December 2027 \u2013 August 2028.",
+   "sponsorship": "Visa will not sponsor applicants for work visas in connection with this position.",
+   "tech": "As an Associate Cybersecurity Engineer Intern, you'll work alongside experienced security and technology professionals to help protect Visa's global technology ecosystem and gain hands-on experience addressing real-world cybersecurity challenges."
+  },
+  "read_at": 1796327002,
+  "tech": "Software",
+  "title": "Associate Cybersecurity Engineer, Intern - 2027 Ashburn VA",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "w r berkley|data science intern": {
   "company": "W.R. Berkley",
   "confidence": 93,
