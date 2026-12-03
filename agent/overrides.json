@@ -1,25 +1,4 @@
 {
- "adobe|product manager intern adobe com ai acquisition growth": {
-  "company": "Adobe",
-  "confidence": 85,
-  "jd_hash": "78eedb4b76f8a15c",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {
-   "degree": "Enrollment in a graduate program with an anticipated graduation date post-internship preferred, particularly an MBA or equivalent experience in Management (MiM)."
-  },
-  "read_at": 1796170801,
-  "tech": null,
-  "title": "Product Manager Intern - Adobe.com - AI Acquisition Growth",
-  "us": true,
-  "was": "match"
- },
  "amazon development center u s inc b02|quality assurance engineer summer us 2027": {
   "company": "Amazon Development Center U.S., Inc. - B02",
   "confidence": 85,
@@ -42,10 +21,10 @@
   "us": true,
   "was": "fails: degree"
  },
- "asml|operational efficiency engineer intern": {
-  "company": "ASML",
-  "confidence": 94,
-  "jd_hash": null,
+ "diamond foundry|front end engineering team intern": {
+  "company": "Diamond Foundry",
+  "confidence": 90,
+  "jd_hash": "f10d42c039d44049",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -53,57 +32,15 @@
    "grad": "not_stated",
    "sponsorship": "silent"
   },
-  "now": "match",
+  "now": "not an AI/ML, Data or Software role",
   "quotes": {
-   "degree": "Currently enrolled in a Bachelor's or Master's degree program in Computer Science, Computer Engineering, Data Science, Electrical Engineering, or a related technical major."
+   "degree": "Currently enrolled in a Bachelor's or Master's degree program in Chemical Engineering, Materials Science, or a related discipline."
   },
-  "read_at": 1796180957,
-  "tech": "Software",
-  "title": "Operational Efficiency Engineer Intern",
+  "read_at": 1796258476,
+  "tech": null,
+  "title": "Front End Engineering Team Intern",
   "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
- "asml|virtual training simulation engineering intern virtual training development": {
-  "company": "ASML",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a bachelor's degree or master's degree in Computer Science, Software Engineering, Game Development, Extended Reality (XR), Simulation Engineering, Instructional Design, or a related technical field."
-  },
-  "read_at": 1796172622,
-  "tech": "Software",
-  "title": "Virtual Training Simulation Engineering Intern - Virtual Training Development",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
- "breeze airways|data science intern": {
-  "company": "Breeze Airways",
-  "confidence": 92,
-  "jd_hash": "2b28043da6ee3ea7",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a Bachelor's or Master's degree in Data Science, Computer Science, Statistics, Mathematics, Engineering, or a related field from an ABET-accredited university"
-  },
-  "read_at": 1796170801,
-  "tech": "Data",
-  "title": "Data Science Intern",
-  "us": true,
-  "was": "needs review: sponsorship"
+  "was": "match"
  },
  "first premier bank|software development intern": {
   "company": "First PREMIER Bank",
@@ -188,49 +125,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "genworth|software engineering intern": {
-  "company": "Genworth",
-  "confidence": 88,
-  "jd_hash": "eb14a6cd8ed413e0",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "sponsors"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a degree in Computer Science, Software Engineering, or related field.",
-   "sponsorship": "This role is eligible for employment visa sponsorship."
-  },
-  "read_at": 1796148997,
-  "tech": "Software",
-  "title": "Software Engineering Intern",
-  "us": true,
-  "was": "needs review: sponsorship, degree"
- },
- "gofundme|machine learning engineer intern summer 2027": {
-  "company": "GoFundMe",
-  "confidence": 88,
-  "jd_hash": "7f843c2712a6e4fb",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "This opportunity is open to Masters or PhD students entering their final year of study."
-  },
-  "read_at": 1796256676,
-  "tech": "AI/ML",
-  "title": "Machine Learning Engineer Intern, Summer 2027",
-  "us": true,
-  "was": "needs review: degree"
- },
  "granite construction|people analytics intern data engineering": {
   "company": "Granite Construction",
   "confidence": 92,
@@ -251,6 +145,28 @@
   "title": "People Analytics Intern - Data Engineering",
   "us": true,
   "was": "unverified: no job description"
+ },
+ "hyundai motor company|ux prototype intern": {
+  "company": "Hyundai Motor Company",
+  "confidence": 85,
+  "jd_hash": "279026dd52e49c48",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a bachelor's or master's degree in computer science, game development, software engineering, or a related field.",
+   "sponsorship": "This position is not eligible for employment-based immigration sponsorship."
+  },
+  "read_at": 1796258476,
+  "tech": "Software",
+  "title": "UX Prototype Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "intuitive surgical|ai solutions engineer intern global operations": {
   "company": "Intuitive Surgical",
@@ -313,6 +229,25 @@
   "read_at": 1796256676,
   "tech": "Software",
   "title": "Technology Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "mubit|research intern": {
+  "company": "Mubit",
+  "confidence": 93,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {},
+  "read_at": 1796258476,
+  "tech": "AI/ML",
+  "title": "Research Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
@@ -379,27 +314,6 @@
   "title": "Software Engineering Intern",
   "us": true,
   "was": "needs review: degree, grad"
- },
- "racetrac|enterprise analytics intern": {
-  "company": "RaceTrac",
-  "confidence": 85,
-  "jd_hash": "89530735e6ca020c",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Current enrollment in a college or university with a major that aligns with the department"
-  },
-  "read_at": 1796152597,
-  "tech": "Data",
-  "title": "Enterprise Analytics Intern",
-  "us": true,
-  "was": "needs review: degree"
  },
  "robinhood|enterprise risk management intern summer 2027": {
   "company": "Robinhood",
@@ -489,29 +403,6 @@
   "us": true,
   "was": "needs review: degree, grad"
  },
- "s p global|summer intern index design": {
-  "company": "S&P Global",
-  "confidence": 90,
-  "jd_hash": "fb1bd574f92f0461",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "rejected",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "fails: cpt",
-  "quotes": {
-   "cpt": "This role is limited to persons with indefinite right to work in the United States.",
-   "degree": "Pursuing an undergraduate or graduate degree with graduation no later than 2028, preferably in Finance, Economics, Computer Science, Engineering, or another quantitative field.",
-   "grad": "Pursuing an undergraduate or graduate degree with graduation no later than 2028, preferably in Finance, Economics, Computer Science, Engineering, or another quantitative field."
-  },
-  "read_at": 1796172622,
-  "tech": "Software",
-  "title": "Summer Intern - Index Design",
-  "us": true,
-  "was": "match"
- },
  "shamrock foods company|data analytics engineer intern": {
   "company": "Shamrock Foods Company",
   "confidence": 90,
@@ -530,6 +421,27 @@
   "read_at": 1796169001,
   "tech": "Data",
   "title": "Data Analytics Engineer Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "shamrock foods company|data science intern workforce intelligence": {
+  "company": "Shamrock Foods Company",
+  "confidence": 85,
+  "jd_hash": "73cbd6adbe7067ef",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "1+ year(s) educational experience and currently pursuing a degree from an accredited college or university with a focus on Data Science, Computer Science, Data/Business Analytics, Mathematics, Statistics, or related field"
+  },
+  "read_at": 1796258476,
+  "tech": "Data",
+  "title": "Data Science Intern - Workforce Intelligence",
   "us": true,
   "was": "needs review: degree"
  },
@@ -575,28 +487,6 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
- "vanguard|investment management fintech strategies intern": {
-  "company": "Vanguard",
-  "confidence": 92,
-  "jd_hash": "638ce23d8be35362",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "sponsors"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "An undergraduate degree in a quantitative discipline and currently pursuing a master's degree.",
-   "sponsorship": "Vanguard is offering visa sponsorship for this position."
-  },
-  "read_at": 1796172622,
-  "tech": "AI/ML",
-  "title": "Investment Management Fintech Strategies Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
  "vibrantz technologies|business intelligence intern": {
   "company": "Vibrantz Technologies",
   "confidence": 90,
@@ -639,26 +529,5 @@
   "title": "Data Science Intern",
   "us": true,
   "was": "needs review: sponsorship"
- },
- "west bend insurance|it intern it software engineer": {
-  "company": "West Bend Insurance",
-  "confidence": 85,
-  "jd_hash": "87a8a345d1232396",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Students enrolled in a Computer Science, Engineering, or IT related program who have strong critical thinking skills and love solving problems should consider joining our team!"
-  },
-  "read_at": 1796148997,
-  "tech": "Software",
-  "title": "IT Intern - IT Software Engineer",
-  "us": true,
-  "was": "needs review: degree"
  }
 }
