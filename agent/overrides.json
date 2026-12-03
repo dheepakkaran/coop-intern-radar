@@ -1,26 +1,4 @@
 {
- "amazon development center u s inc b02|quality assurance engineer summer us 2027": {
-  "company": "Amazon Development Center U.S., Inc. - B02",
-  "confidence": 85,
-  "jd_hash": "5db0dcd4d110443f",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Are enrolled in or have completed a Bachelor's degree in computer science, computer engineering, or related field",
-   "grad": "Applicants should have a minimum of one quarter/semester/trimester remaining in their studies after their internship concludes."
-  },
-  "read_at": 1796169001,
-  "tech": "Software",
-  "title": "Quality Assurance Engineer, Summer US 2027",
-  "us": true,
-  "was": "fails: degree"
- },
  "analysis group|data science intern": {
   "company": "Analysis Group",
   "confidence": 88,
@@ -169,9 +147,9 @@
   "us": true,
   "was": "needs review: degree"
  },
- "granite construction|people analytics intern data engineering": {
-  "company": "Granite Construction",
-  "confidence": 92,
+ "genentech|summer intern ai for drug discovery": {
+  "company": "Genentech",
+  "confidence": 94,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
@@ -182,11 +160,11 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing, or completed within the past 12 months, a bachelor's or master's degree in Computer Science, Data Science, Information Systems or a related field."
+   "degree": "Must be pursuing a Master's Degree (enrolled student)."
   },
-  "read_at": 1796256676,
-  "tech": "Data",
-  "title": "People Analytics Intern - Data Engineering",
+  "read_at": 1796316586,
+  "tech": "AI/ML",
+  "title": "Summer Intern - AI for Drug Discovery",
   "us": true,
   "was": "unverified: no job description"
  },
@@ -277,8 +255,8 @@
  },
  "m t bank|technology intern": {
   "company": "M&T Bank",
-  "confidence": 88,
-  "jd_hash": null,
+  "confidence": 85,
+  "jd_hash": "101bc3c3221af9f2",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -291,11 +269,11 @@
    "degree": "Currently pursuing a minimum of a Bachelor's degree in Computer Science, Computer Engineering, Software Development or related STEM field",
    "sponsorship": "Work Visa Sponsorship not offered for this role"
   },
-  "read_at": 1796256676,
+  "read_at": 1796316586,
   "tech": "Software",
   "title": "Technology Intern",
   "us": true,
-  "was": "not an AI/ML, Data or Software role"
+  "was": "fails: degree"
  },
  "mubit|research intern": {
   "company": "Mubit",
@@ -398,94 +376,6 @@
   "read_at": 1796262342,
   "tech": "Software",
   "title": "Software Engineer Intern",
-  "us": true,
-  "was": "needs review: degree, grad"
- },
- "robinhood|enterprise risk management intern summer 2027": {
-  "company": "Robinhood",
-  "confidence": 85,
-  "jd_hash": "53203562e0796f29",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {
-   "degree": "Currently enrolled in a full-time master's program in Business, Economics, Data Analytics, Data Science, or a related field, with an expected graduation date in Winter 2027 or Spring 2028",
-   "grad": "Currently enrolled in a full-time master's program in Business, Economics, Data Analytics, Data Science, or a related field, with an expected graduation date in Winter 2027 or Spring 2028"
-  },
-  "read_at": 1796148997,
-  "tech": null,
-  "title": "Enterprise Risk Management Intern (Summer 2027)",
-  "us": true,
-  "was": "match"
- },
- "robinhood|software engineer intern ios": {
-  "company": "Robinhood",
-  "confidence": 92,
-  "jd_hash": "a0f60efa1ebdb4bf",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028",
-   "grad": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028"
-  },
-  "read_at": 1796148997,
-  "tech": "Software",
-  "title": "Software Engineer Intern - iOS",
-  "us": true,
-  "was": "needs review: degree, grad"
- },
- "robinhood|software engineering intern ios": {
-  "company": "Robinhood",
-  "confidence": 92,
-  "jd_hash": "a0f60efa1ebdb4bf",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028",
-   "grad": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028"
-  },
-  "read_at": 1796148997,
-  "tech": "Software",
-  "title": "Software Engineering Intern, iOS",
-  "us": true,
-  "was": "needs review: degree, grad"
- },
- "robinhood|software engineering intern ios summer 2027": {
-  "company": "Robinhood",
-  "confidence": 92,
-  "jd_hash": "a0f60efa1ebdb4bf",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028",
-   "grad": "Currently enrolled in a full-time, degree-seeking program with an expected graduation date of Winter 2027 or Spring 2028"
-  },
-  "read_at": 1796148997,
-  "tech": "Software",
-  "title": "Software Engineering Intern, iOS (Summer 2027)",
   "us": true,
   "was": "needs review: degree, grad"
  },
