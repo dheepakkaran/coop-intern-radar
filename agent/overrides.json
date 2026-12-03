@@ -1,4 +1,25 @@
 {
+ "allstate insurance company|allstate technology solutions internship summer 2027": {
+  "company": "Allstate Insurance Company",
+  "confidence": 85,
+  "jd_hash": "fbb727d00b3dec7a",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "sponsorship": "Allstate generally does not sponsor individuals for employment-based visas for this position."
+  },
+  "read_at": 1796323401,
+  "tech": "Software",
+  "title": "Allstate Technology Solutions Internship - Summer 2027",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "analysis group|data science intern": {
   "company": "Analysis Group",
   "confidence": 88,
@@ -122,28 +143,6 @@
   "title": "Business Systems Engineer Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
- },
- "galaxy|2027 data center finance intern nyc": {
-  "company": "Galaxy",
-  "confidence": 92,
-  "jd_hash": "394db67b568460fd",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {
-   "degree": "Undergraduate or master's students graduating between December 2027 and June 2028",
-   "grad": "Undergraduate or master's students graduating between December 2027 and June 2028"
-  },
-  "read_at": 1796148997,
-  "tech": null,
-  "title": "2027 Data Center Finance Intern - NYC",
-  "us": true,
-  "was": "match"
  },
  "garmin international|software engineer intern": {
   "company": "Garmin International",
