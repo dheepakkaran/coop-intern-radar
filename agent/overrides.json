@@ -64,6 +64,25 @@
   "us": true,
   "was": "match"
  },
+ "environmental defense fund|flood resilience intern": {
+  "company": "Environmental Defense Fund",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {},
+  "read_at": 1796321601,
+  "tech": "AI/ML",
+  "title": "Flood Resilience Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "first premier bank|software development intern": {
   "company": "First PREMIER Bank",
   "confidence": 88,
@@ -420,27 +439,6 @@
   "title": "Data Science Intern - Workforce Intelligence",
   "us": true,
   "was": "needs review: degree"
- },
- "simons foundation|hpc benchmarking intern": {
-  "company": "Simons Foundation",
-  "confidence": 92,
-  "jd_hash": "d97bfc06402f96a3",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled B.S. or M.S. in computer science, engineering or related technical discipline."
-  },
-  "read_at": 1796167201,
-  "tech": "Software",
-  "title": "HPC Benchmarking Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
  },
  "synopsys|technical engineering intern": {
   "company": "Synopsys",
