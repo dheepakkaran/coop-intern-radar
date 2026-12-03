@@ -210,6 +210,48 @@
   "us": true,
   "was": "needs review: sponsorship, degree"
  },
+ "gofundme|machine learning engineer intern summer 2027": {
+  "company": "GoFundMe",
+  "confidence": 88,
+  "jd_hash": "7f843c2712a6e4fb",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "This opportunity is open to Masters or PhD students entering their final year of study."
+  },
+  "read_at": 1796256676,
+  "tech": "AI/ML",
+  "title": "Machine Learning Engineer Intern, Summer 2027",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "granite construction|people analytics intern data engineering": {
+  "company": "Granite Construction",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing, or completed within the past 12 months, a bachelor's or master's degree in Computer Science, Data Science, Information Systems or a related field."
+  },
+  "read_at": 1796256676,
+  "tech": "Data",
+  "title": "People Analytics Intern - Data Engineering",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "intuitive surgical|ai solutions engineer intern global operations": {
   "company": "Intuitive Surgical",
   "confidence": 92,
@@ -251,6 +293,28 @@
   "title": "Data Science & Analytics Engineering Intern",
   "us": true,
   "was": "needs review: degree"
+ },
+ "m t bank|technology intern": {
+  "company": "M&T Bank",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a minimum of a Bachelor's degree in Computer Science, Computer Engineering, Software Development or related STEM field",
+   "sponsorship": "Work Visa Sponsorship not offered for this role"
+  },
+  "read_at": 1796256676,
+  "tech": "Software",
+  "title": "Technology Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "opensesame|ai intern": {
   "company": "OpenSesame",
@@ -336,27 +400,6 @@
   "title": "Enterprise Analytics Intern",
   "us": true,
   "was": "needs review: degree"
- },
- "raymond james financial|2027 tristate capital technology summer associate pittsburgh pa": {
-  "company": "Raymond James Financial",
-  "confidence": 88,
-  "jd_hash": "43e40c62c2229fa4",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing Master's in: Finance, Business, Information Technology or related field"
-  },
-  "read_at": 1796235301,
-  "tech": "Data",
-  "title": "2027 TriState Capital - Technology Summer Associate - Pittsburgh, PA",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
  },
  "robinhood|enterprise risk management intern summer 2027": {
   "company": "Robinhood",
@@ -574,6 +617,28 @@
   "title": "Business Intelligence Intern",
   "us": true,
   "was": "needs review: degree"
+ },
+ "w r berkley|data science intern": {
+  "company": "W.R. Berkley",
+  "confidence": 93,
+  "jd_hash": "2be368e3fd1d8314",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "The Data Science Intern position is designed for students pursuing undergraduate or graduate degrees in Data Science, Statistics, Mathematics, Computer Science, or related fields.",
+   "sponsorship": "Sponsorship not Offered for this Role"
+  },
+  "read_at": 1796256676,
+  "tech": "Data",
+  "title": "Data Science Intern",
+  "us": true,
+  "was": "needs review: sponsorship"
  },
  "west bend insurance|it intern it software engineer": {
   "company": "West Bend Insurance",
