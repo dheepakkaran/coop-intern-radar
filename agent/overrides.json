@@ -357,27 +357,6 @@
   "us": true,
   "was": "needs review: degree, grad"
  },
- "shamrock foods company|data analytics engineer intern": {
-  "company": "Shamrock Foods Company",
-  "confidence": 90,
-  "jd_hash": "5c8b5ce90f47c1c8",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "1+ year(s) educational experience and currently pursuing a degree from an accredited college or university with a focus on Data/Business Analytics, Data Science, Information Systems Management, or related field"
-  },
-  "read_at": 1796169001,
-  "tech": "Data",
-  "title": "Data Analytics Engineer Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "shamrock foods company|data science intern workforce intelligence": {
   "company": "Shamrock Foods Company",
   "confidence": 85,
