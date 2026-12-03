@@ -21,6 +21,29 @@
   "us": true,
   "was": "fails: degree"
  },
+ "analysis group|data science intern": {
+  "company": "Analysis Group",
+  "confidence": 88,
+  "jd_hash": "1c46fc243a7b2f13",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "This internship is open to candidates who are authorized to work in the United States for the internship period without employer-supported immigration sponsorship, or who will be authorized to work through F-1 Curricular Practical Training (CPT) approved by their school.",
+   "degree": "Pursuing a master's degree is required, preferably in Computer Science, Mathematics, Statistics, Economics, or other relevant scientific fields.",
+   "sponsorship": "Analysis Group is unable to support F-1 Optional Practical Training (OPT) or other sponsorship for this internship."
+  },
+  "read_at": 1796270100,
+  "tech": "Data",
+  "title": "Data Science Intern",
+  "us": true,
+  "was": "needs review: cpt"
+ },
  "bloomberg industry group|engineer intern ai enablement": {
   "company": "Bloomberg Industry Group",
   "confidence": 88,
