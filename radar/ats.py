@@ -609,7 +609,8 @@ def master_check(basic: str, pref: str, desc: str) -> dict:
     if degree == "ms_ok" and (q := eligibility._quote(MS_ONLY, basic or desc)) and not BACHELOR.search(q):
         degree, quo["degree"] = "ms_only", q
     # Amazon often lists "working towards a Bachelor's" as required and "... a Master's" as preferred: both apply.
-    if degree in ("ms_ok", "unclear", "ug_only") and pref and (m := MS_PREF.search(pref)):
+    excluded = eligibility.MS_EXCLUDED.search(" ".join(x for x in (basic, desc) if x))   # "No Masters/PhD" is final
+    if degree in ("ms_ok", "unclear", "ug_only") and pref and not excluded and (m := MS_PREF.search(pref)):
         degree, quo["degree"] = "ms_preferred", eligibility._quote(MS_PREF, pref)
     citizen = lab["citizenship"] == "required"
     if degree in ("ug_only", "phd_only", "mba_only", "other_only") or lab["grad"] == "misses" or citizen or lab["cpt"] == "rejected":

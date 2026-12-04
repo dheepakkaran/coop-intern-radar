@@ -2016,3 +2016,10 @@ def test_google_full_list(monkeypatch):
     assert rows[0]["posted"] == 1_000 and rows[0]["updated"] == 5_000
     assert (rows[0]["check"]["degree"], rows[0]["check"]["verdict"]) == ("ms_ok", "ok")
     assert (rows[1]["check"]["degree"], rows[1]["check"]["verdict"]) == ("phd_only", "no")
+
+
+def test_amazon_check_no_masters_is_final():
+    # Twitch on amazon.jobs (2026-12-04): explicit exclusion wins over a preferred-list master's mention
+    b = "BA/BS Graduation Year: Winter 2027 or Spring/Summer 2028. No Masters/PhD Eagerness to learn"
+    r = ats.master_check(b, "Master's degree in CS preferred", "This internship is for undergraduate students at US schools.")
+    assert r["verdict"] == "no" and r["degree"] == "ug_only"
