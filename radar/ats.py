@@ -562,7 +562,7 @@ def fetch_amazon_all(now=None) -> list[dict]:
                     "kind": classify.kind(title, []), "field": tech.title_field(title),
                     "_basic": _strip_html(h.get("basicQualification") or ""), "_pref": "", "_desc": ""})
     for r in out:
-        r["check"] = amazon_check(r.pop("_basic"), r.pop("_pref"), r.pop("_desc"))
+        r["check"] = master_check(r.pop("_basic"), r.pop("_pref"), r.pop("_desc"))
     out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)
     return out
 
@@ -581,7 +581,7 @@ AMZ_DEGREE = [   # first match wins; only used when the general rules found no d
 ]
 
 
-def amazon_check(basic: str, pref: str, desc: str) -> dict:
+def master_check(basic: str, pref: str, desc: str) -> dict:
     """Can an MS student (graduating May 2028) apply? Read from the qualifications, as the rules read any JD.
     degree: ms_only (asks for master's students) | ms_ok (bachelor's or above / bachelor's and master's) | ms_preferred (master's in the preferred list)
             | ug_only | phd_only | mba_only | other_only (one named program) | ug_preferred | unclear;  grad: fits | misses | not_stated;  citizen: True/False.
@@ -622,6 +622,72 @@ def amazon_check(basic: str, pref: str, desc: str) -> dict:
             "cpt_rejected": lab["cpt"] == "rejected",
             "quotes": {k: v for k, v in quo.items() if v and k in ("degree", "grad", "citizenship", "cpt")},
             "rules": eligibility.RULES_VERSION}
+
+amazon_check = master_check   # first written for the Amazon tab
+
+
+GOOGLE_RESULTS = "https://www.google.com/about/careers/applications/jobs/results"
+# Google's own intern filter first, then word searches. robots.txt allows the results page but not `page=`, so
+# each search is read as one page (20 jobs); Google says how many match, and a search with more is reported.
+GOOGLE_SEARCHES = ("target_level=INTERN_AND_APPRENTICE", "employment_type=INTERN", "q=intern", "q=internship",
+                   "q=%22student%20researcher%22", "q=co-op")
+GOOGLE_INTERNISH = re.compile(r"\bintern|student researcher|apprentice|co-?op\b", re.I)
+GOOGLE_PREF = re.compile(r"preferred qualifications:", re.I)
+
+
+def fetch_google_all(now=None) -> list[dict]:
+    """Every US internship / student role on Google Careers, any age, for the Google tab (no window, no hiding).
+    posted = created (field 12), updated = latest of fields 13/14; master's check from Minimum (required) and
+    Preferred qualifications."""
+    now = now or int(time.time())
+    out, seen, cut = [], set(), []
+    for qs in GOOGLE_SEARCHES:
+        s = get_text(f"{GOOGLE_RESULTS}?location=United%20States&sort_by=date&{qs}")
+        m = GOOGLE_DATA.search(s)
+        if not m:
+            raise ValueError("google: no ds:1 data (page layout changed?)")
+        d = json.loads(m.group(1)) or [[]]
+        page = d[0] or []
+        total = d[2] if len(d) > 2 and isinstance(d[2], int) else len(page)
+        if total > len(page):
+            cut.append(f"{qs}: {total} match, read {len(page)}")
+        for j in page:
+            try:
+                jid, title, places = str(j[0]), (j[1] or "").strip(), j[9] or []
+            except (IndexError, TypeError):
+                continue
+            if jid in seen:
+                continue
+            own = qs.startswith(("target_level", "employment_type"))   # Google's own intern / student tag
+            if not (GOOGLE_INTERNISH.search(title) if own else classify.is_early_career(title, from_intern_feed=False)):
+                continue
+            if classify.FOREIGN_TITLE.search(title):
+                continue
+            locs = [p[0] for p in places if p]
+            if not classify.is_us(locs, [p[5] for p in places if p and len(p) > 5] or None):
+                continue
+            seen.add(jid)
+            ts = lambda k: (j[k] or [None])[0] if len(j) > k and isinstance(j[k], list) else None
+            created = ts(12)
+            updated = max([t for t in (ts(13), ts(14), created) if t] or [0]) or None
+            txt = lambda k: _strip_html(j[k][1]) if len(j) > k and isinstance(j[k], list) and len(j[k]) > 1 and j[k][1] else ""
+            quals = txt(4)
+            parts = GOOGLE_PREF.split(quals, maxsplit=1)
+            basic = re.sub(r"^\s*minimum qualifications:\s*", "", parts[0], flags=re.I)
+            pref = parts[1] if len(parts) > 1 else ""
+            slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            out.append({"id": jid, "title": title, "url": f"{GOOGLE_RESULTS}/{jid}-{slug}",
+                        "company": j[7] if len(j) > 7 and isinstance(j[7], str) else "Google",
+                        "location": " · ".join(locs[:3]) + (f" +{len(locs) - 3}" if len(locs) > 3 else ""),
+                        "category": "", "posted": int(created) if created else None,
+                        "updated": int(updated) if updated else None,
+                        "kind": classify.kind(title, []), "field": tech.title_field(title),
+                        "check": master_check(basic, pref, " ".join((txt(3), txt(10))))})
+    if cut:
+        print(f"[warn] google: searches with more than one page: {'; '.join(cut)}", file=sys.stderr)
+    out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)
+    return out
+
 
 
 def _amazon_search_all(now) -> list[dict]:

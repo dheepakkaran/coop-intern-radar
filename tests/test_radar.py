@@ -1979,3 +1979,32 @@ def test_amazon_master_check(basic, pref, degree, verdict):
     c = ats.amazon_check(basic, pref, "")
     assert (c["degree"], c["verdict"]) == (degree, verdict)
     assert degree == "unclear" or c["quotes"]["degree"]          # every label shows the line it came from
+
+
+def test_google_full_list(monkeypatch):
+    """Google tab: every US intern role from Google's own filter (title need not say intern), word-search noise
+    dropped, created / latest-update times, master's check from Minimum vs Preferred qualifications."""
+    def gj(jid, title, quals, created, edited, place=("Mountain View, CA, USA", "US")):
+        return [jid, title, "https://x", [None, "<p>Do research</p>"], [None, quals], "p", None, "Google", "en-US",
+                [[place[0], [], "", "", "", place[1]]], [None, ""], [3],
+                [created, 0], [edited, 0], [edited, 0]]
+    sr = gj("1", "Student Researcher, BS/MS, Winter-Summer 2027",
+            "<h3>Minimum qualifications:</h3><ul><li>Currently enrolled in a Bachelor's or Master's degree in Computer "
+            "Science.</li></ul><h3>Preferred qualifications:</h3><ul><li>Experience in ML.</li></ul>", 1_000, 5_000)
+    phd = gj("2", "Software Engineering Intern, PhD, Summer 2027",
+             "<h3>Minimum qualifications:</h3><ul><li>Pursuing a PhD program in Computer Science.</li></ul>", 2_000, 2_000)
+    capg = gj("3", "Open Engineering Career Opportunities, CapitalG Portfolio Companies", "", 100, 100)
+    noise = gj("4", "Senior Leadership Technical Program Manager", "", 9_000, 9_000)
+    uk = gj("5", "Research Intern, PhD, Summer 2027", "", 3_000, 3_000, place=("London, UK", "GB"))
+    pages = {"target_level": [sr, phd, capg, uk], "q=co-op": [noise, sr]}
+
+    def page(url, **k):
+        jobs = next((v for key, v in pages.items() if key in url), [])
+        return ("<script>AF_initDataCallback({key: 'ds:1', hash: '2', data:" + json.dumps([jobs, None, len(jobs), 20])
+                + ", sideChannel: {}});</script>")
+    monkeypatch.setattr(ats, "get_text", page)
+    rows = ats.fetch_google_all(now=10_000)
+    assert [r["id"] for r in rows] == ["1", "2"]          # newest update first; no CapitalG, no noise, no UK, no dup
+    assert rows[0]["posted"] == 1_000 and rows[0]["updated"] == 5_000
+    assert (rows[0]["check"]["degree"], rows[0]["check"]["verdict"]) == ("ms_ok", "ok")
+    assert (rows[1]["check"]["degree"], rows[1]["check"]["verdict"]) == ("phd_only", "no")

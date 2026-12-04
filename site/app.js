@@ -40,7 +40,7 @@
   const COMPANIES = [
     ["all", "All companies", null, ""],
     ["amazon", "Amazon", /^(amazon|aws\b)/i, "Amazon: <b>every</b> US intern / co-op, any age, read straight from Amazon every 30 min (amazon.jobs search + Amazon's own intern tag, exact times). <b>New</b> = posted in the last 10 days, <b>updated</b> = changed in the last 10 days; both come first. Each one is checked for a master's student (degree level, May 2028 graduation, citizenship) from its qualifications; hover a check for the line it was read from."],
-    ["google", "Google", /^(google|deepmind)/i, `Google: ${OWN} (first results page; created date)`],
+    ["google", "Google", /^(google|deepmind)/i, "Google: <b>every</b> US internship / student researcher role, any age, read straight from Google Careers every 30 min (Google's own intern filter + word searches; first results page only, as its robots.txt asks, and one page holds them all today). <b>New</b> = created in the last 10 days, <b>updated</b> = changed in the last 10 days; both come first. Each one is checked for a master's student from its Minimum (required) and Preferred qualifications; hover a check for the line it was read from."],
     ["apple", "Apple", /^apple\b/i, `Apple: ${OWN} (Students team, US)`],
     ["microsoft", "Microsoft", /^microsoft/i, `Microsoft: ${LISTS}`],
     ["meta", "Meta", /^(meta\b|facebook)/i, `Meta: ${LISTS}`],
@@ -64,7 +64,9 @@
   st.fields = st.fields || [];
   st.places = st.places || [];
   let data = { meta: null, jobs: [] };
-  let amz = null;   // data/amazon.json: every Amazon US intern/co-op, any age (null = not loaded)
+  // companies read in full straight from their own site (data/<co>.json): every US intern, any age, checked
+  const FULL = { amazon: "Amazon", google: "Google" };
+  const full = {};   // co -> {at, jobs}; missing = not loaded yet
   const open = new Set();
   const NOT_TECH = "not an AI/ML, Data or Software role";
   const TECH = ["AI/ML", "Data", "Software"];
@@ -303,7 +305,7 @@
     st.co = "all";
     const pool = data.jobs.filter((j) => visible(j, now));
     st.co = co;
-    const n = (k) => (k === "all" ? pool.length : k === "amazon" && amz ? amzList().length
+    const n = (k) => (k === "all" ? pool.length : FULL[k] && full[k] ? amzList(k).length
       : pool.filter((j) => coOf(j) === k).length);
     $("company").innerHTML = COMPANIES.map(([k, label]) => {
       const c = n(k);
@@ -313,7 +315,7 @@
       b.classList.toggle("on", b.dataset.v === co);
       b.onclick = () => { st.co = b.dataset.v; save(); render(); };
     });
-    $("conote").innerHTML = (COMPANIES.find(([k]) => k === co) || COMPANIES[0])[3] + (co === "amazon"
+    $("conote").innerHTML = (COMPANIES.find(([k]) => k === co) || COMPANIES[0])[3] + (FULL[co]
       ? ` <span class="seg sm amzsort" role="group" aria-label="Sort">${[["updated", "Recently updated"], ["posted", "Recently posted"]]
         .map(([v, t]) => `<button data-v="${v}" class="${st.amzSort === v ? "on" : ""}">${t}</button>`).join("")}</span>` +
         ` <label class="toggle mine amzms"><input type="checkbox" ${st.amzMs ? "checked" : ""}><span></span>Hide not eligible for master's</label>` : "");
@@ -339,10 +341,10 @@
     other_only: ["Other program only", "bad"], unclear: ["Degree not stated", "none"],
   };
   const VERDICT = { ok: ["Master's: eligible", "ok"], no: ["Master's: not eligible", "no"], check: ["Master's: check", "warn"] };
-  function amzList() {
+  function amzList(co = st.co) {
     const q = st.q.toLowerCase();
     const rank = { new: 0, upd: 1, "": 2 };
-    return (amz ? amz.jobs : []).filter((j) => {
+    return ((full[co] || {}).jobs || []).filter((j) => {
       if (st.kind !== "all" && j.kind !== st.kind) return false;
       if (st.amzMs && (j.check || {}).verdict === "no") return false;
       if (st.places.length) {
@@ -393,16 +395,17 @@
     const now = Date.now() / 1000;
     buildBoards(now);
     buildCompanies(now);
-    const amzMode = st.co === "amazon";
+    const amzMode = !!FULL[st.co];
     document.body.classList.toggle("amz", amzMode);
     if (amzMode) {
-      if (!amz) { $("jobs").innerHTML = ""; $("count").textContent = "Loading the Amazon list…"; return; }
+      const src = full[st.co];
+      if (!src) { $("jobs").innerHTML = ""; $("count").textContent = `Loading the ${FULL[st.co]} list…`; return; }
       const list = amzList();
       $("jobs").innerHTML = list.map(amzRow).join("");
       $("empty").hidden = list.length > 0;
       const n = (f) => list.filter(f).length;
-      $("count").textContent = `${list.length} Amazon roles · ${n((j) => amzFresh(j) === "new")} new + ${n((j) => amzFresh(j) === "upd")} updated in ${FRESH_DAYS} days · ` +
-        `${n((j) => (j.check || {}).verdict === "ok")} open to master's · ${n((j) => j.kind === "co-op")} co-op · read from Amazon ${ago(amz.at)}`;
+      $("count").textContent = `${list.length} ${FULL[st.co]} roles · ${n((j) => amzFresh(j) === "new")} new + ${n((j) => amzFresh(j) === "upd")} updated in ${FRESH_DAYS} days · ` +
+        `${n((j) => (j.check || {}).verdict === "ok")} open to master's · ${n((j) => j.kind === "co-op")} co-op · read from ${FULL[st.co]} ${src.at ? ago(src.at) : "(not read yet)"}`;
       return;
     }
     const list = data.jobs.filter((j) => visible(j, now));
@@ -514,8 +517,8 @@
   fetch("data/jobs.json", { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
-    .then(() => fetch("data/amazon.json", { cache: "no-store" }))
-    .then((r) => (r.ok ? r.json() : { at: 0, jobs: [] }))
-    .then((d) => { amz = d; render(); }, () => { amz = { at: 0, jobs: [] }; render(); })
+    .then(() => Promise.all(Object.keys(FULL).map((co) => fetch(`data/${co}.json`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { at: 0, jobs: [] }), () => ({ at: 0, jobs: [] }))
+      .then((d) => { full[co] = d; render(); }))))
     .catch((e) => { $("count").textContent = "Could not load jobs (" + e.message + "). Try again in a minute."; });
 })();

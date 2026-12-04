@@ -159,7 +159,7 @@ def apply_jd(j: dict, c: dict) -> None:
 def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources.resolve_shortlink,
         poll: str = "auto", poll_fn=ats.poll, now: int | None = None, jd_fetch=None, audit: str | None = None,
         ai=None, overrides: dict | None = None, decisions: dict | None = None, agent_status: dict | None = None,
-        amazon_fn=None) -> dict:
+        amazon_fn=None, google_fn=None) -> dict:
     overrides = load_overrides() if overrides is None else overrides
     decisions = review.load(DECISIONS) if decisions is None else decisions
     agent_status = agent_status or {}
@@ -243,11 +243,12 @@ def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources
 
     # 3b. Amazon tab: every US intern/co-op on amazon.jobs, any age (no window, nothing hidden).
     # A failed fetch keeps the last good list. Only main() passes amazon_fn (ats.fetch_amazon_all).
-    if do_poll and amazon_fn:
-        try:
-            state["amazon_all"] = {"at": now, "jobs": amazon_fn(now=now)}
-        except Exception as e:
-            print(f"[warn] amazon full list: {e}", file=sys.stderr)
+    for name, fn in (("amazon", amazon_fn), ("google", google_fn)):   # same for the Google tab
+        if do_poll and fn:
+            try:
+                state[f"{name}_all"] = {"at": now, "jobs": fn(now=now)}
+            except Exception as e:
+                print(f"[warn] {name} full list: {e}", file=sys.stderr)
     for j in last.get("jobs", []):
         by_source.setdefault(j["source"], []).append(j)
 
@@ -568,9 +569,10 @@ def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "jobs.json"), "w") as f:
         json.dump({"meta": meta, "jobs": rows}, f, separators=(",", ":"))
-    if state.get("amazon_all"):
-        with open(os.path.join(out_dir, "amazon.json"), "w") as f:
-            json.dump(state["amazon_all"], f, separators=(",", ":"))
+    for name in ("amazon", "google"):
+        if state.get(f"{name}_all"):
+            with open(os.path.join(out_dir, f"{name}.json"), "w") as f:
+                json.dump(state[f"{name}_all"], f, separators=(",", ":"))
     with open(os.path.join(out_dir, "review-queue.json"), "w") as f:
         json.dump({"meta": {"generated": now, "version": review.QUEUE_VERSION, "count": len(queue),
                             "rules_version": eligibility.RULES_VERSION,
@@ -605,7 +607,7 @@ def main() -> None:
     ap.add_argument("--agent-status", help="status.json from the agent-status branch (heartbeat + jobs read)")
     a = ap.parse_args()
     meta = run(a.state, a.out, poll=a.poll, audit=a.audit, agent_status=review.load(a.agent_status),
-               amazon_fn=ats.fetch_amazon_all)
+               amazon_fn=ats.fetch_amazon_all, google_fn=ats.fetch_google_all)
     print(json.dumps(meta, indent=1))
     if not any(s["ok"] for s in meta["sources"].values()):
         sys.exit(1)
