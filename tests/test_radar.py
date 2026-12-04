@@ -2082,3 +2082,32 @@ def test_amazon_audit_degree_rules():
     # "or above" / "or Master's" right after bachelor's is not a bachelor's-only line
     assert ats.master_check("Are enrolled in a Bachelor's degree or above in Computer Science", "", "")["degree"] == "ms_ok"
     assert ats.tab_tech("Quality Assurance Engineer, Summer US 2027")
+
+
+def test_openai_ashby_full_list(monkeypatch):
+    """OpenAI tab (2026-12-04): Ashby board, intern by type or by title (residency / fellowship / student too),
+    'International' is not 'intern', US only, newest first, master's check from the description."""
+    def aj(i, title, etype="FullTime", country="United States", loc="San Francisco", pub="2026-12-01T00:00:00Z",
+           desc="Pursuing a Bachelor's or Master's degree in Computer Science."):
+        return {"id": i, "title": title, "employmentType": etype, "location": loc, "isListed": True,
+                "address": {"postalAddress": {"addressCountry": country}}, "secondaryLocations": [],
+                "publishedAt": pub, "jobUrl": f"https://jobs.ashbyhq.com/openai/{i}", "department": "Research",
+                "descriptionPlain": desc}
+    board = {"jobs": [aj("1", "Research Resident"), aj("2", "Applied AI Engineer, International"),
+                      aj("3", "Software Engineer", etype="Intern", pub="2026-12-03T00:00:00Z"),
+                      aj("4", "Research Intern", country="United Kingdom", loc="London"),
+                      aj("5", "Member of Technical Staff")]}
+    monkeypatch.setattr(ats, "get_json", lambda url, **k: board)
+    rows = ats.fetch_ashby_all("openai", "OpenAI")
+    assert [r["id"] for r in rows] == ["3", "1"]
+    assert rows[0]["company"] == "OpenAI" and rows[0]["posted"] == rows[0]["updated"]
+    assert rows[1]["check"]["degree"] == "ms_ok"
+
+
+def test_build_writes_full_fns_list(tmp_path):
+    out = tmp_path / "site"
+    now = 2_000_000_000
+    build.run(str(tmp_path / "s.json.gz"), str(out), fetch=_fake_fetch(now, [], []), poll="yes", now=now,
+              jd_fetch=lambda u: None, poll_fn=lambda boards: ([], {}), full_fns={"openai": lambda now: []})
+    d = json.load(open(out / "openai.json"))
+    assert d["jobs"] == [] and d["at"] == now

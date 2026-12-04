@@ -57,7 +57,7 @@
       <div class="lcols" aria-hidden="true"><span>Master's check</span><span>Verdict</span><span id="whenCol">Updated</span></div>
     </div>
     <ol class="roles" id="jobs"></ol>
-    <p class="empty" id="empty" hidden>No roles match these filters. <button class="linkbtn" id="freset2" type="button">Reset filters</button></p>
+    <p class="empty" id="empty" hidden><span id="emptyMsg">No roles match these filters.</span> <button class="linkbtn" id="freset2" type="button">Reset filters</button></p>
   </main>
 
   <footer class="foot">
@@ -67,6 +67,7 @@
         <dl>
           <dt>Amazon</dt><dd>amazon.jobs search (intern, internship, co-op) and Amazon's own campus-intern tag from its jobs backend, which also gives exact posted and updated times.</dd>
           <dt>Google</dt><dd>Google Careers with Google's own intern filter plus word searches. Only the first results page is read, as Google's robots.txt asks; one page holds them all today.</dd>
+          <dt>OpenAI</dt><dd>OpenAI's own Ashby job board: every US role whose type is intern or whose title says intern, residency, fellowship or student. Ashby gives only the published time.</dd>
           <dt>Others</dt><dd>Roles from the job boards and community lists in the last 2 days, matched by company name. Their own sites are not read in full yet.</dd>
         </dl>
       </div>

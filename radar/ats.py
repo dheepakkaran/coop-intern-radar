@@ -786,6 +786,44 @@ def fetch_google_all(now=None) -> list[dict]:
     return out
 
 
+# ---- Full lists from a lab's own Ashby board (OpenAI first, 2026-12-04) ----------------------------------------
+# AI labs name student roles Residency / Fellowship / Student Researcher more often than "intern".
+ASHBY_STUDENT = re.compile(r"\b(residen(t|cy)|fellow(ship)?|student|university grad|new grad)\b", re.I)
+FULL_ASHBY = {"openai": ("openai", "OpenAI")}   # tab key -> (Ashby board token, company name)
+
+
+def fetch_ashby_all(token: str, company: str, now=None) -> list[dict]:
+    """Every US intern / residency / student role on a company's Ashby board, any age, for its Companies tab.
+    Ashby gives one published time (no updated time) and one plain-text description, so the master's check
+    reads the whole description."""
+    d = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{urllib.parse.quote(token)}")
+    out = []
+    for j in d.get("jobs", []):
+        title = (j.get("title") or "").strip()
+        if j.get("isListed") is False or not title:
+            continue
+        if not ((j.get("employmentType") or "").lower() == "intern" or classify.INTERN.search(title)
+                or ASHBY_STUDENT.search(title)):
+            continue
+        if classify.FOREIGN_TITLE.search(title):
+            continue
+        secs = [j] + list(j.get("secondaryLocations") or [])
+        locs = [s.get("location") for s in secs if s.get("location")]
+        countries = [c for c in (((s.get("address") or {}).get("postalAddress") or {}).get("addressCountry")
+                                 for s in secs) if c]
+        if not classify.is_us(locs, countries or None):
+            continue
+        posted = iso(j.get("publishedAt"))
+        out.append({"id": j.get("id"), "title": title, "url": j.get("jobUrl"), "company": company,
+                    "location": " · ".join(locs[:3]) + (f" +{len(locs) - 3}" if len(locs) > 3 else ""),
+                    "category": j.get("department") or j.get("team") or "", "posted": posted, "updated": posted,
+                    "kind": classify.kind(title, []), "field": tech.title_field(title),
+                    "check": master_check("", "", j.get("descriptionPlain") or _strip_html(j.get("descriptionHtml") or ""),
+                                          title)})
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
 
 def _amazon_search_all(now) -> list[dict]:
     out, seen = [], set()

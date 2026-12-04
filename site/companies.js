@@ -13,6 +13,7 @@
   const FULL = [
     ["amazon", "Amazon", "amazon.jobs search + Amazon's own campus-intern tag · exact posted and updated times"],
     ["google", "Google", "Google Careers · Google's own intern filter + word searches (first results page, as robots.txt asks)"],
+    ["openai", "OpenAI", "OpenAI's own Ashby job board · intern, residency, fellowship and student roles · published time only"],
   ];
   const RECENT = [
     ["apple", "Apple", /^apple\b/i], ["microsoft", "Microsoft", /^microsoft/i], ["meta", "Meta", /^(meta\b|facebook)/i],
@@ -137,6 +138,9 @@
     const loading = fullCo ? !src : !board;
     $("jobs").innerHTML = list.map((j) => UI.row(model(j), open.has(j.key))).join("");
     $("empty").hidden = loading || list.length > 0;
+    // a full list with no student roles at all says so, instead of blaming the filters
+    $("emptyMsg").textContent = all.length ? "No roles match these filters." : `${name} has no US intern or student roles open right now.`;
+    $("freset2").hidden = !all.length;
     $("count").textContent = loading ? "Loading…" : `${list.length} of ${all.length} ${all.length === 1 ? "role" : "roles"} · new and updated in the last 10 days first`;
     $("whenCol").textContent = st.sort === "posted" ? "Posted" : "Updated";
     UI.seg($("sort"), st.sort, (v) => { st.sort = v; save(); render(); });
