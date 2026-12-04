@@ -498,12 +498,72 @@ def ago_seconds(text: str | None) -> int | None:
 
 
 AMAZON_ALL_PAGES = 25    # "internship" is a loose word search (~1,900 hits): enough pages for every real title
+# Amazon's newer jobs backend (found 2026-12-04 in the internships page's network calls). It knows which jobs are
+# campus internships (hireTypeId), even ones whose title has no "intern" word, and gives exact UTC timestamps.
+ATOZ_SEARCH = "https://atoz.amazon/apis/AmazonJobsJobseekerBFF/api/v1/search/mobile"
+ATOZ_INTERN = "campus_intern_dkltxz"
+
+
+def _iso(t: str | None) -> int | None:
+    try:
+        return int(datetime.fromisoformat((t or "").replace("Z", "+00:00")).timestamp())
+    except ValueError:
+        return None
+
+
+def fetch_amazon_atoz() -> dict[str, dict]:
+    """jobId -> atoz hit for every US campus internship (Amazon's own intern tag)."""
+    hits: dict[str, dict] = {}
+    for start in range(0, 2000, 100):
+        d = get_json(ATOZ_SEARCH, body={"size": 100, "start": start, "searchParams": {
+            "sort": {"sortType": "RECENT", "sortOrder": "DESCENDING"}, "accessLevel": "EXTERNAL",
+            "includeFilters": [{"filterName": "hireTypeId", "filterValues": [ATOZ_INTERN]},
+                               {"filterName": "country", "filterValues": ["USA"]}]}})
+        page = d.get("searchHits") or []
+        hits.update({str(h["jobId"]): h for h in page if h.get("jobId")})
+        if len(page) < 100 or len(hits) >= (d.get("found") or 0):
+            break
+    return hits
 
 
 def fetch_amazon_all(now=None) -> list[dict]:
-    """Every US intern / co-op on amazon.jobs, any age, for the Amazon tab: no date window, no hiding.
-    Each row has `posted` (the day it went up) and `updated` (Amazon's "updated N ago", made absolute)."""
+    """Every US intern / co-op at Amazon, any age, for the Amazon tab: no date window, no hiding.
+    Two sources, merged by job id: amazon.jobs word search (intern / internship / co-op) and Amazon's atoz
+    backend (its own campus-intern tag + exact posted / updated times). Either one failing still gives a list.
+    Each row has `posted` and `updated` (exact from atoz; else the day posted and "updated N ago" made absolute)."""
     now = now or int(time.time())
+    try:
+        atoz, atoz_err = fetch_amazon_atoz(), None
+    except Exception as e:  # the old search alone still works
+        atoz, atoz_err = {}, e
+    try:
+        out = _amazon_search_all(now)
+    except Exception:
+        if atoz_err or not atoz:
+            raise
+        out = []
+    have = set()
+    for r in out:
+        h = atoz.get(r["id"])
+        if h:
+            r["posted"] = _iso(h.get("postedDate")) or r["posted"]
+            r["updated"] = _iso(h.get("updatedDate")) or r["updated"]
+        have.add(r["id"])
+    for jid, h in atoz.items():
+        if jid in have:
+            continue
+        loc = (h.get("locations") or [{}])[0]
+        title = (h.get("title") or "").strip()
+        out.append({"id": jid, "title": title, "url": f"https://www.amazon.jobs/en/jobs/{jid}",
+                    "company": h.get("companyName") or "Amazon",
+                    "location": ", ".join(x for x in (loc.get("city"), loc.get("countrySubdivision"), loc.get("country")) if x),
+                    "category": "", "posted": _iso(h.get("postedDate")), "updated": _iso(h.get("updatedDate")),
+                    "kind": classify.kind(title, []), "field": tech.title_field(title)})
+    out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)
+    return out
+
+
+def _amazon_search_all(now) -> list[dict]:
     out, seen = [], set()
     for q in AMAZON_QUERIES:
         for page in range(AMAZON_ALL_PAGES):
@@ -519,6 +579,7 @@ def fetch_amazon_all(now=None) -> list[dict]:
                 ago = ago_seconds(j.get("updated_time"))
                 posted = day_start_pt(j.get("posted_date"))
                 out.append({
+                    "id": str(j.get("id_icims") or (re.search(r"/jobs/(\d+)", path) or [None, ""])[1]),
                     "title": title, "url": "https://www.amazon.jobs" + path,
                     "company": j.get("company_name") or "Amazon",
                     "location": j.get("normalized_location") or j.get("location") or "",
@@ -528,7 +589,6 @@ def fetch_amazon_all(now=None) -> list[dict]:
                 })
             if len(rows) < 100:
                 break
-    out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)
     return out
 
 

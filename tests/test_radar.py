@@ -1911,10 +1911,35 @@ def test_amazon_full_list(monkeypatch):
         "co-op": [{"title": "Embedded Firmware Co-op", "job_path": "/en/jobs/4/d", "country_code": "CAN",
                    "posted_date": "May 10, 2033", "updated_time": "1 day"}],
     }
-    monkeypatch.setattr(ats, "get_json", lambda url, **k: {"jobs": pages[re.search(r"base_query=([^&]+)", url).group(1)]})
+    for rows in pages.values():
+        for j in rows:
+            j["id_icims"] = j["job_path"].split("/")[3]
+    atoz = {"found": 2, "searchHits": [
+        {"jobId": "3", "title": "2027 Quantum Science Internship - Masters", "postedDate": "2033-05-10T12:00:00Z",
+         "updatedDate": "2033-05-18T09:30:00Z", "locations": [{"city": "Boston", "countrySubdivision": "MA", "country": "USA"}]},
+        {"jobId": "9", "title": "Quality Assurance Engineer, Summer US 2027", "companyName": "Amazon.com Services LLC",
+         "postedDate": "2033-05-17T08:00:00Z", "updatedDate": "2033-05-17T08:00:00Z",
+         "locations": [{"city": "Seattle", "countrySubdivision": "WA", "country": "USA"}]}]}
+
+    def fake(url, **k):
+        if url == ats.ATOZ_SEARCH:
+            return atoz
+        return {"jobs": pages[re.search(r"base_query=([^&]+)", url).group(1)]}
+    monkeypatch.setattr(ats, "get_json", fake)
     rows = ats.fetch_amazon_all(now=now)
-    assert [r["url"][-1] for r in rows] == ["a", "c"]          # old job kept, sorted by update; no dup, no non-intern, US only
-    assert rows[0]["updated"] == now - 7200 and rows[1]["kind"] == "intern"
+    by = {r["id"]: r for r in rows}
+    assert set(by) == {"1", "3", "9"}         # old job kept; no dup, no non-intern, US only; atoz adds a no-"intern" title
+    assert by["1"]["updated"] == now - 7200   # not in atoz: "about 2 hours" made absolute
+    assert by["3"]["updated"] == ats._iso("2033-05-18T09:30:00Z")   # atoz: exact time wins
+    assert by["9"]["location"] == "Seattle, WA, USA" and by["9"]["url"].endswith("/jobs/9")
+    assert [r["id"] for r in rows] == sorted(by, key=lambda i: -max(by[i]["updated"], by[i]["posted"] or 0))
+
+    def atoz_down(url, **k):
+        if url == ats.ATOZ_SEARCH:
+            raise OSError("down")
+        return fake(url)
+    monkeypatch.setattr(ats, "get_json", atoz_down)
+    assert {r["id"] for r in ats.fetch_amazon_all(now=now)} == {"1", "3"}   # atoz down: the word search still works
 
 
 def test_build_writes_amazon_list(tmp_path):

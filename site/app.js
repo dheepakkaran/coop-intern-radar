@@ -39,7 +39,7 @@
   const LISTS = "the Simplify / vanshb03 lists only for now (its own site is not polled)";
   const COMPANIES = [
     ["all", "All companies", null, ""],
-    ["amazon", "Amazon", /^(amazon|aws\b)/i, "Amazon: <b>every</b> US intern / co-op on amazon.jobs, any age, read straight from its site every 30 min. No 24 h cutoff and no checks: nothing is hidden."],
+    ["amazon", "Amazon", /^(amazon|aws\b)/i, "Amazon: <b>every</b> US intern / co-op, any age, read straight from Amazon every 30 min (amazon.jobs search + Amazon's own intern tag, exact update times). No 24 h cutoff and no checks: nothing is hidden."],
     ["google", "Google", /^(google|deepmind)/i, `Google: ${OWN} (first results page; created date)`],
     ["apple", "Apple", /^apple\b/i, `Apple: ${OWN} (Students team, US)`],
     ["microsoft", "Microsoft", /^microsoft/i, `Microsoft: ${LISTS}`],
