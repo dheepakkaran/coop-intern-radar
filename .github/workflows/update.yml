@@ -83,7 +83,12 @@ jobs:
           git add .
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -qm "data $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          # GitHub now and then rejects a push on its side ("fatal error in commit_refs_rules", 2026-12-04): retry
+          for i in 1 2 3; do
+            git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data && break
+            [ "$i" -eq 3 ] && exit 1
+            echo "push of the data branch failed (try $i), retrying"; sleep 15
+          done
 
       - name: Publish to the radar API (checked; a bad file is held back and the last good one stays live)
         env:
