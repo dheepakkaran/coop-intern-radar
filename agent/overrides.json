@@ -2,7 +2,7 @@
  "bloomberg industry group|engineering intern news automation": {
   "company": "Bloomberg Industry Group",
   "confidence": 88,
-  "jd_hash": "e372874cfa68ae2a",
+  "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -14,11 +14,11 @@
   "quotes": {
    "degree": "Pursuing a degree in Computer Science, Machine Learning, Sciences, Maths, or related field."
   },
-  "read_at": 1796402236,
+  "read_at": 1796421242,
   "tech": "AI/ML",
   "title": "Engineering Intern - News Automation",
   "us": true,
-  "was": "needs review: degree"
+  "was": "not an AI/ML, Data or Software role"
  },
  "blue cross blue shield of massachusetts|healthcare data analytics cost reporting intern": {
   "company": "Blue Cross Blue Shield of Massachusetts",
@@ -62,28 +62,6 @@
   "title": "Engineering Graduate Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
- },
- "elevance health|behavioral health product management intern": {
-  "company": "Elevance Health",
-  "confidence": 85,
-  "jd_hash": "bde32833e600de6e",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {
-   "degree": "Currently enrolled in an accredited graduate degree program in Computer Science, Information Systems, Engineering, Data Analytics, Health Informatics, Business Administration with a technology focus, or a related field of study.",
-   "sponsorship": "Students must be authorized to work in the U.S. without future visa sponsorship requirements."
-  },
-  "read_at": 1796410524,
-  "tech": null,
-  "title": "Behavioral Health Product Management Intern",
-  "us": true,
-  "was": "match"
  },
  "environmental defense fund|flood resilience intern": {
   "company": "Environmental Defense Fund",
@@ -257,8 +235,8 @@
  },
  "life time|machine learning intern": {
   "company": "Life Time",
-  "confidence": 90,
-  "jd_hash": "935da16ff946f33d",
+  "confidence": 92,
+  "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -270,11 +248,11 @@
   "quotes": {
    "degree": "Currently pursuing a degree in Computer Science, Machine Learning, or a related field"
   },
-  "read_at": 1796410524,
+  "read_at": 1796421242,
   "tech": "AI/ML",
   "title": "Machine Learning Intern",
   "us": true,
-  "was": "needs review: degree"
+  "was": "unverified: no job description"
  },
  "northeastern university|data analyst intern": {
   "company": "Northeastern University",
@@ -318,5 +296,28 @@
   "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: degree, grad"
+ },
+ "visa|associate cybersecurity engineer intern": {
+  "company": "Visa",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a Bachelor's or Master's Degree in Computer Science, Computer Engineering, Computer Information Systems/Management Information Systems (CIS/MIS), Cybersecurity, Business, or a related field.",
+   "grad": "Graduating December 2027 \u2013 August 2028.",
+   "sponsorship": "Work Authorization: Visa will not sponsor applicants for work visas in connection with this position."
+  },
+  "read_at": 1796421242,
+  "tech": "Software",
+  "title": "Associate Cybersecurity Engineer Intern",
+  "us": true,
+  "was": "unverified: no job description"
  }
 }
