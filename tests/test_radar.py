@@ -1950,3 +1950,32 @@ def test_build_writes_amazon_list(tmp_path):
               amazon_fn=lambda now: [{"title": "SDE Intern", "posted": 1, "updated": 2}])
     d = json.load(open(out / "amazon.json"))
     assert d["jobs"][0]["title"] == "SDE Intern" and d["at"]
+
+
+@pytest.mark.parametrize("basic,pref,degree,verdict", [
+    ("- Currently enrolled in a bachelor's degree program with a graduation conferral date between December 2027 and June 2028",
+     "", "ug_only", "no"),
+    ("- Are enrolled in a PhD - Can relocate to where the internship is based", "", "phd_only", "no"),
+    ("- 3rd year or greater PhD student in Economics or related field", "", "phd_only", "no"),
+    ("- Currently enrolled in MBA program with expected graduation conferral date between December 2027 – June 2028",
+     "", "mba_only", "no"),
+    ("- Currently enrolled in a Bachelor or greater degree program (e.g. Bachelor degree, Master degree) in a STEM field",
+     "", "ms_ok", "ok"),
+    ("- Are enrolled in or have completed a Bachelor's degree in computer science", "", "ms_ok", "ok"),
+    ("- Are enrolled in a Bachelor's degree or above in Computer Science", "", "ms_ok", "ok"),
+    ("- Currently working towards a Master's Degree in Electrical Engineering", "", "ms_only", "ok"),
+    ("- Are enrolled in a Bachelor's degree or above in Computer Science", "- Currently pursuing a Master's degree in CS",
+     "ms_preferred", "ok"),
+    ("- Are 18 years of age or older - Work 40 hours/week", "", "unclear", "check"),
+    ("- Currently working towards a Bachelor's Degree in Electrical Engineering, with an expected conferral date between "
+     "December 2027 and June 2028", "- Currently working towards a Master's Degree in Electrical Engineering",
+     "ms_preferred", "ok"),
+    # a required MBA is not undone by "master's" in the preferred list (2027 MBA Marketing Manager, 2026-12-04)
+    ("- Currently enrolled in MBA program with expected graduation conferral date between December 2027 – June 2028",
+     "- 3-5 years of experience after your undergraduate program and prior to starting your MBA or master's program",
+     "mba_only", "no"),
+])
+def test_amazon_master_check(basic, pref, degree, verdict):
+    c = ats.amazon_check(basic, pref, "")
+    assert (c["degree"], c["verdict"]) == (degree, verdict)
+    assert degree == "unclear" or c["quotes"]["degree"]          # every label shows the line it came from

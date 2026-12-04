@@ -255,5 +255,11 @@ details[open] summary::before { content: "– "; }
 .tabs.boards.companies { margin-top: 12px; }
 .tabs.boards.companies button { font-size: 13px; }
 /* Amazon tab: full list, no time window / checks */
-body.amz #win, body.amz .legend, body.amz #fields, body.amz #term, body.amz .toggle:not(:has(#hideDone)) { display: none; }
+body.amz #win, body.amz .legend, body.amz #fields, body.amz #term, body.amz .toolbar .toggle:not(:has(#hideDone)) { display: none; }
 .amzsort { display: inline-flex; margin-left: 8px; vertical-align: middle; }
+.job.amzjob.new { border-left: 4px solid #16a34a; }
+.job.amzjob.upd { border-left: 4px solid #2563eb; }
+.kind.amznew { background: #dcfce7; color: #166534; font-weight: 600; }
+.kind.amzupd { background: #dbeafe; color: #1e40af; font-weight: 600; }
+.amzquote { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); font-style: italic; }
+.amzms { margin-left: 10px; vertical-align: middle; }

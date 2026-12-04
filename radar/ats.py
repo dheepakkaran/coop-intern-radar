@@ -548,6 +548,7 @@ def fetch_amazon_all(now=None) -> list[dict]:
         if h:
             r["posted"] = _iso(h.get("postedDate")) or r["posted"]
             r["updated"] = _iso(h.get("updatedDate")) or r["updated"]
+            r["_basic"] = r["_basic"] or _strip_html(h.get("basicQualification") or "")
         have.add(r["id"])
     for jid, h in atoz.items():
         if jid in have:
@@ -558,9 +559,69 @@ def fetch_amazon_all(now=None) -> list[dict]:
                     "company": h.get("companyName") or "Amazon",
                     "location": ", ".join(x for x in (loc.get("city"), loc.get("countrySubdivision"), loc.get("country")) if x),
                     "category": "", "posted": _iso(h.get("postedDate")), "updated": _iso(h.get("updatedDate")),
-                    "kind": classify.kind(title, []), "field": tech.title_field(title)})
+                    "kind": classify.kind(title, []), "field": tech.title_field(title),
+                    "_basic": _strip_html(h.get("basicQualification") or ""), "_pref": "", "_desc": ""})
+    for r in out:
+        r["check"] = amazon_check(r.pop("_basic"), r.pop("_pref"), r.pop("_desc"))
     out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)
     return out
+
+
+MS_PREF = re.compile(r"\bmaster'?s\b|\bgraduate degree\b|\bm\.?s\.? (degree|in)\b|\bms\b(?= (degree|in\b))|advanced degree", re.I)
+
+
+MS_ONLY = re.compile(r"(working towards?|enrolled in|pursuing|currently in) (a |an |your )?master'?s\b", re.I)
+BACHELOR = re.compile(r"bachelor|undergrad|\bb\.?s\.?\b|or (above|higher|greater)", re.I)
+AMZ_DEGREE = [   # first match wins; only used when the general rules found no degree line
+    ("mba_only", re.compile(r"enrolled in (an? )?mba program", re.I)),
+    ("phd_only", re.compile(r"\bph\.?d\.? students?\b", re.I)),
+    ("ms_ok", re.compile(r"bachelor'?s? or (greater|higher)|\bmaster degree\b|"
+                         r"(enrolled in or have|have) completed an? bachelor'?s", re.I)),
+    ("other_only", re.compile(r"enrolled in an? (\w+ )?accredited [\w ]{3,40} program", re.I)),
+]
+
+
+def amazon_check(basic: str, pref: str, desc: str) -> dict:
+    """Can an MS student (graduating May 2028) apply? Read from the qualifications, as the rules read any JD.
+    degree: ms_only (asks for master's students) | ms_ok (bachelor's or above / bachelor's and master's) | ms_preferred (master's in the preferred list)
+            | ug_only | phd_only | mba_only | other_only (one named program) | ug_preferred | unclear;  grad: fits | misses | not_stated;  citizen: True/False.
+    verdict: ok (master's fits, nothing blocks) | no (one rule blocks) | check (not stated / unsure)."""
+    quals = " ".join(x for x in (basic, pref) if x)
+    e = eligibility.check(quals or desc)              # graduation date, citizenship, CPT: any line counts
+    lab, quo = e["labels"], dict(e["quotes"])
+    # Degree: the required list (basic) decides; the preferred list can only add "master's preferred".
+    degree, dq = "unclear", None
+    for text in (basic, basic + " " + desc if desc else ""):
+        if not text.strip():
+            continue
+        eb = eligibility.check(text)
+        degree, dq = eb["labels"]["degree"], eb["quotes"].get("degree")
+        if degree == "unclear":                         # Amazon's own wording the general rules don't know
+            for d, rx in AMZ_DEGREE:
+                if (q := eligibility._quote(rx, text)):
+                    degree, dq = d, q
+                    break
+        if degree != "unclear":
+            break
+    quo.pop("degree", None)
+    if dq:
+        quo["degree"] = dq
+    if degree == "ms_ok" and (q := eligibility._quote(MS_ONLY, basic or desc)) and not BACHELOR.search(q):
+        degree, quo["degree"] = "ms_only", q
+    # Amazon often lists "working towards a Bachelor's" as required and "... a Master's" as preferred: both apply.
+    if degree in ("ms_ok", "unclear", "ug_only") and pref and (m := MS_PREF.search(pref)):
+        degree, quo["degree"] = "ms_preferred", eligibility._quote(MS_PREF, pref)
+    citizen = lab["citizenship"] == "required"
+    if degree in ("ug_only", "phd_only", "mba_only", "other_only") or lab["grad"] == "misses" or citizen or lab["cpt"] == "rejected":
+        verdict = "no"
+    elif degree in ("ms_only", "ms_ok", "ms_preferred"):
+        verdict = "ok"
+    else:
+        verdict = "check"
+    return {"verdict": verdict, "degree": degree, "grad": lab["grad"], "citizen": citizen,
+            "cpt_rejected": lab["cpt"] == "rejected",
+            "quotes": {k: v for k, v in quo.items() if v and k in ("degree", "grad", "citizenship", "cpt")},
+            "rules": eligibility.RULES_VERSION}
 
 
 def _amazon_search_all(now) -> list[dict]:
@@ -586,6 +647,9 @@ def _amazon_search_all(now) -> list[dict]:
                     "category": j.get("job_category") or "",
                     "posted": posted, "updated": now - ago if ago is not None else posted,
                     "kind": classify.kind(title, []), "field": tech.title_field(title),
+                    "_basic": _strip_html(j.get("basic_qualifications") or ""),
+                    "_pref": _strip_html(j.get("preferred_qualifications") or ""),
+                    "_desc": _strip_html(j.get("description") or ""),
                 })
             if len(rows) < 100:
                 break
