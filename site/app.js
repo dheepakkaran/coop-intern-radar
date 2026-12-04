@@ -15,7 +15,7 @@
   if (![1, 2].includes(st.win)) st.win = 1;
   // job-board tabs: each role goes under the board behind its apply link (lists-only roles included)
   const BOARDS = [
-    ["all", "All boards", null, "Every board below. Tick <b>My checks</b> to keep only roles that pass all four checks."],
+    ["all", "All boards", null, "Every board below. Turn on <b>Eligible only</b> to keep the roles that pass all four checks."],
     ["gh", "Greenhouse", /(^|\.)greenhouse\.io$/, "<b>Free public API</b> (boards-api.greenhouse.io) · polled directly every 30 min · exact posting time"],
     ["ashby", "Ashby", /(^|\.)ashbyhq\.com$/, "<b>Free public API</b> (api.ashbyhq.com posting API) · polled directly every 30 min · exact posting time"],
     ["lever", "Lever", /(^|\.)lever\.co$/, "<b>Free public API</b> (api.lever.co/v0/postings) · polled directly every 30 min · exact posting time"],
@@ -163,8 +163,8 @@
       `<div class="drow"><b><i class="dot ${x.s}"></i>${esc(x.label)}</b><span><span class="v">${esc(x.word)}</span>${
         x.quote ? `<q>${esc(x.quote)}</q>` : ""}</span></div>`).join("")}</div>`).join("");
     const readers = steps.map((x) => `<div class="reader"><b><i class="dot ${x.on ? "ok" : x.tried || x.warn ? "warn" : "none"}"></i>${esc(x.text)}</b>${esc(x.tip)}</div>`).join("");
-    return `<div class="detail"><div class="dgrid">${secs}</div><div class="readers">${readers}</div>
-      <p class="dfoot">Found via ${esc(j.sources.join(", "))} · ${esc(postedText(j))}</p></div>`;
+    return `<div class="dgrid">${secs}</div><div class="readers">${readers}</div>
+      <p class="dfoot">Found via ${esc(j.sources.join(", "))} · ${esc(postedText(j))}</p>`;
   }
 
   const dateText = (t) => new Date(t * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -182,38 +182,33 @@
     }
   }
 
-  function row(j) {
-    const m = markOf(j);
-    const fresh = !j.reposted && Date.now() / 1000 - j.posted < 6 * 3600;
-    const [s, label] = status(j);
+  // one role -> the shared row model (ui.js draws it the same way on both pages)
+  function model(j) {
     const cats = categories(j);
     const tr = trail(j);
+    const [s] = status(j);
+    const bad = cats.find((c) => c.s === "bad"), warn = cats.find((c) => c.s === "warn"), none = cats.find((c) => c.s === "none");
+    const reason = bad ? { s: "bad", text: bad.short } : warn ? { s: "warn", text: warn.short }
+      : none ? { s: "none", text: "Description not read" } : { s: "ok", text: "All four checks pass" };
+    if (j.match === false && !bad && j.why_not) Object.assign(reason, { s: "bad", text: j.why_not });
+    const verdict = j.by === "you" ? { cls: s === "ok" ? "ok" : "no", text: s === "ok" ? "Shown by you" : "Hidden by you" }
+      : s === "ok" ? { cls: "ok", text: "Eligible" } : { cls: "no", text: "Not a match", tip: j.why_not || "" };
     const extra = Math.max(0, j.locations.length - 2) + (j.more_locations || 0);
     const loc = (j.locations.slice(0, 2).join(" · ") || "Location not listed") + (extra ? ` +${extra}` : "");
-    const meta = [loc, j.field, ...j.terms.slice(0, 2)].map((x) => `<span>${esc(x)}</span>`).join("");
-    const isOpen = open.has(j.url);
-    return `<li class="job${m === "applied" || m === "skip" ? " done" : ""}${isOpen ? " open" : ""}" data-url="${esc(j.url)}" data-key="${esc(mk(j))}">
-      <div class="jh"><div>
-          <div class="co"><b>${esc(j.company)}</b><span class="age${fresh ? " fresh" : ""}">${ago(j.posted)}</span>${
-            j.date_confirmed === false ? `<span class="kind nodate" title="No company board or posting gave a date: this is when a list added it or the radar first saw it. The job may be older.">Date not confirmed</span>` : ""}${
-            j.reposted ? `<span class="kind repost" title="Shown again ${ago(j.posted)}; the job itself was first posted ${dateText(j.reposted)}">Reposted · first posted ${dateText(j.reposted)}</span>` : ""}${
-            j.kind === "co-op" ? '<span class="kind coop">Co-op</span>' : '<span class="kind">Intern</span>'}</div>
-          <a class="title" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">${esc(j.title)}</a>
-          <div class="jmeta">${meta}</div>
-        </div>
-        <span class="status ${s}" title="${esc(label)}">${esc(label)}</span></div>
-      <div class="cats">${cats.map((c) => `<div class="cat" title="${esc(c.name + ": " + c.short)}"><i class="dot ${c.s}"></i><b>${c.name}</b><em>${esc(c.short)}</em></div>`).join("")}</div>
-      <div class="jf">${tr.html}
-        <div class="acts">
-          <button data-m="save" class="${m === "save" ? "on" : ""}">Save</button>
-          <button data-m="applied" class="${m === "applied" ? "on" : ""}">Applied</button>
-          <button data-m="skip" class="${m === "skip" ? "on" : ""}">Skip</button>
-          <i class="sep"></i>
-          <button class="more" data-open aria-expanded="${isOpen}">Details${ICON.chev}</button>
-        </div>
-      </div>
-      ${detail(j, cats, tr.steps)}
-    </li>`;
+    const tags = [];
+    if (j.kind === "co-op") tags.push({ cls: "coop", text: "Co-op" });
+    if (j.by === "agent") tags.push({ cls: "cc", text: "Corrected by Claude Code", tip: "Claude Code read the full posting and corrected this verdict" });
+    else if (j.checked) tags.push({ cls: "cc", text: "Claude Code ✓", tip: "Claude Code read the full posting and agrees" });
+    if (j.reposted) tags.push({ cls: "warn", text: "Repost", tip: `First posted ${dateText(j.reposted)}; shown again ${ago(j.posted)}` });
+    if (j.date_confirmed === false) tags.push({ cls: "muted", text: "Date unconfirmed", tip: "No board or posting gave a date: this is when a list added it or the radar first saw it" });
+    return {
+      key: mk(j), url: j.url, title: j.title, sub: [j.company, loc, j.field, j.terms[0]], tags,
+      fresh: !j.reposted && Date.now() / 1000 - j.posted < 6 * 3600 ? "new" : "",
+      checks: cats.map((c) => ({ name: c.name, s: c.s, word: c.short, quote: (c.rows.find((x) => x.quote) || {}).quote || "" })),
+      reason, verdict,
+      when: { main: ago(j.posted), sub: j.reposted ? `first ${dateText(j.reposted)}` : "", tip: postedText(j) },
+      detail: `<div class="dtrail">${tr.html}</div>${detail(j, cats, tr.steps)}`,
+    };
   }
 
   // ---- filters ----------------------------------------------------------------------------------------
@@ -252,21 +247,20 @@
     chips($("fields"), "fields");
   }
 
-  function buildBoards(now) {  // tab counts follow every filter except the board itself
+  function buildBoards(now) {  // counts follow every filter except the board itself
     const board = st.board;
     st.board = "all";
     const pool = data.jobs.filter((j) => visible(j, now));
     st.board = board;
     const n = (k) => (k === "all" ? pool.length : pool.filter((j) => boardOf(j) === k).length);
-    $("board").innerHTML = BOARDS.map(([k, label]) => {
-      const c = n(k);
-      return `<button data-v="${k}" role="tab" class="${c ? "" : "empty"}" aria-selected="${k === board}">${esc(label)}<span>${c}</span></button>`;
-    }).join("");
-    $("board").querySelectorAll("button").forEach((b) => {
-      b.classList.toggle("on", b.dataset.v === board);
-      b.onclick = () => { st.board = b.dataset.v; save(); render(); };
-    });
+    UI.picker($("board"), BOARDS.map(([k, label, , tip]) => ({ key: k, label, count: n(k), always: k === "all", tip: tip.replace(/<[^>]+>/g, "") })),
+      board, (v) => { st.board = v; save(); render(); });
     $("boardnote").innerHTML = (BOARDS.find(([k]) => k === board) || BOARDS[0])[3];
+  }
+
+  const DEFAULTS = { kind: "all", fields: [], places: [], term: "", repost: false, cc: false, hideDone: true };
+  function moreCount() {   // how many filters inside the Filters menu differ from the defaults
+    return ["kind", "term", "repost", "cc", "hideDone"].filter((k) => st[k] !== DEFAULTS[k]).length + st.fields.length + st.places.length;
   }
 
   function render() {
@@ -274,11 +268,11 @@
     const now = Date.now() / 1000;
     buildBoards(now);
     const list = data.jobs.filter((j) => visible(j, now));
-    $("jobs").innerHTML = list.map(row).join("");
+    $("jobs").innerHTML = list.map((j) => UI.row(model(j), open.has(mk(j)))).join("");
     $("empty").hidden = list.length > 0;
-    const co = list.filter((j) => j.kind === "co-op").length;
-    const cc = list.filter(ccDone).length;
-    $("count").textContent = `${list.length} roles · ${co} co-op · ${cc} verified by Claude Code`;
+    const ok = list.filter((j) => j.match !== false).length;
+    $("count").textContent = `${list.length} ${list.length === 1 ? "role" : "roles"} · ${ok} eligible · ${list.filter(ccDone).length} verified by Claude Code`;
+    UI.badge($("fcount"), moreCount());
   }
 
   function seg(el, key, cast) {
@@ -302,25 +296,15 @@
     $(id).onchange = (e) => { st[key] = e.target.checked; save(); render(); };
   }
 
-  $("jobs").addEventListener("click", (ev) => {
-    const li = ev.target.closest(".job");
-    if (!li) return;
-    const url = li.dataset.url;
-    const key = li.dataset.key;
-    const more = ev.target.closest("[data-open]");
-    if (more) {
-      if (open.has(url)) open.delete(url); else open.add(url);
-      li.classList.toggle("open");
-      more.setAttribute("aria-expanded", li.classList.contains("open"));
-      return;
-    }
-    const b = ev.target.closest("button[data-m]");
-    if (!b) return;
-    marks[key] = marks[key] === b.dataset.m ? undefined : b.dataset.m;
-    if (!marks[key]) delete marks[key];
-    store.set("radar.marks", marks);
-    render();
-  });
+  UI.bindRows($("jobs"), open, () => render());
+  UI.menus();
+  function reset() {
+    Object.assign(st, JSON.parse(JSON.stringify(DEFAULTS)), { q: "", mine: false });
+    fieldsFor = null;   // redraw the field chips with nothing selected
+    save(); $("q").value = ""; init(data);
+  }
+  $("freset").onclick = reset;
+  $("freset2").onclick = reset;
 
   function init(d) {
     data = d;
@@ -331,13 +315,8 @@
     const verified = matches.filter(ccDone).length;
     $("k24").textContent = matches.filter((j) => j.posted >= now - 86400).length;
     $("k48").textContent = matches.length;
-    $("kcc").innerHTML = matches.length ? `${verified}<small>of ${matches.length}</small>` : "–";
+    $("kcc").innerHTML = matches.length ? `${verified}<small>/${matches.length}</small>` : "–";
     $("kall").textContent = freshJobs.length;
-
-    const tech = freshJobs.filter((j) => j.why_not !== NOT_TECH).length;
-    $("funnel").innerHTML = [[freshJobs.length, "US co-ops & internships"], [tech, "tech roles"],
-      [matches.length, "pass all four checks"], [verified, "verified by Claude Code"]]
-      .map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join("");
 
     const a = m.agent || {};
     const stale = a.hours_since == null || a.hours_since > 6 || a.ok === false;
