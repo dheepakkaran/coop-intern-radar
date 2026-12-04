@@ -16,15 +16,25 @@
     ["openai", "OpenAI", "OpenAI's own Ashby job board · intern, residency, fellowship and student roles · published time only"],
     ["anthropic", "Anthropic", "Anthropic's own Greenhouse job board · intern, residency, fellowship and student roles · posted and updated times"],
     ["nvidia", "NVIDIA", "NVIDIA's own Workday site · its Intern job type, US only · read every 6 h, each description read once"],
+    ["apple", "Apple", "jobs.apple.com · Students: Internships team, US · read every 6 h, each description read once"],
+    ["adobe", "Adobe", "Adobe's own Workday site · its Intern job type, US only · read every 6 h, each description read once"],
+    ["intel", "Intel", "Intel's own Workday site · its Intern job type, US places only · read every 6 h, each description read once"],
+    ["salesforce", "Salesforce", "Salesforce's own Workday site · its Intern job types, US only · read every 6 h, each description read once"],
+    ["qualcomm", "Qualcomm", "Qualcomm's own careers site (Eightfold) · intern titles, US only · read every 6 h, each description read once", /^qualcomm/i],
+    ["microsoft", "Microsoft", "Microsoft's own careers site (Eightfold) · intern titles, US only · read every 6 h, each description read once", /^microsoft/i],
   ];
   const RECENT = [
-    ["apple", "Apple", /^apple\b/i], ["microsoft", "Microsoft", /^microsoft/i], ["meta", "Meta", /^(meta\b|facebook)/i],
-    ["tesla", "Tesla", /^tesla/i], ["intel", "Intel", /^intel\b/i],
-    ["amd", "AMD", /^(amd\b|advanced micro devices)/i], ["qualcomm", "Qualcomm", /^qualcomm/i], ["ibm", "IBM", /^ibm\b/i],
-    ["adobe", "Adobe", /^adobe/i], ["salesforce", "Salesforce", /^salesforce/i], ["netflix", "Netflix", /^netflix/i],
+    ["meta", "Meta", /^(meta\b|facebook)/i],
+    ["tesla", "Tesla", /^tesla/i],
+    ["amd", "AMD", /^(amd\b|advanced micro devices)/i], ["ibm", "IBM", /^ibm\b/i],
+    ["netflix", "Netflix", /^netflix/i],
     ["cisco", "Cisco", /^cisco/i],
   ];
   const isFull = (co) => FULL.some(([k]) => k === co);
+  // A big company whose own site has not been read yet (it slows readers down) shows its job-board roles instead;
+  // the 4th field is the company-name pattern for that (Microsoft, Qualcomm).
+  const hasFull = (co) => isFull(co) && (!(FULL.find(([k]) => k === co)[3]) || !!(full[co] && full[co].at));
+  const boardRx = (co) => (FULL.find(([k]) => k === co) || RECENT.find(([k]) => k === co))[FULL.some(([k]) => k === co) ? 3 : 2];
   const known = (co) => isFull(co) || RECENT.some(([k]) => k === co);
   if (known(location.hash.slice(1).toLowerCase())) st.co = location.hash.slice(1).toLowerCase();
   if (!known(st.co)) st.co = "amazon";
@@ -54,9 +64,9 @@
     return (j.posted || 0) >= cut ? "new" : (j.updated || 0) >= cut ? "upd" : "";
   };
   function rowsOf(co) {
-    if (isFull(co)) return ((full[co] || {}).jobs || []).map((j) => ({ ...j, key: j.url }));
+    if (hasFull(co)) return ((full[co] || {}).jobs || []).map((j) => ({ ...j, key: j.url }));
     if (!board) return [];
-    const rx = RECENT.find(([k]) => k === co)[2];
+    const rx = boardRx(co);
     const cut = Date.now() / 1000 - 2 * 86400;
     return board.jobs.filter((j) => !j.reposted && j.posted >= cut && rx.test((j.company || "").trim())).map((j) => ({
       key: j.key || j.url, url: j.url, title: j.title, company: j.company, category: j.field || "",
@@ -117,19 +127,19 @@
   const open = new Set();
   const moreCount = () => ["kind", "fresh", "hideDone"].filter((k) => st[k] !== DEFAULTS[k]).length;
   function render() {
-    const items = FULL.map(([k, label, tip]) => ({ key: k, label, badge: "Full list", tip, always: true,
-      count: full[k] ? rowsOf(k).length : null }));
+    const items = FULL.map(([k, label, tip]) => ({ key: k, label, badge: hasFull(k) ? "Full list" : "", tip, always: true,
+      count: full[k] || (!hasFull(k) && board) ? rowsOf(k).length : null }));
     const recent = RECENT.map(([k, label]) => ({ key: k, label, count: board ? rowsOf(k).length : 0,
       tip: "Roles from the job boards and lists in the last 2 days" })).sort((a, b) => b.count - a.count);
     UI.picker($("cos"), [...items, { sep: "Last 2 days" }, ...recent], st.co, (v) => {
       st.co = v; open.clear(); save(); history.replaceState(null, "", `#${v}`); render();
     });
-    const fullCo = FULL.find(([k]) => k === st.co);
-    const name = fullCo ? fullCo[1] : RECENT.find(([k]) => k === st.co)[1];
+    const fullCo = hasFull(st.co) ? FULL.find(([k]) => k === st.co) : null;
+    const name = (FULL.find(([k]) => k === st.co) || RECENT.find(([k]) => k === st.co))[1];
     const src = full[st.co];
     $("coSrc").innerHTML = fullCo
       ? `<b>${esc(name)}</b> · every US internship on its own site, any age · ${esc(fullCo[2])} · ${src && src.at ? `read ${ago(src.at)}` : "loading…"}`
-      : `<b>${esc(name)}</b> · roles from the job boards and lists in the last 2 days (its own site is not read in full yet)`;
+      : `<b>${esc(name)}</b> · roles from the job boards and lists in the last 2 days (${isFull(st.co) ? "its own site has not been read yet: it slows readers down, the next read tries again" : "its own site is not read in full yet"})`;
     $("supd").textContent = src && src.at ? `${name} read ${ago(src.at)}` : board ? `Updated ${ago(board.meta.generated)}` : "Loading…";
 
     const all = rowsOf(st.co);
@@ -139,7 +149,7 @@
     $("kUpd").textContent = n((j) => freshOf(j) === "upd");
     $("kMs").textContent = n((j) => j.check.verdict === "ok");
     const list = visible(all);
-    const loading = fullCo ? !src : !board;
+    const loading = isFull(st.co) && !(st.co in full) ? true : fullCo ? !src : !board;
     $("jobs").innerHTML = list.map((j) => UI.row(model(j), open.has(j.key))).join("");
     $("empty").hidden = loading || list.length > 0;
     // a full list with no student roles at all says so, instead of blaming the filters

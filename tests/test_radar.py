@@ -2238,3 +2238,61 @@ def test_build_reads_big_company_every_n_hours_unless_pending(tmp_path):
     run(now + 3600)          # all read: not due for 6 h
     run(now + 7 * 3600)      # due
     assert calls == [now, now + 1800, now + 7 * 3600]
+
+
+def test_apple_full_list_reads_minimum_and_preferred(monkeypatch):
+    """Apple tab (2026-12-04): Students: Internships team in the US; the details page keeps the fields under
+    jobDetails.jobsData with Minimum / Preferred Qualifications apart; the title's level (Masters / PhD) wins."""
+    monkeypatch.setattr(ats, "FULL_READ_GAP", 0)
+    def page(data):
+        return "<script>window.__staticRouterHydrationData = JSON.parse(" + json.dumps(json.dumps({"loaderData": data})) + ");</script>"
+    search = {"search": {"totalRecords": 2, "searchResults": [
+        {"id": "1-01", "positionId": "1", "postingTitle": "Applied Data Solutions Program, Internships – Summer 2027",
+         "transformedPostingTitle": "ads", "postDateInGMT": "2026-08-27T20:41:24.044Z",
+         "locations": [{"city": "Austin", "stateProvince": "Texas"}], "team": {"teamName": "Internships"}},
+        {"id": "2-01", "positionId": "2", "postingTitle": "Software PhD Internships", "transformedPostingTitle": "sw",
+         "postDateInGMT": "2026-08-01T00:00:00Z", "locations": [{"name": "United States"}]}]}}
+    details = {"1-01": {"minimumQualifications": "<p>Pursuing an undergraduate or graduate degree in Computer Science.</p>",
+                        "preferredQualifications": "", "description": "Data work.", "postDateInGMT": "2026-08-27T20:41:24.044Z"},
+               "2-01": {"minimumQualifications": "Pursuing a PhD.", "preferredQualifications": "", "description": ""}}
+
+    def get_text(url, **k):
+        if "/search?" in url:
+            return page(search)
+        return page({"jobDetails": {"jobsData": details[url.split("/details/")[1].split("/")[0]]}})
+    monkeypatch.setattr(ats, "get_text", get_text)
+    rows = {r["id"]: r for r in ats.fetch_apple_all("", "Apple", cache={})}
+    assert rows["1"]["check"]["verdict"] == "ok" and "undergraduate or graduate" in rows["1"]["check"]["quotes"]["degree"]
+    assert rows["1"]["location"] == "Austin, Texas"
+    assert rows["2"]["check"]["degree"] == "phd_only"
+
+
+def test_eightfold_full_list(monkeypatch):
+    """Microsoft / Qualcomm / Netflix tabs (2026-12-04): /api/pcsx search (robots.txt allows it) matches loosely,
+    so 'Director of Internal Audit' is dropped by the title; US places only; each description read once."""
+    monkeypatch.setattr(ats, "FULL_READ_GAP", 0)
+    monkeypatch.setattr(ats, "EIGHTFOLD_PAGE_GAP", 0)
+    pos = lambda i, name, loc: {"id": i, "name": name, "standardizedLocations": [loc], "postedTs": 1_796_000_000 + i,
+                                "positionUrl": f"/careers/job/{i}", "department": "Research"}
+    pages = {("intern", 0): [pos(1, "Research Intern - Cryptography", "Redmond, WA, US"),
+                             pos(2, "Director of Internal Audit", "Redmond, WA, US"),
+                             pos(3, "Software Engineering Intern", "Hyderabad, TS, IN")]}
+    reads = []
+
+    def gj(url, **k):
+        if "/search?" in url:
+            q = url.split("query=")[1].split("&")[0]
+            start = int(url.split("start=")[1].split("&")[0])
+            ps = pages.get((q, start), [])
+            return {"data": {"positions": ps, "count": len(ps)}}
+        reads.append(url)
+        return {"data": {"jobDescription": "<p>Currently enrolled in a PhD program in computer science.</p>",
+                         "postedTs": 1_796_000_001}}
+    monkeypatch.setattr(ats, "get_json", gj)
+    cache = {}
+    rows = ats.fetch_eightfold_all("apply.careers.microsoft.com|microsoft.com", "Microsoft", cache=cache)
+    assert [r["id"] for r in rows] == ["1"]
+    assert rows[0]["url"] == "https://apply.careers.microsoft.com/careers/job/1"
+    assert rows[0]["check"]["degree"] == "phd_only" and rows[0]["check"]["verdict"] == "no"
+    ats.fetch_eightfold_all("apply.careers.microsoft.com|microsoft.com", "Microsoft", cache=cache)
+    assert len(reads) == 1

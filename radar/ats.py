@@ -586,7 +586,8 @@ AMZ_DEGREE = [   # first match wins; only used when the general rules found no d
 # so JD terms are not used here (2026-12-04 audit: consultants, supply chain and ASIC roles all "passed" on JD terms).
 TAB_TECH = re.compile(r"system development engineer|quality assurance engineer|student researcher|\bresearch intern|user experience engineer|"
                       r"firmware|security engineer|business intelligence|applied scien|research scien|data scien|"
-                      r"\blibrar(y|ies) intern|\bcuda\b", re.I)   # NVIDIA's Math / Sparse Linear Algebra Libraries (CUDA)
+                      r"\blibrar(y|ies) intern|\bcuda\b|"     # NVIDIA's Math / Sparse Linear Algebra Libraries (CUDA)
+                      r"\bsecurity\b[^,]*\bengineering|\bcyber|\bembedded (software|engineering)", re.I)   # Qualcomm, 2026-12-04
 
 
 def tab_tech(title: str) -> bool:
@@ -800,6 +801,12 @@ FULL_BOARDS = {
     "openai": ("ashby", "openai", "OpenAI", 0),
     "anthropic": ("greenhouse", "anthropic", "Anthropic", 0),
     "nvidia": ("workday", "nvidia.wd5.myworkdayjobs.com|nvidia|NVIDIAExternalCareerSite", "NVIDIA", 6),
+    "adobe": ("workday", "adobe.wd5.myworkdayjobs.com|adobe|external_experienced", "Adobe", 6),
+    "intel": ("workday", "intel.wd1.myworkdayjobs.com|intel|External", "Intel", 6),
+    "salesforce": ("workday", "salesforce.wd12.myworkdayjobs.com|salesforce|External_Career_Site", "Salesforce", 6),
+    "apple": ("apple", "", "Apple", 6),
+    "microsoft": ("eightfold", "apply.careers.microsoft.com|microsoft.com", "Microsoft", 6),
+    "qualcomm": ("eightfold", "careers.qualcomm.com|qualcomm.com", "Qualcomm", 6),
 }
 FULL_NEW_JDS = 40
 FULL_READ_GAP = 2     # seconds between description reads on one site
@@ -857,8 +864,10 @@ def cached_detail(cache: dict | None, url: str, title: str, read, budget: list) 
             time.sleep(FULL_BACKOFF)
         except (urllib.error.URLError, TimeoutError, ValueError):
             return None                 # this one role stays pending; the next read tries it again
+    # jd: one text, or (required, preferred, description) when the site keeps them apart (Apple)
+    basic, pref, desc = jd if isinstance(jd, tuple) else ("", "", jd)
     c = {"rules": eligibility.RULES_VERSION, "title": title, "posted": posted, "places": places, "us": us,
-         "check": master_check("", "", NOT_THIS_ROLE.sub("", jd or ""), title)}
+         "check": master_check(basic or "", pref or "", NOT_THIS_ROLE.sub("", desc or ""), title)}
     if cache is not None:
         cache[url] = c
     return c
@@ -963,7 +972,107 @@ def fetch_workday_all(token: str, company: str, now=None, cache=None) -> list[di
     return out
 
 
-FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all, "workday": fetch_workday_all}
+def fetch_apple_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+    """Every US internship on jobs.apple.com (Apple's own Students: Internships team), any age. The details page
+    keeps Minimum and Preferred Qualifications apart, so the check reads them like Google's (cached per role)."""
+    budget, out = [FULL_NEW_JDS], []
+
+    def hydration(url):
+        m = APPLE_DATA.search(get_text(url))
+        if not m:
+            raise ValueError("apple: no hydration data (page layout changed?)")
+        return json.loads(json.loads(m.group(1))).get("loaderData") or {}
+
+    for page in range(1, 6):
+        sr = hydration("https://jobs.apple.com/en-us/search?sort=newest&location=united-states-USA"
+                       f"&team=internships-STDNT-INTRN&page={page}").get("search") or {}
+        rows = sr.get("searchResults") or []
+        for j in rows:
+            title = (j.get("postingTitle") or "").strip()
+            url = f"https://jobs.apple.com/en-us/details/{j.get('id') or j.get('positionId')}/{j.get('transformedPostingTitle') or ''}"
+            places = [", ".join(x for x in (l.get("city"), l.get("stateProvince")) if x) or (l.get("name") or "")
+                      for l in j.get("locations") or []]
+
+            def read(url=url, j=j):
+                d = hydration(url).get("jobDetails") or {}
+                d = d.get("jobsData") or d            # the fields sit one level down (2026-12-04)
+                return ((d.get("minimumQualifications") or "", d.get("preferredQualifications") or "",
+                         " ".join(x for x in (d.get("jobSummary"), d.get("description")) if x)),
+                        iso(d.get("postDateInGMT")), None, True)
+            c = cached_detail(cache, url, title, read, budget)
+            posted = iso(j.get("postDateInGMT"))
+            out.append({"id": str(j.get("positionId") or j.get("id")), "title": title, "url": url, "company": company,
+                        "location": " · ".join(places[:3]) + (f" +{len(places) - 3}" if len(places) > 3 else ""),
+                        "category": ((j.get("team") or {}).get("teamName") or ""), "posted": posted, "updated": posted,
+                        "kind": classify.kind(title, []), "field": tech.title_field(title),
+                        "check": c["check"] if c else _pending_check(title)})
+        if len(rows) < 20 or page * 20 >= (sr.get("totalRecords") or 0):
+            break
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
+EIGHTFOLD_PAGE_GAP = 3   # seconds between search pages: Eightfold answers 429 to quick reads
+
+
+def _patient_json(url):
+    """get_json that waits out one 429 / 403 (FULL_BACKOFF) before giving up: the list pages must come through."""
+    try:
+        return get_json(url)
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 429):
+            raise
+        time.sleep(FULL_BACKOFF)
+        return get_json(url)
+
+
+def fetch_eightfold_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+    """Every US internship on an Eightfold careers site (Microsoft, Qualcomm, Netflix): /api/pcsx, which their
+    robots.txt allows. The search matches loosely ('Internal Audit' for 'intern'), so the title must say intern /
+    co-op. postedTs = posted; each description read once (cached)."""
+    host, domain = token.split("|")
+    api = f"https://{host}/api/pcsx"
+    budget, out, seen = [FULL_NEW_JDS], [], set()
+    for query in ("intern", "co-op"):
+        for page in range(30):
+            if page or query != "intern":
+                time.sleep(EIGHTFOLD_PAGE_GAP)
+            d = (_patient_json(f"{api}/search?domain={domain}&query={query}&location=United%20States&start={page * 10}"
+                               f"&sort_by=timestamp") or {}).get("data") or {}
+            ps = d.get("positions") or []
+            for p in ps:
+                title, pid = (p.get("name") or "").strip(), p.get("id")
+                if not title or pid in seen:
+                    continue
+                seen.add(pid)
+                if not classify.INTERN.search(title) or classify.FOREIGN_TITLE.search(title):
+                    continue
+                places = p.get("standardizedLocations") or p.get("locations") or []
+                # "City, State, CC": the last part is a country code ("Hyderabad, TS, IN" is India, not Indiana)
+                codes = [x.rsplit(",", 1)[-1].strip() for x in places if x.count(",") >= 2]
+                if not (("US" in codes) if codes else classify.is_us(places, None)):
+                    continue
+                places = [x for x in places if not codes or x.rsplit(",", 1)[-1].strip() == "US"] or places
+                url = f"https://{host}{p.get('positionUrl') or '/careers/job/' + str(pid)}"
+
+                def read(pid=pid):
+                    x = (get_json(f"{api}/position_details?position_id={pid}&domain={domain}&hl=en") or {}).get("data") or {}
+                    return _strip_html(x.get("jobDescription") or ""), x.get("postedTs"), None, True
+                c = cached_detail(cache, url, title, read, budget)
+                posted = p.get("postedTs") or p.get("creationTs")
+                out.append({"id": str(pid), "title": title, "url": url, "company": company,
+                            "location": " · ".join(places[:3]) + (f" +{len(places) - 3}" if len(places) > 3 else ""),
+                            "category": p.get("department") or "", "posted": posted, "updated": posted,
+                            "kind": classify.kind(title, []), "field": tech.title_field(title),
+                            "check": c["check"] if c else _pending_check(title)})
+            if len(ps) < 10 or (page + 1) * 10 >= (d.get("count") or 0):
+                break
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
+FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all, "workday": fetch_workday_all,
+              "apple": fetch_apple_all, "eightfold": fetch_eightfold_all}
 
 
 def _amazon_search_all(now) -> list[dict]:
