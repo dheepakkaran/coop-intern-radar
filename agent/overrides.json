@@ -1,25 +1,4 @@
 {
- "allstate insurance company|allstate technology solutions internship summer 2027": {
-  "company": "Allstate Insurance Company",
-  "confidence": 85,
-  "jd_hash": "fbb727d00b3dec7a",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "unclear",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "sponsorship": "Allstate generally does not sponsor individuals for employment-based visas for this position."
-  },
-  "read_at": 1796323401,
-  "tech": "Software",
-  "title": "Allstate Technology Solutions Internship - Summer 2027",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
  "analysis group|data science intern": {
   "company": "Analysis Group",
   "confidence": 88,
@@ -42,6 +21,27 @@
   "title": "Data Science Intern",
   "us": true,
   "was": "needs review: cpt"
+ },
+ "blue cross blue shield of massachusetts|healthcare data analytics cost reporting intern": {
+  "company": "Blue Cross Blue Shield of Massachusetts",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Academic Focus: Currently pursuing a Bachelor's or Master's degree in Data Analytics, Health Informatics, Computer Science, Finance, Business Analytics, or a related quantitative field."
+  },
+  "read_at": 1796358791,
+  "tech": "Data",
+  "title": "Healthcare Data Analytics & Cost Reporting Intern",
+  "us": true,
+  "was": "unverified: no job description"
  },
  "diamond foundry|front end engineering team intern": {
   "company": "Diamond Foundry",
@@ -83,27 +83,6 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
- "first premier bank|software development intern": {
-  "company": "First PREMIER Bank",
-  "confidence": 88,
-  "jd_hash": "57df81ec5c16e772",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Skills and Qualifications Applicant should be enrolled in or pursuing higher education"
-  },
-  "read_at": 1796228067,
-  "tech": "Software",
-  "title": "Software Development Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "garmin international|software engineer intern": {
   "company": "Garmin International",
   "confidence": 88,
@@ -125,31 +104,10 @@
   "us": true,
   "was": "needs review: degree"
  },
- "genentech|summer intern ai for drug discovery": {
-  "company": "Genentech",
-  "confidence": 94,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Must be pursuing a Master's Degree (enrolled student)."
-  },
-  "read_at": 1796316586,
-  "tech": "AI/ML",
-  "title": "Summer Intern - AI for Drug Discovery",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "hyundai motor company|ux prototype intern": {
+ "hyundai motor company|adas software engineer intern": {
   "company": "Hyundai Motor Company",
-  "confidence": 85,
-  "jd_hash": "279026dd52e49c48",
+  "confidence": 88,
+  "jd_hash": "ead9c075277653bd",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -159,60 +117,18 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a bachelor's or master's degree in computer science, game development, software engineering, or a related field.",
+   "degree": "Currently pursuing a full-time engineering degree with a focus on electrical engineering, computer science, aerospace engineering, robotics, or a related field.",
    "sponsorship": "This position is not eligible for employment-based immigration sponsorship."
   },
-  "read_at": 1796258476,
+  "read_at": 1796358791,
   "tech": "Software",
-  "title": "UX Prototype Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
- "intuitive surgical|ai solutions engineer intern global operations": {
-  "company": "Intuitive Surgical",
-  "confidence": 92,
-  "jd_hash": "8768bd8baefddc4f",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Current enrollment in a Computer Science, Data Science, Engineering, Operations Research, Information Systems, or related degree-seeking program at the Bachelor's or Master's level."
-  },
-  "read_at": 1796180957,
-  "tech": "AI/ML",
-  "title": "AI Solutions Engineer Intern - Global Operations",
+  "title": "ADAS Software Engineer Intern",
   "us": true,
   "was": "needs review: degree"
  },
- "intuitive surgical|data science analytics engineering intern": {
-  "company": "Intuitive Surgical",
-  "confidence": 93,
-  "jd_hash": "8768bd8baefddc4f",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Current enrollment in a Computer Science, Data Science, Engineering, Operations Research, Information Systems, or related degree-seeking program at the Bachelor's or Master's level."
-  },
-  "read_at": 1796180957,
-  "tech": "Data",
-  "title": "Data Science & Analytics Engineering Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
- "kla|computer vision algorithm engineering intern": {
-  "company": "KLA",
-  "confidence": 94,
+ "jabil|software engineer intern power electronics": {
+  "company": "Jabil",
+  "confidence": 85,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
@@ -223,54 +139,77 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a Master's or Ph.D. degree in Computer Science, Electrical Engineering, Robotics, or a related field with a strong focus on computer vision or image processing."
+   "degree": "Students Pursuing Bachelors (Rising Senior) or Masters' degree."
   },
-  "read_at": 1796262342,
-  "tech": "AI/ML",
-  "title": "Computer Vision / Algorithm Engineering Intern",
+  "read_at": 1796358791,
+  "tech": "Software",
+  "title": "Software Engineer Intern - Power Electronics",
   "us": true,
   "was": "unverified: no job description"
  },
- "m t bank|technology intern": {
-  "company": "M&T Bank",
-  "confidence": 85,
-  "jd_hash": "101bc3c3221af9f2",
+ "keysight technologies|machine learning engineer intern": {
+  "company": "Keysight Technologies",
+  "confidence": 88,
+  "jd_hash": "91e4b7e21c2e669e",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "MS students with substantial research or project experience will be considered.",
+   "grad": "Candidates who wish to be considered must be currently enrolled in an accredited college/university as of September 2027."
+  },
+  "read_at": 1796358791,
+  "tech": "AI/ML",
+  "title": "Machine Learning Engineer Intern",
+  "us": true,
+  "was": "needs review: grad"
+ },
+ "kla|machine learning ai intern physics informed modeling of wafer shape and": {
+  "company": "KLA",
+  "confidence": 90,
+  "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
    "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
+   "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a minimum of a Bachelor's degree in Computer Science, Computer Engineering, Software Development or related STEM field",
-   "sponsorship": "Work Visa Sponsorship not offered for this role"
+   "degree": "MS or PhD level student"
   },
-  "read_at": 1796316586,
-  "tech": "Software",
-  "title": "Technology Intern",
+  "read_at": 1796358791,
+  "tech": "AI/ML",
+  "title": "Machine Learning / AI Intern: Physics-Informed Modeling of Wafer Shape and",
   "us": true,
-  "was": "fails: degree"
+  "was": "unverified: no job description"
  },
- "mubit|research intern": {
-  "company": "Mubit",
-  "confidence": 93,
+ "life time|machine learning intern": {
+  "company": "Life Time",
+  "confidence": 92,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
-   "degree": "unclear",
+   "degree": "ms_ok",
    "grad": "not_stated",
    "sponsorship": "silent"
   },
   "now": "match",
-  "quotes": {},
-  "read_at": 1796258476,
+  "quotes": {
+   "degree": "Currently pursuing a degree in Computer Science, Machine Learning, or a related field"
+  },
+  "read_at": 1796358791,
   "tech": "AI/ML",
-  "title": "Research Intern",
+  "title": "Machine Learning Intern",
   "us": true,
-  "was": "not an AI/ML, Data or Software role"
+  "was": "unverified: no job description"
  },
  "national laboratory of the rockies|graduate intern power system protection study for ibrs and data centers": {
   "company": "National Laboratory of the Rockies",
@@ -293,10 +232,10 @@
   "us": true,
   "was": "match"
  },
- "opensesame|ai intern": {
-  "company": "OpenSesame",
-  "confidence": 85,
-  "jd_hash": "ad9835ee1839b565",
+ "northeastern university|data analyst intern": {
+  "company": "Northeastern University",
+  "confidence": 92,
+  "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -306,34 +245,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Eligibility and location: Must be a current student enrolled in a college/university program or have graduated within the past 12 months (undergraduate, postgraduate, or associate programs accepted)."
+   "degree": "Currently pursuing an MS Degree candidate in Data Analysis, Statistics, Math, IS, Analytics, Data Science, or related field"
   },
-  "read_at": 1796182757,
-  "tech": "AI/ML",
-  "title": "AI Intern",
+  "read_at": 1796358791,
+  "tech": "Data",
+  "title": "Data Analyst Intern",
   "us": true,
-  "was": "needs review: degree"
- },
- "opensesame|ai internship summer 2027": {
-  "company": "OpenSesame",
-  "confidence": 85,
-  "jd_hash": "ad9835ee1839b565",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Eligibility and location: Must be a current student enrolled in a college/university program or have graduated within the past 12 months (undergraduate, postgraduate, or associate programs accepted)."
-  },
-  "read_at": 1796167201,
-  "tech": "AI/ML",
-  "title": "AI Internship - Summer 2027",
-  "us": true,
-  "was": "needs review: degree"
+  "was": "unverified: no job description"
  },
  "podium|software engineer intern": {
   "company": "Podium",
@@ -377,69 +295,5 @@
   "title": "Data Science Intern - Workforce Intelligence",
   "us": true,
   "was": "needs review: degree"
- },
- "synopsys|technical engineering intern": {
-  "company": "Synopsys",
-  "confidence": 95,
-  "jd_hash": "d9efea4f43c29050",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Educational background : Currently pursuing a Master's degree in Computer Engineering, Electrical Engineering, Computer Science, Artificial Intelligence, Machine Learning, Data Science, or a related technical field"
-  },
-  "read_at": 1796169001,
-  "tech": "AI/ML",
-  "title": "Technical-Engineering Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
- "vibrantz technologies|business intelligence intern": {
-  "company": "Vibrantz Technologies",
-  "confidence": 90,
-  "jd_hash": "4b117022a52bf47b",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a degree in Computer Science, Information Systems, Data Analytics, Engineering, or a related field, or equivalent self-directed learning and project work."
-  },
-  "read_at": 1796217268,
-  "tech": "Data",
-  "title": "Business Intelligence Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
- "w r berkley|data science intern": {
-  "company": "W.R. Berkley",
-  "confidence": 93,
-  "jd_hash": "2be368e3fd1d8314",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "The Data Science Intern position is designed for students pursuing undergraduate or graduate degrees in Data Science, Statistics, Mathematics, Computer Science, or related fields.",
-   "sponsorship": "Sponsorship not Offered for this Role"
-  },
-  "read_at": 1796256676,
-  "tech": "Data",
-  "title": "Data Science Intern",
-  "us": true,
-  "was": "needs review: sponsorship"
  }
 }
