@@ -584,7 +584,7 @@ AMZ_DEGREE = [   # first match wins; only used when the general rules found no d
 # Company tabs (Amazon, Google): a role counts when its title is AI/ML, Data or Software (tech.title_field) or one of
 # these tech titles the general list leaves out. Their JDs carry company-wide boilerplate ("machine learning", "AWS"),
 # so JD terms are not used here (2026-12-04 audit: consultants, supply chain and ASIC roles all "passed" on JD terms).
-TAB_TECH = re.compile(r"system development engineer|quality assurance engineer|student researcher|\bresearch intern|user experience engineer|"
+TAB_TECH = re.compile(r"system development engineer|quality assurance engineer|student researcher|\bresearch(er)? intern|user experience engineer|"
                       r"firmware|security engineer|business intelligence|applied scien|research scien|data scien|"
                       r"\blibrar(y|ies) intern|\bcuda\b|"     # NVIDIA's Math / Sparse Linear Algebra Libraries (CUDA)
                       r"\bsecurity\b[^,]*\bengineering|\bcyber|\bembedded (software|engineering)", re.I)   # Qualcomm, 2026-12-04
@@ -793,6 +793,9 @@ def fetch_google_all(now=None) -> list[dict]:
 
 # ---- Full lists from a lab's own job board: OpenAI (Ashby), Anthropic (Greenhouse); 2026-12-04 ----------------
 # AI labs name student roles Residency / Fellowship / Student Researcher more often than "intern".
+# Full-time jobs about the intern program are not internships (Microsoft "Senior Program Manager, Intern Program
+# Innovation", "Business Program Manager, Global Intern Experience", 2026-12-04)
+STAFF_TITLE = re.compile(r"\b(senior|sr\.|principal|director|head of)\b|\bintern(ship)? (program|experience)\b", re.I)
 LAB_STUDENT = re.compile(r"\b(residen(t|cy)|fellows?(hip)?|student|university grad|new grad)\b", re.I)
 # tab key -> (board kind, board token, company name, read every N hours). Big companies' own sites rate-limit
 # fast reads (Microsoft 429 and Netflix 403 on a second request, 2026-12-04), so they are read every 6 h, each
@@ -821,6 +824,8 @@ def _lab_row(title, intern_type, locs, countries, jid, url, company, category, p
     """One full-list row, or None when it is not a US student role."""
     title = (title or "").strip()
     if not title or not (intern_type or classify.INTERN.search(title) or LAB_STUDENT.search(title)):
+        return None
+    if STAFF_TITLE.search(title):
         return None
     if classify.FOREIGN_TITLE.search(title) or not classify.is_us([l for l in locs if l], countries or None):
         return None
@@ -952,6 +957,8 @@ def fetch_workday_all(token: str, company: str, now=None, cache=None) -> list[di
                 seen.add(path)
                 if not (trusted or classify.INTERN.search(title)) or classify.FOREIGN_TITLE.search(title):
                     continue
+                if STAFF_TITLE.search(title):
+                    continue
                 url = base + path
                 c = cached_detail(cache, url, title, reader(path), budget)
                 if c and not c["us"]:
@@ -1045,7 +1052,7 @@ def fetch_eightfold_all(token: str, company: str, now=None, cache=None) -> list[
                 if not title or pid in seen:
                     continue
                 seen.add(pid)
-                if not classify.INTERN.search(title) or classify.FOREIGN_TITLE.search(title):
+                if not classify.INTERN.search(title) or classify.FOREIGN_TITLE.search(title) or STAFF_TITLE.search(title):
                     continue
                 places = p.get("standardizedLocations") or p.get("locations") or []
                 # "City, State, CC": the last part is a country code ("Hyderabad, TS, IN" is India, not Indiana)

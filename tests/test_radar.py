@@ -2317,3 +2317,23 @@ def test_build_big_company_reads_share_a_time_budget(tmp_path, monkeypatch):
     run(now)
     run(now + 1800)
     assert calls == ["a", "b"]          # run 1 read a, then the budget was gone; run 2 read b first (never read)
+
+
+@pytest.mark.parametrize("text,degree,citizen", [
+    # Microsoft Research interns (2026-12-04): "Doctorate" is PhD
+    ("Required Qualifications Currently enrolled in a Doctorate Degree program in Computer Science", "phd_only", "not_required"),
+    # Microsoft CTJ - TS: "U.S." inside the clearance sentence, and citizenship verification
+    ("The successful candidate must have an active U.S. Government Top Secret Security Clearance.", "unclear", "required"),
+    ("Citizenship & Citizenship Verification: This position requires verification of U.S. citizenship.", "unclear", "required"),
+    ("Microsoft is an equal opportunity employer, without regard to age, ancestry, citizenship, color.", "unclear", "not_required"),
+])
+def test_microsoft_audit_rules(text, degree, citizen):
+    r = elig.check(text)
+    assert (r["labels"]["degree"], r["labels"]["citizenship"]) == (degree, citizen)
+
+
+def test_jobs_about_the_intern_program_are_not_internships():
+    assert ats.STAFF_TITLE.search("Senior Program Manager, Intern Program Innovation")
+    assert ats.STAFF_TITLE.search("Business Program Manager, Global Intern Experience & Innovation")
+    assert not ats.STAFF_TITLE.search("Program Manager Intern")
+    assert ats.tab_tech("Researcher Intern, CoreAI")

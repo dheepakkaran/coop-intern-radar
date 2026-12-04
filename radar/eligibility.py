@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 
 GRAD = (2028, 5)  # the site owner's expected graduation (year, month): MS, May 2028
 US_SINCE = (2026, 1)  # in the US since January 2026 (MS started Spring 2026): "N years of US residency" needs N <= this
-RULES_VERSION = 19  # bump when the rules here or in tech.py change: cached JD verdicts are then redone
+RULES_VERSION = 20  # bump when the rules here or in tech.py change: cached JD verdicts are then redone
 TERM_TAG = False  # Dheepak decides later: True -> a JD that offers only a summer term gets the tag "Term: summer"
 
 TAG = re.compile(r"<[^>]+>")
@@ -51,7 +51,7 @@ CITIZEN = re.compile(
     r"(must|required to) be a u\.?s\.? person|"
     r"u\.?s\.? citizen,? (or )?(national,? )?(a )?lawful permanent resident|"
     r"u\.?s\.? citizens? or (lawful )?permanent residents?|green card holders? (only|required)|"
-    r"(active|current|interim|existing) (dod |government |security )?(secret|top secret|ts/sci|ts|public trust)[^.]{0,30}clearance|"
+    r"(active|current|interim|existing) (u\.?s\.? )?(dod |government |security )?(secret|top secret|ts/sci|ts|public trust)[^.]{0,30}clearance|"
     r"(secret|top secret|ts/sci) (security )?clearance (is )?(required|needed)|"
     r"(ability|able|eligib\w*|willing\w*) to (obtain|get|hold|acquire)[^.]{0,70}clearance|"
     r"security clearance\s*[:\-]\s*(ability|must|required|active|secret|top secret|ts)|"
@@ -60,6 +60,7 @@ CITIZEN = re.compile(
     r"obtain and maintain (an? )?(\w+ ){0,3}clearance|"
     r"must (either )?be (\(\w\) )?an? (\(\w+\) )?u\.?s\.? (person|citizen)|u\.?s\.? person status|\bperson status required|"
     r"(^|[.:;]\s*)citizenship (is )?required|proof of u\.?s\.? citizenship|restricted to u\.?s\.? citizens|"
+    r"requires? verification of u\.?s\.? citizenship|"     # Microsoft CTJ roles (2026-12-04)
     r"(available|open) (only )?to citizens of|\b(is|are) (only )?for u\.?s\.? citizens\b|\b(eea|eu|european economic area|european union) citizens?(hip)?\b", re.I)
 # ---- export control: access only for U.S. persons (2026-11-16, Pacific Fusion HPC/DevOps Engineering Intern) ----
 # The CITIZEN patterns look inside one sentence, but postings split the rule from the "U.S. person" part ("... subject to
@@ -231,6 +232,7 @@ MS_EXCLUDED = re.compile(
 UG_MUST = re.compile(r"(must|should|required to) (be )?(currently )?(pursuing|enrolled in|working toward\w*) (a |an )?"
                      r"(bachelor|undergraduate|b\.?s\.?\b)", re.I)
 PHD_MUST = re.compile(r"(currently )?enrolled in a ph\.?d\.? program|\bcurrent ph\.?d\.? students|pursuing a doctorate|"
+                      r"enrolled in a doctora(te|l) (degree )?program|"     # Microsoft Research interns (2026-12-04)
                       r"ph\.?d\.? students? only|must be (a |currently )?(pursuing a |enrolled in a )?ph\.?d", re.I)
 
 
