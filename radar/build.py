@@ -244,12 +244,24 @@ def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources
     # 3b. Amazon tab: every US intern/co-op on amazon.jobs, any age (no window, nothing hidden).
     # A failed fetch keeps the last good list. Only main() passes amazon_fn (ats.fetch_amazon_all).
     # Google and the Ashby labs (OpenAI, ...) work the same way: full_fns maps tab key -> fetch(now=)
+    # A company read every N hours (fn.every, seconds) keeps its last list in between; role checks are cached in
+    # state["full_checks"] (url -> check), pruned to the roles still listed.
+    full_cache = state.setdefault("full_checks", {})
     for name, fn in (("amazon", amazon_fn), ("google", google_fn), *(full_fns or {}).items()):
         if do_poll and fn:
+            prev = state.get(f"{name}_all") or {}
+            pending = any((j.get("check") or {}).get("pending") for j in prev.get("jobs") or [])
+            if prev.get("at") and now - prev["at"] < getattr(fn, "every", 0) and not pending:
+                continue        # read recently and every description read: keep the list until it is due
             try:
-                state[f"{name}_all"] = {"at": now, "jobs": fn(now=now)}
+                jobs = fn(now=now, cache=full_cache) if getattr(fn, "cached", False) else fn(now=now)
+                state[f"{name}_all"] = {"at": now, "jobs": jobs}
             except Exception as e:
                 print(f"[warn] {name} full list: {e}", file=sys.stderr)
+    listed = {j.get("url") for k, v in state.items() if k.endswith("_all") and isinstance(v, dict)
+              for j in v.get("jobs") or []}
+    for u in [u for u in full_cache if u not in listed]:
+        del full_cache[u]
     for j in last.get("jobs", []):
         by_source.setdefault(j["source"], []).append(j)
 
@@ -599,6 +611,17 @@ def speed(state: dict, now: int, days: int = 7) -> dict:
             "p90_min": round(pct(0.9) / 60) if lags else None, "found_by": by}
 
 
+def full_fns() -> dict:
+    """tab key -> fetch(now=, cache=) for every company in ats.FULL_BOARDS, with its read interval."""
+    out = {}
+    for k, (kind, token, company, hours) in ats.FULL_BOARDS.items():
+        def fn(now, cache=None, kind=kind, token=token, company=company):
+            return ats.FULL_FETCH[kind](token, company, now=now, cache=cache)
+        fn.every, fn.cached = int(hours * 3600), True
+        out[k] = fn
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="state/seen.json.gz")
@@ -609,8 +632,7 @@ def main() -> None:
     a = ap.parse_args()
     meta = run(a.state, a.out, poll=a.poll, audit=a.audit, agent_status=review.load(a.agent_status),
                amazon_fn=ats.fetch_amazon_all, google_fn=ats.fetch_google_all,
-               full_fns={k: (lambda now, b=b, t=t, c=c: ats.FULL_FETCH[b](t, c, now=now))
-                         for k, (b, t, c) in ats.FULL_BOARDS.items()})
+               full_fns=full_fns())
     print(json.dumps(meta, indent=1))
     if not any(s["ok"] for s in meta["sources"].values()):
         sys.exit(1)

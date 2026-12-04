@@ -50,6 +50,8 @@ assert.equal(bad.ok, false);
 assert.match(bad.action, /401/);
 const h = await (await call("/api/health")).json();
 assert.equal(h.clock.ok, false);
-assert.ok(h.files["amazon.json"].uploaded > 0 && h.files["google.json"] === null);
+assert.ok(h.files["amazon.json"].uploaded > 0 && !("google.json" in h.files));
+assert.equal((await call("/api/_files.json")).status, 404);          // internal keys are not served
+assert.equal((await call("/api/nvidia.json")).status, 404);          // any name is allowed, 404 until published
 
 console.log("worker: all checks passed");

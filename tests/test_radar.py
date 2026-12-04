@@ -1,6 +1,7 @@
 import re
 import json
 import os
+import urllib.error
 
 import pytest
 
@@ -2158,7 +2159,7 @@ def test_publish_holds_back_bad_files(tmp_path):
         return 200, json.dumps({"jobs": list(range(50))}).encode()
     out = pub.publish(str(tmp_path), "https://w.dev/", "t", req=req)
     assert ("PUT", "google.json") in calls and ("PUT", "amazon.json") not in calls
-    assert "held back" in out["amazon.json"] and out["jobs.json"] == "not built this run"
+    assert "held back" in out["amazon.json"] and "jobs.json" not in out   # only files that were built
 
 
 def test_agent_reads_the_newest_queue():
@@ -2176,3 +2177,64 @@ def test_agent_reads_the_newest_queue():
     assert aa.fetch_queue(["down", "api", "raw", "pages"], get)["meta"]["generated"] == 9
     with pytest.raises(ValueError):
         aa.fetch_queue(["down"], get)
+
+
+def test_workday_full_list_reads_each_description_once(monkeypatch):
+    """NVIDIA tab (2026-12-04): Workday Intern job type + US facet; each description read once and cached;
+    a 429 stops reading for this time (rows stay 'not read yet'); non-US pages dropped."""
+    monkeypatch.setattr(ats, "FULL_READ_GAP", 0)
+    monkeypatch.setattr(ats, "FULL_BACKOFF", 0)
+    facets = [{"facetParameter": "workerSubType", "values": [{"id": "INT", "descriptor": "Intern"},
+                                                               {"id": "FT", "descriptor": "Regular"}]},
+              {"facetParameter": "locationMainGroup", "values": [{"facetParameter": "locationHierarchy1", "descriptor": "Country",
+                                                                  "values": [{"id": "US1", "descriptor": "United States of America"}]}]}]
+    posts = [{"title": "AI Compiler and Kernel Intern – Summer 2027", "externalPath": "/job/US-TX-Austin/AI-Compiler_JR1",
+              "locationsText": "US, TX, Austin", "postedOn": "Posted 9 Days Ago"},
+             {"title": "Research Intern, Spatial Intelligence", "externalPath": "/job/Taiwan/RI_JR3",
+              "locationsText": "Taipei", "postedOn": "Posted Today"},
+             {"title": "Deep Learning Scientist Intern", "externalPath": "/job/US-CA/DL_JR2", "locationsText": "2 Locations",
+              "postedOn": "Posted Today"}]
+    details = {"JR1": ("Pursuing a BS or MS in Computer Science. ", "United States of America"),
+               "JR3": ("Pursuing a degree.", "Taiwan")}
+    reads, limited = [], {"on": False}
+
+    def gj(url, body=None, **k):
+        if url.endswith("/jobs"):
+            assert body is None or body["limit"] == 1 or body["appliedFacets"] == {"workerSubType": ["INT"], "locationHierarchy1": ["US1"]}
+            return {"facets": facets, "total": 3, "jobPostings": posts if body["limit"] != 1 else []}
+        jr = url.rsplit("_", 1)[1]
+        reads.append(jr)
+        if limited["on"] or jr not in details:
+            raise urllib.error.HTTPError(url, 429, "slow down", None, None)
+        jd, country = details[jr]
+        return {"jobPostingInfo": {"jobDescription": f"<p>{jd}</p>", "startDate": "2026-11-25",
+                                   "location": "US, TX, Austin", "country": {"descriptor": country}}}
+    monkeypatch.setattr(ats, "get_json", gj)
+    cache = {}
+    rows = ats.fetch_workday_all("nvidia.wd5.myworkdayjobs.com|nvidia|Site", "NVIDIA", now=2_000_000_000, cache=cache)
+    by = {r["id"]: r for r in rows}
+    assert by["JR1"]["check"]["degree"] == "ms_ok" and by["JR1"]["check"]["verdict"] == "ok"
+    assert by["JR1"]["posted"] == ats.iso("2026-11-25")
+    assert by["JR2"]["check"]["pending"] and by["JR2"]["check"]["verdict"] == "check"   # 429: not read yet
+    assert "JR3" not in by                                       # its page says Taiwan: dropped
+    n = len(reads)
+    rows = ats.fetch_workday_all("nvidia.wd5.myworkdayjobs.com|nvidia|Site", "NVIDIA", now=2_000_000_000, cache=cache)
+    assert "JR1" not in reads[n:]                                # cached: not read again
+
+
+def test_build_reads_big_company_every_n_hours_unless_pending(tmp_path):
+    now = 2_000_000_000
+    calls = []
+
+    def fn(now, cache=None):
+        calls.append(now)
+        return [{"url": "u1", "check": {"pending": len(calls) == 1}}]
+    fn.every, fn.cached = 6 * 3600, True
+    run = lambda t: build.run(str(tmp_path / "s.json.gz"), str(tmp_path / "site"), fetch=_fake_fetch(t, [], []),
+                              poll="yes", now=t, jd_fetch=lambda u: None, poll_fn=lambda boards: ([], {}),
+                              full_fns={"nvidia": fn})
+    run(now)                 # first read: one description pending
+    run(now + 1800)          # pending: read again 30 min later
+    run(now + 3600)          # all read: not due for 6 h
+    run(now + 7 * 3600)      # due
+    assert calls == [now, now + 1800, now + 7 * 3600]

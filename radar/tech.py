@@ -54,7 +54,10 @@ TITLE_NOT = re.compile(
     r"teaching assistant|\bweb ?(content|copy|writer|editor)|social media|"
     # MBA-program internships and product marketing name a business job even with "AI" in the title
     # (NVIDIA "Technical Product Marketing MBA Intern, AI Infrastructure", 2026-11-20 agent report)
-    r"\bmba\b|product marketing", re.I)
+    r"\bmba\b|product marketing|"
+    # business jobs named after a tech team (NVIDIA "Business Operations Innovation Intern, Software and Services
+    # Operations", "Developer Relationship Management Intern", 2026-12-04 audit)
+    r"business operations|relationship management", re.I)
 
 # ---- JD vocabulary ----------------------------------------------------------------------------------------
 JD_CORE = [

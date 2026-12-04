@@ -585,7 +585,8 @@ AMZ_DEGREE = [   # first match wins; only used when the general rules found no d
 # these tech titles the general list leaves out. Their JDs carry company-wide boilerplate ("machine learning", "AWS"),
 # so JD terms are not used here (2026-12-04 audit: consultants, supply chain and ASIC roles all "passed" on JD terms).
 TAB_TECH = re.compile(r"system development engineer|quality assurance engineer|student researcher|\bresearch intern|user experience engineer|"
-                      r"firmware|security engineer|business intelligence|applied scien|research scien|data scien", re.I)
+                      r"firmware|security engineer|business intelligence|applied scien|research scien|data scien|"
+                      r"\blibrar(y|ies) intern|\bcuda\b", re.I)   # NVIDIA's Math / Sparse Linear Algebra Libraries (CUDA)
 
 
 def tab_tech(title: str) -> bool:
@@ -792,8 +793,17 @@ def fetch_google_all(now=None) -> list[dict]:
 # ---- Full lists from a lab's own job board: OpenAI (Ashby), Anthropic (Greenhouse); 2026-12-04 ----------------
 # AI labs name student roles Residency / Fellowship / Student Researcher more often than "intern".
 LAB_STUDENT = re.compile(r"\b(residen(t|cy)|fellows?(hip)?|student|university grad|new grad)\b", re.I)
-# tab key -> (board kind, board token, company name)
-FULL_BOARDS = {"openai": ("ashby", "openai", "OpenAI"), "anthropic": ("greenhouse", "anthropic", "Anthropic")}
+# tab key -> (board kind, board token, company name, read every N hours). Big companies' own sites rate-limit
+# fast reads (Microsoft 429 and Netflix 403 on a second request, 2026-12-04), so they are read every 6 h, each
+# role's description is checked once (FULL_CACHE) and at most FULL_NEW_JDS new descriptions are read per read.
+FULL_BOARDS = {
+    "openai": ("ashby", "openai", "OpenAI", 0),
+    "anthropic": ("greenhouse", "anthropic", "Anthropic", 0),
+    "nvidia": ("workday", "nvidia.wd5.myworkdayjobs.com|nvidia|NVIDIAExternalCareerSite", "NVIDIA", 6),
+}
+FULL_NEW_JDS = 40
+FULL_READ_GAP = 2     # seconds between description reads on one site
+FULL_BACKOFF = 30     # a 429 / 403: wait this long once, then stop reading for this time
 # Anthropic Fellows JDs end with the full-time policies and say they "do NOT apply to the Fellows Program": the
 # Bachelor's line there is not the program's rule, so the check stops reading at that sentence.
 NOT_THIS_ROLE = re.compile(r"[^.]{0,120}\b(?:do|does) not apply to (?:the|this) [^.]{0,60}(?:program|role|position)\b.*",
@@ -817,7 +827,44 @@ def _lab_row(title, intern_type, locs, countries, jid, url, company, category, p
             "check": master_check("", "", jd, title)}
 
 
-def fetch_ashby_all(token: str, company: str, now=None) -> list[dict]:
+def _pending_check(title: str) -> dict:
+    """The check of a role whose description is not read yet (next read reads it)."""
+    return {"verdict": "no" if not tab_tech(title) else "check", "degree": "unclear", "grad": "not_stated",
+            "citizen": False, "tech": tab_tech(title), "cpt_rejected": False, "no_sponsor": False, "quotes": {},
+            "pending": True, "rules": eligibility.RULES_VERSION}
+
+
+def cached_detail(cache: dict | None, url: str, title: str, read, budget: list) -> dict | None:
+    """The cached {check, posted, places, us} for one role, reading its description only when it is new or the
+    rules changed. read() -> (jd text, posted, places, is_us). budget = [reads left]; None when over budget."""
+    c = (cache or {}).get(url)
+    if c and c.get("rules") == eligibility.RULES_VERSION and c.get("title") == title:
+        return c
+    if budget[0] <= 0:
+        return None
+    budget[0] -= 1
+    time.sleep(FULL_READ_GAP)
+    for attempt in (1, 2):
+        try:
+            jd, posted, places, us = read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429):
+                raise
+            if attempt == 2:                # still asked to slow down: no more reads this time, next read goes on
+                budget[0] = 0
+                return None
+            time.sleep(FULL_BACKOFF)
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            return None                 # this one role stays pending; the next read tries it again
+    c = {"rules": eligibility.RULES_VERSION, "title": title, "posted": posted, "places": places, "us": us,
+         "check": master_check("", "", NOT_THIS_ROLE.sub("", jd or ""), title)}
+    if cache is not None:
+        cache[url] = c
+    return c
+
+
+def fetch_ashby_all(token: str, company: str, now=None, cache=None) -> list[dict]:
     """Every US intern / residency / fellowship / student role on an Ashby board, any age. Ashby gives one
     published time (no updated time) and one plain-text description, so the master's check reads all of it."""
     d = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{urllib.parse.quote(token)}")
@@ -839,7 +886,7 @@ def fetch_ashby_all(token: str, company: str, now=None) -> list[dict]:
     return out
 
 
-def fetch_greenhouse_all(token: str, company: str, now=None) -> list[dict]:
+def fetch_greenhouse_all(token: str, company: str, now=None, cache=None) -> list[dict]:
     """Every US intern / residency / fellowship / student role on a Greenhouse board, any age.
     posted = first_published, updated = updated_at; the master's check reads the whole description."""
     d = get_json(f"https://boards-api.greenhouse.io/v1/boards/{urllib.parse.quote(token)}/jobs?content=true")
@@ -857,7 +904,66 @@ def fetch_greenhouse_all(token: str, company: str, now=None) -> list[dict]:
     return out
 
 
-FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all}
+def fetch_workday_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+    """Every US intern / co-op on a Workday site, any age. The site's own Job Type facet (Intern / Co-op) picks
+    the roles when it has one (then the title need not say intern); the US location facet picks the country.
+    posted = the posting's start date from its page (cached), else Workday's 'Posted N Days Ago'."""
+    now = now or int(time.time())
+    host, tenant, site = token.split("|")
+    api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
+    base = f"https://{host}/{site}" if "myworkdayjobs" in host else f"https://{host}/recruiting/{tenant}/{site}"
+    first = get_json(api, body={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+    has_country, us = _wd_us_facet(first.get("facets"))
+    if has_country and not us:
+        return []
+    us_facet = {us[0]: [us[1]]} if us else {}
+    facet = _wd_intern_facet(first.get("facets"))
+    searches = ([({facet[0]: facet[1], **us_facet}, "", facet[2])] if facet
+                else [(dict(us_facet), "intern", False), (dict(us_facet), "co-op", False)])
+    budget, out, seen = [FULL_NEW_JDS], [], set()
+
+    def reader(path):
+        def read():
+            info = get_json(api.rsplit("/jobs", 1)[0] + path).get("jobPostingInfo") or {}
+            places = [info.get("location")] + list(info.get("additionalLocations") or [])
+            country = ((info.get("country") or {}).get("descriptor") or "")
+            return (_strip_html(info.get("jobDescription") or ""), iso(info.get("startDate")),
+                    [p for p in places if p], not country or bool(WD_US_VALUE.match(country)))
+        return read
+
+    for applied, text, trusted in searches:
+        for page in range(WD_MAX_PAGES * 2):
+            d = get_json(api, body={"appliedFacets": applied, "limit": WD_PAGE, "offset": page * WD_PAGE,
+                                    "searchText": text})
+            posts = d.get("jobPostings") or []
+            for p in posts:
+                path, title = p.get("externalPath"), (p.get("title") or "").strip()
+                if not path or path in seen or not title:
+                    continue
+                seen.add(path)
+                if not (trusted or classify.INTERN.search(title)) or classify.FOREIGN_TITLE.search(title):
+                    continue
+                url = base + path
+                c = cached_detail(cache, url, title, reader(path), budget)
+                if c and not c["us"]:
+                    continue
+                places = (c or {}).get("places") or [x for x in [p.get("locationsText") or ""]
+                                                     if x and not re.match(r"^\d+ locations?$", x, re.I)]
+                if not us and not c and not any(classify.loc_country(l) == "US" for l in places):
+                    continue
+                posted = (c or {}).get("posted") or workday_posted(p.get("postedOn"), now)
+                out.append({"id": path.rsplit("_", 1)[-1], "title": title, "url": url, "company": company,
+                            "location": " · ".join(places[:3]) + (f" +{len(places) - 3}" if len(places) > 3 else ""),
+                            "category": "", "posted": posted, "updated": posted,
+                            "kind": classify.kind(title, []), "field": tech.title_field(title),
+                            "check": c["check"] if c else _pending_check(title)})
+            if len(posts) < WD_PAGE or (page + 1) * WD_PAGE >= (d.get("total") or 0):
+                break
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
+FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all, "workday": fetch_workday_all}
 
 
 def _amazon_search_all(now) -> list[dict]:

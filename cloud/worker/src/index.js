@@ -12,7 +12,9 @@
 // Storage is Workers KV, not R2: KV's free plan needs no card; we write ~6 files x 48 runs + 48 ticks ≈ 340/day,
 // under its 1,000 writes/day, and each file is far below KV's 25 MiB value limit.
 
-export const FILES = ["jobs.json", "amazon.json", "google.json", "openai.json", "anthropic.json", "review-queue.json"];
+// Any lowercase name.json (one per company tab, plus jobs and review-queue): adding a company needs no redeploy.
+export const FILE_NAME = /^[a-z][a-z0-9-]{0,40}\.json$/;
+const INDEX_KEY = "_files.json";   // the names published so far, for /api/health
 const CLOCK_KEY = "_clock.json";
 const MAX_BYTES = 20 * 1024 * 1024;
 
@@ -57,12 +59,14 @@ async function putFile(env, name, req) {
     return json({ error: `not a radar file: ${e.message}` }, 400);   // the last good file stays
   }
   await env.DATA.put(name, text, { metadata: { at: Math.floor(Date.now() / 1000), bytes: text.length } });
+  const names = (await env.DATA.get(INDEX_KEY, { type: "json" })) || [];
+  if (!names.includes(name)) await env.DATA.put(INDEX_KEY, JSON.stringify([...names, name].sort()));
   return json({ ok: true, file: name, bytes: text.length });
 }
 
 async function health(env) {
   const files = {};
-  for (const f of FILES) {
+  for (const f of (await env.DATA.get(INDEX_KEY, { type: "json" })) || []) {
     const { metadata } = await env.DATA.getWithMetadata(f, { type: "text" });
     files[f] = metadata ? { uploaded: metadata.at, bytes: metadata.bytes } : null;
   }
@@ -104,8 +108,10 @@ export default {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === "/api/health") return health(env);
-    const m = url.pathname.match(/^\/api\/([a-z-]+\.json)$/);
-    if (!m || !FILES.includes(m[1])) return json({ error: "not found", files: FILES }, 404);
+    const m = url.pathname.match(/^\/api\/([^/]+)$/);
+    if (!m || !FILE_NAME.test(m[1]) || m[1].startsWith("_")) {
+      return json({ error: "not found", try: "/api/health, /api/<name>.json" }, 404);
+    }
     if (req.method === "GET" || req.method === "HEAD") return getFile(env, m[1], req);
     if (req.method === "PUT") return putFile(env, m[1], req);
     return json({ error: "method not allowed" }, 405);

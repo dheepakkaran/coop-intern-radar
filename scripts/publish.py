@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
 
-FILES = ("jobs.json", "amazon.json", "google.json", "openai.json", "anthropic.json", "review-queue.json")
+FILE_NAME = re.compile(r"^[a-z][a-z0-9-]{0,40}\.json$")   # the Worker accepts the same names
 EMPTY_GUARD = 5   # a live list this long that turns empty is held back
 
 
@@ -48,11 +49,8 @@ def _req(url, token=None, data=None, method="GET"):
 def publish(data_dir: str, api: str, token: str, req=_req) -> dict:
     api = api.rstrip("/")
     out = {}
-    for f in FILES:
+    for f in sorted(x for x in os.listdir(data_dir) if FILE_NAME.match(x)):
         p = os.path.join(data_dir, f)
-        if not os.path.exists(p):
-            out[f] = "not built this run"
-            continue
         text = open(p).read()
         try:
             _, body = req(f"{api}/api/{f}")

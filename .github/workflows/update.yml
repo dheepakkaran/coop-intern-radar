@@ -77,9 +77,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/data"
           cp state/seen.json.gz "$RUNNER_TEMP/data/"
           # every data file, so the site can fall back to the branch when the API is down (site/data.js)
-          for f in jobs amazon google openai anthropic review-queue; do
-            if [ -f "site/data/$f.json" ]; then cp "site/data/$f.json" "$RUNNER_TEMP/data/"; fi
-          done
+          cp site/data/*.json "$RUNNER_TEMP/data/"
           cd "$RUNNER_TEMP/data"
           git init -q -b data
           git add .

@@ -15,10 +15,11 @@
     ["google", "Google", "Google Careers · Google's own intern filter + word searches (first results page, as robots.txt asks)"],
     ["openai", "OpenAI", "OpenAI's own Ashby job board · intern, residency, fellowship and student roles · published time only"],
     ["anthropic", "Anthropic", "Anthropic's own Greenhouse job board · intern, residency, fellowship and student roles · posted and updated times"],
+    ["nvidia", "NVIDIA", "NVIDIA's own Workday site · its Intern job type, US only · read every 6 h, each description read once"],
   ];
   const RECENT = [
     ["apple", "Apple", /^apple\b/i], ["microsoft", "Microsoft", /^microsoft/i], ["meta", "Meta", /^(meta\b|facebook)/i],
-    ["nvidia", "NVIDIA", /^nvidia/i], ["tesla", "Tesla", /^tesla/i], ["intel", "Intel", /^intel\b/i],
+    ["tesla", "Tesla", /^tesla/i], ["intel", "Intel", /^intel\b/i],
     ["amd", "AMD", /^(amd\b|advanced micro devices)/i], ["qualcomm", "Qualcomm", /^qualcomm/i], ["ibm", "IBM", /^ibm\b/i],
     ["adobe", "Adobe", /^adobe/i], ["salesforce", "Salesforce", /^salesforce/i], ["netflix", "Netflix", /^netflix/i],
     ["cisco", "Cisco", /^cisco/i],
@@ -87,8 +88,10 @@
         word: c.citizen ? "Citizenship required" : c.cpt_rejected ? "CPT / OPT not accepted" : c.no_sponsor ? "No visa sponsorship: needs CPT" : "No block found",
         quote: c.citizen ? q.citizenship : c.cpt_rejected ? q.cpt : c.no_sponsor ? q.sponsorship : "" },
       { name: "Role", s: c.tech === false ? "bad" : "ok", word: c.tech === false ? "Not an AI/ML, Data or Software role" : "Tech role", quote: "" }];
+    if (c.pending) checks[0].word = "Description not read yet";   // big sites: read a few per update, cached
     const blocker = checks.find((x) => x.s === "bad");
-    const reason = blocker ? { s: "bad", text: blocker.word } : { s: ds === "none" ? "none" : ds, text: dt };
+    const reason = blocker ? { s: "bad", text: blocker.word }
+      : c.pending ? { s: "none", text: "Not read yet: next update" } : { s: ds === "none" ? "none" : ds, text: dt };
     const verdict = c.verdict === "ok" ? { cls: "ok", text: "Open to master's" }
       : c.verdict === "no" ? { cls: "no", text: c.tech === false && !checks.slice(0, 3).some((x) => x.s === "bad") ? "Not tech" : "Not for master's" }
       : { cls: "warn", text: "Check" };
