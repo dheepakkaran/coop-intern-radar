@@ -1,27 +1,4 @@
 {
- "analysis group|data science intern": {
-  "company": "Analysis Group",
-  "confidence": 88,
-  "jd_hash": "1c46fc243a7b2f13",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "welcome",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "cpt": "This internship is open to candidates who are authorized to work in the United States for the internship period without employer-supported immigration sponsorship, or who will be authorized to work through F-1 Curricular Practical Training (CPT) approved by their school.",
-   "degree": "Pursuing a master's degree is required, preferably in Computer Science, Mathematics, Statistics, Economics, or other relevant scientific fields.",
-   "sponsorship": "Analysis Group is unable to support F-1 Optional Practical Training (OPT) or other sponsorship for this internship."
-  },
-  "read_at": 1796270100,
-  "tech": "Data",
-  "title": "Data Science Intern",
-  "us": true,
-  "was": "needs review: cpt"
- },
  "blue cross blue shield of massachusetts|healthcare data analytics cost reporting intern": {
   "company": "Blue Cross Blue Shield of Massachusetts",
   "confidence": 92,
@@ -103,6 +80,27 @@
   "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: degree"
+ },
+ "hewlett packard enterprise|research associate intern": {
+  "company": "Hewlett Packard Enterprise",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be pursuing Ph.D./MS (or equivalent post-graduate degree) in Computer Science, Electrical Engineering, or relevant studies."
+  },
+  "read_at": 1796362391,
+  "tech": "Software",
+  "title": "Research Associate Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "hyundai motor company|adas software engineer intern": {
   "company": "Hyundai Motor Company",
@@ -189,6 +187,48 @@
   "title": "Machine Learning / AI Intern: Physics-Informed Modeling of Wafer Shape and",
   "us": true,
   "was": "unverified: no job description"
+ },
+ "kla|scanning electron microscopy digital twin intern": {
+  "company": "KLA",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Some College (working towards a BS, MS, or PhD Level Degree)"
+  },
+  "read_at": 1796362391,
+  "tech": "AI/ML",
+  "title": "Scanning Electron Microscopy Digital Twin Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "life time|digital product analyst intern": {
+  "company": "Life Time",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Enrolled in an accredited university or college program."
+  },
+  "read_at": 1796362391,
+  "tech": "Data",
+  "title": "Digital Product Analyst Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "life time|machine learning intern": {
   "company": "Life Time",
