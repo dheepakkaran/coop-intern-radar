@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jobs · Co-op Intern Radar</title>
+<title>Job boards · Co-op Intern Radar</title>
 <meta name="description" content="New US tech co-ops and internships, checked for a master's student on CPT and verified by a Claude Code review agent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,13 +14,14 @@
 <div class="wrap">
   <header class="nav">
     <a class="logo" href="./"><span class="mark" aria-hidden="true"></span>Co-op Intern Radar</a>
-    <nav class="navlinks" aria-label="Pages"><a href="./">Radar</a><a href="jobs.html" aria-current="page">Jobs</a></nav>
+    <nav class="navlinks" aria-label="Pages"><a href="./">Radar</a><a href="jobs.html" aria-current="page">Job boards</a><a href="companies.html">Companies</a></nav>
     <div class="live"><i></i><span id="supd">Loading…</span></div>
   </header>
 
   <section class="hero">
-    <h1>US tech co-ops &amp; internships, verified for MS&nbsp;+&nbsp;CPT</h1>
-    <p class="sub">New roles from the last 2 days. Each one goes through four checks, an AI reader and a Claude&nbsp;Code review.</p>
+    <p class="eyebrow">Job boards · last 2 days</p>
+    <h1>New US tech co-ops &amp; internships</h1>
+    <p class="sub">Polled from Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Oracle and the community lists. Each role goes through four checks for an MS student on CPT, an AI reader and a Claude&nbsp;Code review. For every internship at one company, any age, see <a href="companies.html">Companies</a>.</p>
     <dl class="kpis">
       <div><dt>Matches · 24 h</dt><dd id="k24">–</dd></div>
       <div><dt>Matches · 2 days</dt><dd id="k48">–</dd></div>
@@ -32,8 +33,6 @@
 
   <div class="tabs boards" id="board" role="tablist" aria-label="Job board"></div>
   <p class="boardnote" id="boardnote"></p>
-  <div class="tabs boards companies" id="company" role="tablist" aria-label="Big company"></div>
-  <p class="boardnote" id="conote" hidden></p>
 
   <section class="toolbar" aria-label="Filters">
     <div class="row">

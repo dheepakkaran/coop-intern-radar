@@ -8,7 +8,7 @@
 
   const marks = store.get("radar.marks", {}); // url -> "applied" | "skip" | "save"
   const st = Object.assign(
-    { board: "all", co: "all", amzSort: "updated", amzMs: false, mine: false, repost: false, win: 1, kind: "all", fields: [], places: [], term: "", q: "", hideDone: true, cc: false },
+    { board: "all", mine: false, repost: false, win: 1, kind: "all", fields: [], places: [], term: "", q: "", hideDone: true, cc: false },
     store.get("radar.filters", {})
   );
   delete st.view;   // pre-2026-12-02 "My matches / All / Reposted" tabs are now the My checks + Reposted toggles
@@ -34,39 +34,9 @@
     return (j._board = hit ? hit[0] : "other");
   };
   if (!BOARDS.some(([k]) => k === st.board)) st.board = "all";
-  // big-company tabs: matched on the company name, so a company shows up whatever board or list it came from
-  const OWN = "own career site, polled directly every 30 min";
-  const LISTS = "the Simplify / vanshb03 lists only for now (its own site is not polled)";
-  const COMPANIES = [
-    ["all", "All companies", null, ""],
-    ["amazon", "Amazon", /^(amazon|aws\b)/i, "Amazon: <b>every</b> US intern / co-op, any age, read straight from Amazon every 30 min (amazon.jobs search + Amazon's own intern tag, exact times). <b>New</b> = posted in the last 10 days, <b>updated</b> = changed in the last 10 days; both come first. Each one is checked for a master's student (degree level, May 2028 graduation, citizenship) from its qualifications; hover a check for the line it was read from."],
-    ["google", "Google", /^(google|deepmind)/i, "Google: <b>every</b> US internship / student researcher role, any age, read straight from Google Careers every 30 min (Google's own intern filter + word searches; first results page only, as its robots.txt asks, and one page holds them all today). <b>New</b> = created in the last 10 days, <b>updated</b> = changed in the last 10 days; both come first. Each one is checked for a master's student from its Minimum (required) and Preferred qualifications; hover a check for the line it was read from."],
-    ["apple", "Apple", /^apple\b/i, `Apple: ${OWN} (Students team, US)`],
-    ["microsoft", "Microsoft", /^microsoft/i, `Microsoft: ${LISTS}`],
-    ["meta", "Meta", /^(meta\b|facebook)/i, `Meta: ${LISTS}`],
-    ["nvidia", "NVIDIA", /^nvidia/i, "NVIDIA: its Workday board plus the lists"],
-    ["tesla", "Tesla", /^tesla/i, `Tesla: ${LISTS}`],
-    ["intel", "Intel", /^intel\b/i, "Intel: its Workday board plus the lists"],
-    ["amd", "AMD", /^(amd\b|advanced micro devices)/i, "AMD: its Workday board plus the lists"],
-    ["qualcomm", "Qualcomm", /^qualcomm/i, "Qualcomm: its board plus the lists"],
-    ["ibm", "IBM", /^ibm\b/i, "IBM: its board plus the lists"],
-    ["adobe", "Adobe", /^adobe/i, "Adobe: its Workday board plus the lists"],
-    ["salesforce", "Salesforce", /^salesforce/i, "Salesforce: its Workday board plus the lists"],
-    ["netflix", "Netflix", /^netflix/i, "Netflix: its board plus the lists"],
-    ["cisco", "Cisco", /^cisco/i, "Cisco: its board plus the lists"],
-  ];
-  const coOf = (j) => {
-    if (j._co !== undefined) return j._co;
-    const hit = COMPANIES.find(([, , rx]) => rx && rx.test((j.company || "").trim()));
-    return (j._co = hit ? hit[0] : "");
-  };
-  if (!COMPANIES.some(([k]) => k === st.co)) st.co = "all";
   st.fields = st.fields || [];
   st.places = st.places || [];
   let data = { meta: null, jobs: [] };
-  // companies read in full straight from their own site (data/<co>.json): every US intern, any age, checked
-  const FULL = { amazon: "Amazon", google: "Google" };
-  const full = {};   // co -> {at, jobs}; missing = not loaded yet
   const open = new Set();
   const NOT_TECH = "not an AI/ML, Data or Software role";
   const TECH = ["AI/ML", "Data", "Software"];
@@ -252,7 +222,6 @@
     // fresh jobs only in My matches / All; a job that was posted earlier and only showed up again lives in "Reposted"
     if (!sameView(j)) return false;
     if (st.board !== "all" && boardOf(j) !== st.board) return false;
-    if (st.co !== "all" && coOf(j) !== st.co) return false;
     if (j.posted < now - st.win * 86400) return false;
     if (st.kind !== "all" && j.kind !== st.kind) return false;
     if (st.fields.length && !st.fields.includes(j.field)) return false;
@@ -272,10 +241,10 @@
 
   let fieldsFor = null;
   function buildFields() {  // field chips for the jobs of the current view only
-    const key = `${st.board}|${st.co}|${st.mine}|${st.repost}`;
+    const key = `${st.board}|${st.mine}|${st.repost}`;
     if (fieldsFor === key) return;
     fieldsFor = key;
-    const pool = data.jobs.filter((j) => sameView(j) && (st.board === "all" || boardOf(j) === st.board) && (st.co === "all" || coOf(j) === st.co));
+    const pool = data.jobs.filter((j) => sameView(j) && (st.board === "all" || boardOf(j) === st.board));
     const fields = [...new Set(pool.map((j) => j.field))]
       .sort((x, y) => (TECH.indexOf(x) + 1 || 9) - (TECH.indexOf(y) + 1 || 9) || x.localeCompare(y));
     st.fields = st.fields.filter((f) => fields.includes(f));
@@ -300,114 +269,10 @@
     $("boardnote").innerHTML = (BOARDS.find(([k]) => k === board) || BOARDS[0])[3];
   }
 
-  function buildCompanies(now) {  // same idea: counts follow every filter except the company itself
-    const co = st.co;
-    st.co = "all";
-    const pool = data.jobs.filter((j) => visible(j, now));
-    st.co = co;
-    const n = (k) => (k === "all" ? pool.length : FULL[k] && full[k] ? amzList(k).length
-      : pool.filter((j) => coOf(j) === k).length);
-    $("company").innerHTML = COMPANIES.map(([k, label]) => {
-      const c = n(k);
-      return `<button data-v="${k}" role="tab" class="${c ? "" : "empty"}" aria-selected="${k === co}">${esc(label)}<span>${c}</span></button>`;
-    }).join("");
-    $("company").querySelectorAll("button").forEach((b) => {
-      b.classList.toggle("on", b.dataset.v === co);
-      b.onclick = () => { st.co = b.dataset.v; save(); render(); };
-    });
-    $("conote").innerHTML = (COMPANIES.find(([k]) => k === co) || COMPANIES[0])[3] + (FULL[co]
-      ? ` <span class="seg sm amzsort" role="group" aria-label="Sort">${[["updated", "Recently updated"], ["posted", "Recently posted"]]
-        .map(([v, t]) => `<button data-v="${v}" class="${st.amzSort === v ? "on" : ""}">${t}</button>`).join("")}</span>` +
-        ` <label class="toggle mine amzms"><input type="checkbox" ${st.amzMs ? "checked" : ""}><span></span>Hide not eligible for master's</label>` : "");
-    const ms = $("conote").querySelector(".amzms input");
-    if (ms) ms.onchange = (e) => { st.amzMs = e.target.checked; save(); render(); };
-    $("conote").querySelectorAll(".amzsort button").forEach((b) => {
-      b.onclick = () => { st.amzSort = b.dataset.v; save(); render(); };
-    });
-    $("conote").hidden = co === "all";
-  }
-
-  // ---- Amazon tab: the full Amazon list, any age. New (posted <= 10 days) first, then updated <= 10 days, then the rest
-  const FRESH_DAYS = 10;
-  const amzWhen = (j) => (st.amzSort === "posted" ? j.posted || 0 : Math.max(j.updated || 0, j.posted || 0));
-  const amzFresh = (j) => {
-    const cut = Date.now() / 1000 - FRESH_DAYS * 86400;
-    return (j.posted || 0) >= cut ? "new" : (j.updated || 0) >= cut ? "upd" : "";
-  };
-  const DEG = {   // degree label -> [text, dot class]
-    ms_only: ["Master's students wanted", "ok"], ms_preferred: ["Master's preferred", "ok"],
-    ms_ok: ["Bachelor's & Master's", "ok"], ug_preferred: ["Bachelor's preferred", "warn"],
-    ug_only: ["Bachelor's only", "bad"], phd_only: ["PhD only", "bad"], mba_only: ["MBA only", "bad"],
-    other_only: ["Other program only", "bad"], unclear: ["Degree not stated", "none"],
-  };
-  const VERDICT = { ok: ["Master's: eligible", "ok"], no: ["Master's: not eligible", "no"], check: ["Master's: check", "warn"] };
-  function amzList(co = st.co) {
-    const q = st.q.toLowerCase();
-    const rank = { new: 0, upd: 1, "": 2 };
-    return ((full[co] || {}).jobs || []).filter((j) => {
-      if (st.kind !== "all" && j.kind !== st.kind) return false;
-      if (st.amzMs && (j.check || {}).verdict === "no") return false;
-      if (st.places.length) {
-        const l = j.location || "";
-        if (!st.places.some((p) => (p === "Remote" ? /remote|virtual/i.test(l) : /\b(MA|Massachusetts|Boston)\b/.test(l)))) return false;
-      }
-      if (st.hideDone && ["applied", "skip"].includes(marks[j.url])) return false;
-      return !q || `${j.title} ${j.location} ${j.category}`.toLowerCase().includes(q);
-    }).sort((a, b) => rank[amzFresh(a)] - rank[amzFresh(b)] || amzWhen(b) - amzWhen(a));
-  }
-  function amzRow(j) {
-    const m = marks[j.url] || "";
-    const fr = amzFresh(j);
-    const c = j.check || { verdict: "check", degree: "unclear", quotes: {} };
-    const qs = c.quotes || {};
-    const [vt, vs] = VERDICT[c.verdict] || VERDICT.check;
-    const [dt, ds] = DEG[c.degree] || DEG.unclear;
-    const gs = c.grad === "fits" ? ["ok", "May 2028 fits"] : c.grad === "misses" ? ["bad", "May 2028 misses"] : ["none", "Not stated"];
-    const cats = [["Degree", ds, dt, qs.degree || "No degree line found in the qualifications"],
-      ["Graduation", gs[0], gs[1], qs.grad || "No graduation date in the qualifications"]]
-      .concat(c.citizen ? [["Citizenship", "bad", "Required", qs.citizenship || ""]] : [])
-      .concat(c.cpt_rejected ? [["CPT / OPT", "bad", "Not accepted", qs.cpt || ""]] : [])
-      .map(([n, d, t, q]) => `<div class="cat" title="${esc(q)}"><i class="dot ${d}"></i><b>${n}</b><em>${esc(t)}</em></div>`);
-    const meta = [j.location || "Location not listed", j.category, j.field].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
-    const upd = j.updated && j.updated - (j.posted || 0) > 3600;   // changed after it was posted
-    return `<li class="job amzjob ${fr}${m === "applied" || m === "skip" ? " done" : ""}" data-url="${esc(j.url)}" data-key="${esc(j.url)}">
-      <div class="jh"><div>
-          <div class="co"><b>${esc(j.company)}</b>${
-            fr === "new" ? `<span class="kind amznew">New · posted ${ago(j.posted)}</span>` : j.posted ? `<span class="age">posted ${dateText(j.posted)}</span>` : ""}${
-            upd ? `<span class="${fr === "upd" ? "kind amzupd" : "age"}" title="${esc(new Date(j.updated * 1000).toLocaleString())}">updated ${ago(j.updated)}</span>` : ""}${
-            j.kind === "co-op" ? '<span class="kind coop">Co-op</span>' : '<span class="kind">Intern</span>'}</div>
-          <a class="title" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">${esc(j.title)}</a>
-          <div class="jmeta">${meta}</div>
-        </div>
-        <span class="status ${vs}" title="${esc(qs.degree || vt)}">${esc(vt)}</span></div>
-      <div class="cats">${cats.join("")}</div>
-      ${qs.degree ? `<p class="amzquote">“${esc(qs.degree)}”</p>` : ""}
-      <div class="jf"><div class="acts">
-          <button data-m="save" class="${m === "save" ? "on" : ""}">Save</button>
-          <button data-m="applied" class="${m === "applied" ? "on" : ""}">Applied</button>
-          <button data-m="skip" class="${m === "skip" ? "on" : ""}">Skip</button>
-      </div></div>
-    </li>`;
-  }
-
   function render() {
     buildFields();
     const now = Date.now() / 1000;
     buildBoards(now);
-    buildCompanies(now);
-    const amzMode = !!FULL[st.co];
-    document.body.classList.toggle("amz", amzMode);
-    if (amzMode) {
-      const src = full[st.co];
-      if (!src) { $("jobs").innerHTML = ""; $("count").textContent = `Loading the ${FULL[st.co]} list…`; return; }
-      const list = amzList();
-      $("jobs").innerHTML = list.map(amzRow).join("");
-      $("empty").hidden = list.length > 0;
-      const n = (f) => list.filter(f).length;
-      $("count").textContent = `${list.length} ${FULL[st.co]} roles · ${n((j) => amzFresh(j) === "new")} new + ${n((j) => amzFresh(j) === "upd")} updated in ${FRESH_DAYS} days · ` +
-        `${n((j) => (j.check || {}).verdict === "ok")} open to master's · ${n((j) => j.kind === "co-op")} co-op · read from ${FULL[st.co]} ${src.at ? ago(src.at) : "(not read yet)"}`;
-      return;
-    }
     const list = data.jobs.filter((j) => visible(j, now));
     $("jobs").innerHTML = list.map(row).join("");
     $("empty").hidden = list.length > 0;
@@ -517,8 +382,5 @@
   fetch("data/jobs.json", { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
-    .then(() => Promise.all(Object.keys(FULL).map((co) => fetch(`data/${co}.json`, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : { at: 0, jobs: [] }), () => ({ at: 0, jobs: [] }))
-      .then((d) => { full[co] = d; render(); }))))
     .catch((e) => { $("count").textContent = "Could not load jobs (" + e.message + "). Try again in a minute."; });
 })();

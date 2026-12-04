@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companies · Co-op Intern Radar</title>
+<meta name="description" content="Every US internship at Amazon, Google and other big companies, read from their own career sites and checked for a master's student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-co">
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="./"><span class="mark" aria-hidden="true"></span>Co-op Intern Radar</a>
+    <nav class="navlinks" aria-label="Pages"><a href="./">Radar</a><a href="jobs.html">Job boards</a><a href="companies.html" aria-current="page">Companies</a></nav>
+    <div class="live"><i></i><span id="supd">Loading…</span></div>
+  </header>
+
+  <section class="hero slim">
+    <p class="eyebrow">Companies · any age</p>
+    <h1>Every internship, company by company</h1>
+    <p class="sub">Read straight from each company's own career site every 30 minutes. Nothing is hidden by age: new and recently updated roles come first, and every role is checked for a master's student graduating May 2028.</p>
+  </section>
+
+  <div class="colayout">
+    <aside class="corail" aria-label="Companies">
+      <p class="railhead">Full lists <span title="Every US internship on the company's own site, any age">· own site</span></p>
+      <nav id="railFull"></nav>
+      <p class="railhead">Recent <span title="Roles from the job boards and lists in the last 2 days, matched by company name">· last 2 days</span></p>
+      <nav id="railRecent"></nav>
+    </aside>
+
+    <main class="copanel">
+      <header class="cohead">
+        <div>
+          <h2 id="coName">–</h2>
+          <p class="cosrc" id="coSrc"></p>
+        </div>
+      </header>
+      <dl class="kpis cokpis">
+        <div><dt>Roles</dt><dd id="kRoles">–</dd></div>
+        <div><dt><i class="sw new"></i>New · 10 days</dt><dd id="kNew">–</dd></div>
+        <div><dt><i class="sw upd"></i>Updated · 10 days</dt><dd id="kUpd">–</dd></div>
+        <div><dt><i class="dot ok"></i>Open to master's</dt><dd id="kMs">–</dd></div>
+      </dl>
+
+      <section class="toolbar cobar" aria-label="Filters">
+        <div class="row">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search title, team or place" aria-label="Search">
+          </label>
+          <div class="seg" id="sort" role="group" aria-label="Sort">
+            <button data-v="updated">Recently updated</button><button data-v="posted">Recently posted</button>
+          </div>
+        </div>
+        <div class="row filters">
+          <div class="seg sm" id="show" role="group" aria-label="Show">
+            <button data-v="all">All</button><button data-v="ms">Open to master's</button><button data-v="fresh">New &amp; updated</button>
+          </div>
+          <div class="seg sm" id="kind" role="group" aria-label="Type">
+            <button data-v="all">Any type</button><button data-v="intern">Intern</button><button data-v="co-op">Co-op</button>
+          </div>
+          <span class="grow"></span>
+          <label class="toggle"><input type="checkbox" id="hideDone"><span></span>Hide applied &amp; skipped</label>
+        </div>
+      </section>
+
+      <div class="listhead">
+        <p id="count"></p>
+        <p class="legend">
+          <span><i class="sw new"></i>New</span><span><i class="sw upd"></i>Updated</span>
+          <span><i class="dot ok"></i>Fits</span><span><i class="dot bad"></i>Blocks</span><span><i class="dot none"></i>Not stated</span>
+        </p>
+      </div>
+      <ol class="corows" id="jobs"></ol>
+      <p class="empty" id="empty" hidden>No roles match these filters.</p>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <section class="how" aria-label="How roles are read">
+      <div>
+        <h3>Sources</h3>
+        <dl>
+          <dt>Amazon</dt><dd>amazon.jobs search (intern, internship, co-op) and Amazon's own campus-intern tag from its jobs backend, which also gives exact posted and updated times.</dd>
+          <dt>Google</dt><dd>Google Careers with Google's own intern filter plus word searches. Only the first results page is read, as Google's robots.txt asks; one page holds them all today.</dd>
+          <dt>Others</dt><dd>Roles from the job boards and community lists in the last 2 days, matched by company name. Their own sites are not read in full yet.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Master's check</h3>
+        <dl>
+          <dt>Degree</dt><dd>Read from the required qualifications: Bachelor's only, PhD only or MBA only block; Bachelor's or above, or Bachelor's and Master's, fit. A Master's line under preferred shows as Master's preferred.</dd>
+          <dt>Graduation</dt><dd>Any stated graduation window must include May 2028.</dd>
+          <dt>Authorization</dt><dd>Citizenship, clearance or a CPT / OPT rejection blocks. Open Details to see the exact line each answer came from.</dd>
+        </dl>
+      </div>
+    </section>
+  </footer>
+</div>
+<script src="companies.js"></script>
+</body>
+</html>
