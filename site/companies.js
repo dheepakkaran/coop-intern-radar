@@ -168,7 +168,7 @@
   UI.menus();
 
   render();
-  const get = (u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null), () => null);
-  FULL.forEach(([k]) => get(`data/${k}.json`).then((d) => { full[k] = d || { at: 0, jobs: [] }; render(); }));
-  get("data/jobs.json").then((d) => { board = d || { meta: { generated: 0 }, jobs: [] }; render(); });
+  const get = (name) => radarData(name).catch(() => null);   // API, then the data branch, then the Pages copy (data.js)
+  FULL.forEach(([k]) => get(`${k}.json`).then((d) => { full[k] = d || { at: 0, jobs: [] }; render(); }));
+  get("jobs.json").then((d) => { board = d || { meta: { generated: 0 }, jobs: [] }; render(); });
 })();

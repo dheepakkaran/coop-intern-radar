@@ -33,7 +33,11 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 from radar import eligibility as E, jdfetch, review, store  # noqa: E402
 
-QUEUE = "https://dheepakkaran.github.io/coop-intern-radar/data/review-queue.json"
+# The queue is read from every place it is published and the newest copy wins (2026-12-04): the radar API, the
+# data branch, then Pages (Pages only redeploys when the site code changes, so its copy can be old).
+QUEUES = [*([os.environ["RADAR_API"].rstrip("/") + "/api/review-queue.json"] if os.environ.get("RADAR_API") else []),
+          "https://raw.githubusercontent.com/dheepakkaran/coop-intern-radar/data/review-queue.json",
+          "https://dheepakkaran.github.io/coop-intern-radar/data/review-queue.json"]
 DIR = os.path.join(ROOT, ".cache", "agent")
 REVIEWS = os.path.join(DIR, "reviews.json")      # every job the agent read (local)
 LAST = os.path.join(DIR, "last.json")            # last run summary (the Pet bot shows it)
@@ -120,13 +124,25 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
-def fetch_queue() -> dict:
-    req = urllib.request.Request(f"{QUEUE}?t={int(time.time())}", headers={"User-Agent": "coop-intern-radar-agent"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = json.load(r)
-    if not isinstance(data.get("jobs"), list) or not (data.get("meta") or {}).get("generated"):
-        raise ValueError("review queue has no jobs list / generated time")
-    return data
+def fetch_queue(urls=None, get=None) -> dict:
+    def _get(url):
+        req = urllib.request.Request(f"{url}?t={int(time.time())}", headers={"User-Agent": "coop-intern-radar-agent"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    best, errors = None, []
+    for url in urls or QUEUES:
+        try:
+            data = (get or _get)(url)
+            if not isinstance(data.get("jobs"), list) or not (data.get("meta") or {}).get("generated"):
+                raise ValueError("no jobs list / generated time")
+        except Exception as e:   # one place down is fine: the others are tried
+            errors.append(f"{url}: {e}")
+            continue
+        if best is None or data["meta"]["generated"] > best["meta"]["generated"]:
+            best = data
+    if best is None:
+        raise ValueError("review queue unreadable everywhere: " + "; ".join(errors))
+    return best
 
 
 def agent_verdict(a: dict) -> tuple[bool, str | None]:

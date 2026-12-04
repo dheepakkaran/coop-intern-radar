@@ -1,0 +1,15 @@
+name = "coop-intern-radar"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# the clock: every 30 min (minute 3 and 33, off the busy :00)
+[triggers]
+crons = ["3,33 * * * *"]
+
+# Workers KV (free, no card). `npx wrangler kv namespace create DATA` prints the id to put here.
+[[kv_namespaces]]
+binding = "DATA"
+id = "SET_BY_SETUP"
+
+[vars]
+GH_REPO = "dheepakkaran/coop-intern-radar"

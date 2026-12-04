@@ -2135,3 +2135,44 @@ def test_anthropic_greenhouse_full_list(monkeypatch):
     assert (ml["check"]["degree"], ml["check"]["verdict"], ml["check"]["no_sponsor"]) == ("unclear", "check", True)
     assert "not currently able to sponsor" in ml["check"]["quotes"]["sponsorship"]
     assert econ["check"]["verdict"] == "no" and econ["check"]["tech"] is False
+
+
+# ---- 2026-12-04 API publish (scripts/publish.py) ---------------------------------------------------------------
+def test_publish_holds_back_bad_files(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("publish", "scripts/publish.py")
+    pub = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pub)
+    assert pub.verdict("{broken", None)[0] is False
+    assert pub.verdict('{"rows": []}', None)[0] is False
+    assert pub.verdict('{"jobs": []}', None)[0] is True                       # first publish, nothing live
+    assert pub.verdict('{"jobs": []}', {"jobs": [1, 2]})[0] is True           # a short list may empty (OpenAI)
+    assert pub.verdict('{"jobs": []}', {"jobs": list(range(104))})[0] is False   # Amazon emptying: held back
+    assert pub.verdict('{"jobs": [1]}', {"jobs": list(range(104))})[0] is True
+    (tmp_path / "amazon.json").write_text('{"at": 2, "jobs": []}')
+    (tmp_path / "google.json").write_text('{"at": 2, "jobs": [{"id": "1"}]}')
+    calls = []
+
+    def req(url, token=None, data=None, method="GET"):
+        calls.append((method, url.rsplit("/", 1)[1]))
+        return 200, json.dumps({"jobs": list(range(50))}).encode()
+    out = pub.publish(str(tmp_path), "https://w.dev/", "t", req=req)
+    assert ("PUT", "google.json") in calls and ("PUT", "amazon.json") not in calls
+    assert "held back" in out["amazon.json"] and out["jobs.json"] == "not built this run"
+
+
+def test_agent_reads_the_newest_queue():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("agent_audit", "scripts/agent_audit.py")
+    aa = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(aa)
+    copies = {"api": {"meta": {"generated": 5}, "jobs": []}, "raw": {"meta": {"generated": 9}, "jobs": [1]},
+              "pages": {"meta": {"generated": 1}, "jobs": []}}
+
+    def get(u):
+        if u == "down":
+            raise OSError("timeout")
+        return copies[u]
+    assert aa.fetch_queue(["down", "api", "raw", "pages"], get)["meta"]["generated"] == 9
+    with pytest.raises(ValueError):
+        aa.fetch_queue(["down"], get)

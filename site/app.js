@@ -358,8 +358,7 @@
     render();
   }
 
-  fetch("data/jobs.json", { cache: "no-store" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  radarData("jobs.json")   // API, then the data branch, then the Pages copy (data.js)
     .then(init)
     .catch((e) => { $("count").textContent = "Could not load jobs (" + e.message + "). Try again in a minute."; });
 })();

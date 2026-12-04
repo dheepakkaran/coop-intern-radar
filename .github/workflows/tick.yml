@@ -37,6 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          # Once the Cloudflare Worker is the clock (repo variable RADAR_CLOCK=cloudflare) this chain stops itself.
+          if [ "${{ vars.RADAR_CLOCK }}" = "cloudflare" ]; then echo "Cloudflare is the clock: tick not needed"; exit 0; fi
           for i in $(seq 1 11); do
             # skip if an update run is already queued (a slow run must not pile up a backlog)
             queued=$(gh run list -w update.yml -s queued --json databaseId -q 'length' || echo 0)

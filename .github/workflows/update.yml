@@ -20,13 +20,15 @@ concurrency:
   group: update
   cancel-in-progress: false
 
+# Two jobs (2026-12-04): `update` builds the data and publishes it (radar API + the data branch); `pages` deploys
+# the site only when its code changed (a push) or when no API is set up yet. Before this every 30-min run
+# redeployed the whole site to change a few JSON files (500+ Pages deployments in ~10 days).
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+    outputs:
+      pages: ${{ steps.pages.outputs.deploy }}
     steps:
       - uses: actions/checkout@v7
 
@@ -35,7 +37,7 @@ jobs:
           python-version: "3.12"
 
       - name: Tests
-        run: pip install -q pytest && python -m pytest -q
+        run: pip install -q pytest && python -m pytest -q && node cloud/worker/test.mjs
 
       - name: Restore seen store from the data branch
         run: |
@@ -73,7 +75,11 @@ jobs:
       - name: Save seen store (one orphan commit, force-pushed so the repo does not grow)
         run: |
           mkdir -p "$RUNNER_TEMP/data"
-          cp state/seen.json.gz site/data/jobs.json "$RUNNER_TEMP/data/"
+          cp state/seen.json.gz "$RUNNER_TEMP/data/"
+          # every data file, so the site can fall back to the branch when the API is down (site/data.js)
+          for f in jobs amazon google openai anthropic review-queue; do
+            if [ -f "site/data/$f.json" ]; then cp "site/data/$f.json" "$RUNNER_TEMP/data/"; fi
+          done
           cd "$RUNNER_TEMP/data"
           git init -q -b data
           git add .
@@ -81,10 +87,36 @@ jobs:
             commit -qm "data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
 
-      - uses: actions/configure-pages@v6
+      - name: Publish to the radar API (checked; a bad file is held back and the last good one stays live)
+        env:
+          RADAR_API: ${{ vars.RADAR_API }}
+          RADAR_PUBLISH_TOKEN: ${{ secrets.RADAR_PUBLISH_TOKEN }}
+        run: python scripts/publish.py site/data
+
+      - name: Deploy the site this run?
+        id: pages
+        run: |
+          if [ -z "${{ vars.RADAR_API }}" ] || [ "${{ github.event_name }}" = "push" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"; echo "Pages deploy: yes"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"; echo "Pages deploy: no (data goes through the API)"
+          fi
+
       - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.deploy == 'true'
         with:
           path: site
+
+  pages:
+    needs: update
+    if: needs.update.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
       - id: deploy
         continue-on-error: true   # Pages deploys fail now and then on GitHub's side: retry once below
         uses: actions/deploy-pages@v5

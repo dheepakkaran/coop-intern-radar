@@ -104,6 +104,28 @@ every 30 min   company job boards that are due ────────┼─►
   stay in your browser (localStorage). A link bar opens LinkedIn and Indeed with the 24 h filter set, plus Handshake,
   NUworks, Jobright, Simplify, Wellfound, Runway, hiring.cafe and TrueUp. These sites are never scraped.
 
+## System design (2026-12-04)
+
+```
+ Cloudflare cron (every 30 min) ──"run update"──▶ GitHub Actions: fetch boards + checks (radar/)
+                                                      │ checked JSON (scripts/publish.py)
+                                                      ▼
+ GitHub Pages site ──reads──▶ radar API (Cloudflare Worker + Workers KV)   /api/<file>.json, /api/health
+        │                         └ falls back to the `data` branch (raw), then the Pages copy (site/data.js)
+        └ deployed only when the site code changes
+```
+
+- **Clock:** `cloud/worker` cron starts `update.yml` (skips if one is queued). `tick.yml` stays as the backup
+  until the repo variable `RADAR_CLOCK=cloudflare` is set; `update.yml`'s own cron is the last backup.
+- **Data:** each run publishes `jobs`, `amazon`, `google`, `openai`, `anthropic`, `review-queue` JSON. A file that is
+  not a radar file, or that suddenly has 0 jobs while the live one has 5+, is held back: the last good one stays.
+- **Pages:** the `pages` job runs only on a push (or while no API is set up), not every 30 min.
+- **Fails safe:** API down → data branch → Pages copy. Every file carries its read time, so old data shows its age.
+- **Setup / renewal:** `bash cloud/setup.sh` (Cloudflare login + a fine-grained GitHub token: this repo,
+  Actions read & write, 1 year). Renew the token before it expires by running the script again.
+- **Free limits used:** Workers free plan 100k requests/day (we use ~50 cron + page views), KV 1,000 writes/day
+  (we use ~340), 5 cron triggers (we use 1). Tests: `node cloud/worker/test.mjs`, `pytest`.
+
 ## Run locally
 
 ```bash

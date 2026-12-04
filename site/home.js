@@ -133,8 +133,7 @@
   }
 
   grid();
-  fetch("data/jobs.json", { cache: "no-store" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  radarData("jobs.json")   // API, then the data branch, then the Pages copy (data.js)
     .then((d) => {
       const now = Date.now() / 1000;
       const day = d.jobs.filter((j) => !j.reposted && j.posted >= now - 86400);   // fresh only: reposts are not new
