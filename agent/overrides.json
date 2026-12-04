@@ -84,6 +84,28 @@
   "us": true,
   "was": "match"
  },
+ "elevance health|behavioral health product management intern": {
+  "company": "Elevance Health",
+  "confidence": 85,
+  "jd_hash": "bde32833e600de6e",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "not an AI/ML, Data or Software role",
+  "quotes": {
+   "degree": "Currently enrolled in an accredited graduate degree program in Computer Science, Information Systems, Engineering, Data Analytics, Health Informatics, Business Administration with a technology focus, or a related field of study.",
+   "sponsorship": "Students must be authorized to work in the U.S. without future visa sponsorship requirements."
+  },
+  "read_at": 1796410524,
+  "tech": null,
+  "title": "Behavioral Health Product Management Intern",
+  "us": true,
+  "was": "match"
+ },
  "environmental defense fund|flood resilience intern": {
   "company": "Environmental Defense Fund",
   "confidence": 85,
@@ -145,6 +167,28 @@
   "title": "Software Development Intern",
   "us": true,
   "was": "needs review: citizenship, sponsorship"
+ },
+ "honeywell|full stack data engineer masters coop": {
+  "company": "Honeywell",
+  "confidence": 90,
+  "jd_hash": "c139806de1ed9aca",
+  "labels": {
+   "citizenship": "required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "fails: citizenship",
+  "quotes": {
+   "citizenship": "US Person Restricted Site \u2013 US Person requirement: US export laws require candidates to be a US citizen, permanent resident, or have asylum/refugee status",
+   "degree": "Currently enrolled in a Master's program in Computer Science, Engineering, or a related field"
+  },
+  "read_at": 1796410524,
+  "tech": "Data",
+  "title": "Full Stack Data Engineer (Masters Coop)",
+  "us": true,
+  "was": "match"
  },
  "hyundai motor company|adas software engineer intern": {
   "company": "Hyundai Motor Company",
@@ -255,8 +299,8 @@
  },
  "life time|machine learning intern": {
   "company": "Life Time",
-  "confidence": 92,
-  "jd_hash": null,
+  "confidence": 90,
+  "jd_hash": "935da16ff946f33d",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -268,11 +312,11 @@
   "quotes": {
    "degree": "Currently pursuing a degree in Computer Science, Machine Learning, or a related field"
   },
-  "read_at": 1796358791,
+  "read_at": 1796410524,
   "tech": "AI/ML",
   "title": "Machine Learning Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: degree"
  },
  "northeastern university|data analyst intern": {
   "company": "Northeastern University",
@@ -316,26 +360,5 @@
   "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: degree, grad"
- },
- "shamrock foods company|data science intern workforce intelligence": {
-  "company": "Shamrock Foods Company",
-  "confidence": 85,
-  "jd_hash": "73cbd6adbe7067ef",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "1+ year(s) educational experience and currently pursuing a degree from an accredited college or university with a focus on Data Science, Computer Science, Data/Business Analytics, Mathematics, Statistics, or related field"
-  },
-  "read_at": 1796258476,
-  "tech": "Data",
-  "title": "Data Science Intern - Workforce Intelligence",
-  "us": true,
-  "was": "needs review: degree"
  }
 }
