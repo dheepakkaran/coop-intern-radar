@@ -570,7 +570,7 @@ def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "jobs.json"), "w") as f:
         json.dump({"meta": meta, "jobs": rows}, f, separators=(",", ":"))
-    for name in ("amazon", "google", *ats.FULL_ASHBY):
+    for name in ("amazon", "google", *ats.FULL_BOARDS):
         if state.get(f"{name}_all"):
             with open(os.path.join(out_dir, f"{name}.json"), "w") as f:
                 json.dump(state[f"{name}_all"], f, separators=(",", ":"))
@@ -609,8 +609,8 @@ def main() -> None:
     a = ap.parse_args()
     meta = run(a.state, a.out, poll=a.poll, audit=a.audit, agent_status=review.load(a.agent_status),
                amazon_fn=ats.fetch_amazon_all, google_fn=ats.fetch_google_all,
-               full_fns={k: (lambda now, t=t, c=c: ats.fetch_ashby_all(t, c, now=now))
-                         for k, (t, c) in ats.FULL_ASHBY.items()})
+               full_fns={k: (lambda now, b=b, t=t, c=c: ats.FULL_FETCH[b](t, c, now=now))
+                         for k, (b, t, c) in ats.FULL_BOARDS.items()})
     print(json.dumps(meta, indent=1))
     if not any(s["ok"] for s in meta["sources"].values()):
         sys.exit(1)

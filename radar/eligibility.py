@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 
 GRAD = (2028, 5)  # the site owner's expected graduation (year, month): MS, May 2028
 US_SINCE = (2026, 1)  # in the US since January 2026 (MS started Spring 2026): "N years of US residency" needs N <= this
-RULES_VERSION = 16  # bump when the rules here or in tech.py change: cached JD verdicts are then redone
+RULES_VERSION = 17  # bump when the rules here or in tech.py change: cached JD verdicts are then redone
 TERM_TAG = False  # Dheepak decides later: True -> a JD that offers only a summer term gets the tag "Term: summer"
 
 TAG = re.compile(r"<[^>]+>")
@@ -102,7 +102,7 @@ CPT_OK = re.compile(
     r"(international students?|student visa holders?) (are )?(welcome|encouraged|eligible)", re.I)
 NO_SPONSOR = re.compile(
     r"without (the )?(need for |needing |requiring )?[^.]{0,40}sponsorship(?! for an? export)|"
-    r"(will not|won't|cannot|can't|unable to|do not|does not|not able to) (provide|offer|support)?[^.]{0,60}sponsor(?!ed benefit)|"
+    r"(will not|won't|cannot|can't|unable to|do not|does not|not (currently |presently )?able to) (provide|offer|support)?[^.]{0,60}sponsor(?!ed benefit)|"
     r"sponsorship\s*[:\-]\s*(not available|none|no\b|n/a)|"
     r"not (be )?eligible for (visa |immigration |work authorization |employment )?sponsorship|"
     r"(no|not offer(ing)?) (visa |immigration )?sponsorship|"

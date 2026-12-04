@@ -2111,3 +2111,27 @@ def test_build_writes_full_fns_list(tmp_path):
               jd_fetch=lambda u: None, poll_fn=lambda boards: ([], {}), full_fns={"openai": lambda now: []})
     d = json.load(open(out / "openai.json"))
     assert d["jobs"] == [] and d["at"] == now
+
+
+def test_anthropic_greenhouse_full_list(monkeypatch):
+    """Anthropic tab (2026-12-04 audit): Fellows roles count as student roles, US places first, the full-time
+    policies the posting says 'do NOT apply to the Fellows Program' are not read, 'not currently able to sponsor
+    visas' is shown but does not block, a non-tech workstream is 'no'."""
+    jd = ("<p>Fellows program. Candidates must be: Fluent in Python. Visa Sponsorship: We are not currently able to "
+          "sponsor visas for fellows.</p><p>The below are Anthropic's policies for full-time roles. These do NOT apply "
+          "to the Fellows Program. Minimum education: Bachelor's degree or an equivalent combination.</p>")
+    def gj(i, title, loc="London, UK; Remote-Friendly, United States; San Francisco, CA"):
+        return {"id": i, "title": title, "location": {"name": loc}, "absolute_url": f"https://gh/{i}",
+                "first_published": "2026-04-09T20:28:23-04:00", "updated_at": "2026-12-01T13:29:50-05:00",
+                "departments": [{"name": "AI Research"}], "content": jd.replace("<", "&lt;").replace(">", "&gt;")}
+    board = {"jobs": [gj(1, "Anthropic Fellows Program, ML Systems & Reinforcement Learning"),
+                      gj(2, "Anthropic Fellows Program, The Anthropic Institute (Economics & Policy)"),
+                      gj(3, "Research Engineer, Interpretability"), gj(4, "Research Intern", loc="London, UK")]}
+    monkeypatch.setattr(ats, "get_json", lambda url, **k: board)
+    rows = ats.fetch_greenhouse_all("anthropic", "Anthropic")
+    assert [r["id"] for r in rows] == ["1", "2"]
+    ml, econ = rows
+    assert ml["location"].startswith("Remote-Friendly, United States") and ml["updated"] > ml["posted"]
+    assert (ml["check"]["degree"], ml["check"]["verdict"], ml["check"]["no_sponsor"]) == ("unclear", "check", True)
+    assert "not currently able to sponsor" in ml["check"]["quotes"]["sponsorship"]
+    assert econ["check"]["verdict"] == "no" and econ["check"]["tech"] is False

@@ -14,6 +14,7 @@
     ["amazon", "Amazon", "amazon.jobs search + Amazon's own campus-intern tag · exact posted and updated times"],
     ["google", "Google", "Google Careers · Google's own intern filter + word searches (first results page, as robots.txt asks)"],
     ["openai", "OpenAI", "OpenAI's own Ashby job board · intern, residency, fellowship and student roles · published time only"],
+    ["anthropic", "Anthropic", "Anthropic's own Greenhouse job board · intern, residency, fellowship and student roles · posted and updated times"],
   ];
   const RECENT = [
     ["apple", "Apple", /^apple\b/i], ["microsoft", "Microsoft", /^microsoft/i], ["meta", "Meta", /^(meta\b|facebook)/i],
@@ -82,9 +83,9 @@
     const [ds, dt] = DEG[c.degree] || DEG.unclear;
     const gs = c.grad === "fits" ? ["ok", "May 2028 fits"] : c.grad === "misses" ? ["bad", "May 2028 misses"] : ["none", "Not stated"];
     const checks = [{ name: "Degree", s: ds, word: dt, quote: q.degree }, { name: "Graduation", s: gs[0], word: gs[1], quote: q.grad },
-      { name: "Authorization", s: c.citizen || c.cpt_rejected ? "bad" : "ok",
-        word: c.citizen ? "Citizenship required" : c.cpt_rejected ? "CPT / OPT not accepted" : "No block found",
-        quote: c.citizen ? q.citizenship : c.cpt_rejected ? q.cpt : "" },
+      { name: "Authorization", s: c.citizen || c.cpt_rejected ? "bad" : c.no_sponsor ? "warn" : "ok",
+        word: c.citizen ? "Citizenship required" : c.cpt_rejected ? "CPT / OPT not accepted" : c.no_sponsor ? "No visa sponsorship: needs CPT" : "No block found",
+        quote: c.citizen ? q.citizenship : c.cpt_rejected ? q.cpt : c.no_sponsor ? q.sponsorship : "" },
       { name: "Role", s: c.tech === false ? "bad" : "ok", word: c.tech === false ? "Not an AI/ML, Data or Software role" : "Tech role", quote: "" }];
     const blocker = checks.find((x) => x.s === "bad");
     const reason = blocker ? { s: "bad", text: blocker.word } : { s: ds === "none" ? "none" : ds, text: dt };

@@ -715,9 +715,12 @@ def master_check(basic: str, pref: str, desc: str, title: str | None = None) -> 
         verdict = "ok"
     else:
         verdict = "check"
+    # "No visa sponsorship" does not block an intern (CPT covers it) but the page shows it (Anthropic Fellows)
+    if ea["labels"]["sponsorship"] == "no_sponsorship":
+        quo["sponsorship"] = ea["quotes"].get("sponsorship")
     return {"verdict": verdict, "degree": degree, "grad": lab["grad"], "citizen": citizen, "tech": is_tech,
-            "cpt_rejected": lab["cpt"] == "rejected",
-            "quotes": {k: v for k, v in quo.items() if v and k in ("degree", "grad", "citizenship", "cpt")},
+            "cpt_rejected": lab["cpt"] == "rejected", "no_sponsor": ea["labels"]["sponsorship"] == "no_sponsorship",
+            "quotes": {k: v for k, v in quo.items() if v and k in ("degree", "grad", "citizenship", "cpt", "sponsorship")},
             "rules": eligibility.RULES_VERSION}
 
 amazon_check = master_check   # first written for the Amazon tab
@@ -786,43 +789,75 @@ def fetch_google_all(now=None) -> list[dict]:
     return out
 
 
-# ---- Full lists from a lab's own Ashby board (OpenAI first, 2026-12-04) ----------------------------------------
+# ---- Full lists from a lab's own job board: OpenAI (Ashby), Anthropic (Greenhouse); 2026-12-04 ----------------
 # AI labs name student roles Residency / Fellowship / Student Researcher more often than "intern".
-ASHBY_STUDENT = re.compile(r"\b(residen(t|cy)|fellow(ship)?|student|university grad|new grad)\b", re.I)
-FULL_ASHBY = {"openai": ("openai", "OpenAI")}   # tab key -> (Ashby board token, company name)
+LAB_STUDENT = re.compile(r"\b(residen(t|cy)|fellows?(hip)?|student|university grad|new grad)\b", re.I)
+# tab key -> (board kind, board token, company name)
+FULL_BOARDS = {"openai": ("ashby", "openai", "OpenAI"), "anthropic": ("greenhouse", "anthropic", "Anthropic")}
+# Anthropic Fellows JDs end with the full-time policies and say they "do NOT apply to the Fellows Program": the
+# Bachelor's line there is not the program's rule, so the check stops reading at that sentence.
+NOT_THIS_ROLE = re.compile(r"[^.]{0,120}\b(?:do|does) not apply to (?:the|this) [^.]{0,60}(?:program|role|position)\b.*",
+                           re.I | re.S)
+
+
+def _lab_row(title, intern_type, locs, countries, jid, url, company, category, posted, updated, jd):
+    """One full-list row, or None when it is not a US student role."""
+    title = (title or "").strip()
+    if not title or not (intern_type or classify.INTERN.search(title) or LAB_STUDENT.search(title)):
+        return None
+    if classify.FOREIGN_TITLE.search(title) or not classify.is_us([l for l in locs if l], countries or None):
+        return None
+    jd = NOT_THIS_ROLE.sub("", jd or "")
+    locs = [l for l in locs if l]
+    us_first = sorted(locs, key=lambda l: not classify.is_us([l], None))   # US places first
+    return {"id": str(jid), "title": title, "url": url, "company": company,
+            "location": " · ".join(us_first[:3]) + (f" +{len(locs) - 3}" if len(locs) > 3 else ""),
+            "category": category or "", "posted": posted, "updated": updated,
+            "kind": classify.kind(title, []), "field": tech.title_field(title),
+            "check": master_check("", "", jd, title)}
 
 
 def fetch_ashby_all(token: str, company: str, now=None) -> list[dict]:
-    """Every US intern / residency / student role on a company's Ashby board, any age, for its Companies tab.
-    Ashby gives one published time (no updated time) and one plain-text description, so the master's check
-    reads the whole description."""
+    """Every US intern / residency / fellowship / student role on an Ashby board, any age. Ashby gives one
+    published time (no updated time) and one plain-text description, so the master's check reads all of it."""
     d = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{urllib.parse.quote(token)}")
     out = []
     for j in d.get("jobs", []):
-        title = (j.get("title") or "").strip()
-        if j.get("isListed") is False or not title:
-            continue
-        if not ((j.get("employmentType") or "").lower() == "intern" or classify.INTERN.search(title)
-                or ASHBY_STUDENT.search(title)):
-            continue
-        if classify.FOREIGN_TITLE.search(title):
+        if j.get("isListed") is False:
             continue
         secs = [j] + list(j.get("secondaryLocations") or [])
-        locs = [s.get("location") for s in secs if s.get("location")]
         countries = [c for c in (((s.get("address") or {}).get("postalAddress") or {}).get("addressCountry")
                                  for s in secs) if c]
-        if not classify.is_us(locs, countries or None):
-            continue
         posted = iso(j.get("publishedAt"))
-        out.append({"id": j.get("id"), "title": title, "url": j.get("jobUrl"), "company": company,
-                    "location": " · ".join(locs[:3]) + (f" +{len(locs) - 3}" if len(locs) > 3 else ""),
-                    "category": j.get("department") or j.get("team") or "", "posted": posted, "updated": posted,
-                    "kind": classify.kind(title, []), "field": tech.title_field(title),
-                    "check": master_check("", "", j.get("descriptionPlain") or _strip_html(j.get("descriptionHtml") or ""),
-                                          title)})
+        r = _lab_row(j.get("title"), (j.get("employmentType") or "").lower() == "intern",
+                     [s.get("location") for s in secs], countries, j.get("id"), j.get("jobUrl"), company,
+                     j.get("department") or j.get("team"), posted, posted,
+                     j.get("descriptionPlain") or _strip_html(j.get("descriptionHtml") or ""))
+        if r:
+            out.append(r)
     out.sort(key=lambda r: r["posted"] or 0, reverse=True)
     return out
 
+
+def fetch_greenhouse_all(token: str, company: str, now=None) -> list[dict]:
+    """Every US intern / residency / fellowship / student role on a Greenhouse board, any age.
+    posted = first_published, updated = updated_at; the master's check reads the whole description."""
+    d = get_json(f"https://boards-api.greenhouse.io/v1/boards/{urllib.parse.quote(token)}/jobs?content=true")
+    out = []
+    for j in d.get("jobs", []):
+        loc = (j.get("location") or {}).get("name") or ""
+        posted = iso(j.get("first_published")) or iso(j.get("updated_at"))
+        r = _lab_row(j.get("title"), False, [p.strip() for p in re.split(r";|\|", loc)], None, j.get("id"),
+                     j.get("absolute_url"), company, ((j.get("departments") or [{}])[0] or {}).get("name"),
+                     posted, max(posted or 0, iso(j.get("updated_at")) or 0) or None,
+                     _strip_html(html.unescape(j.get("content") or "")))
+        if r:
+            out.append(r)
+    out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)
+    return out
+
+
+FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all}
 
 
 def _amazon_search_all(now) -> list[dict]:
