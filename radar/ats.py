@@ -467,20 +467,84 @@ def day_start_pt(text: str | None) -> int | None:
     return int(d.replace(tzinfo=timezone.utc).timestamp()) + 8 * 3600
 
 
+AMAZON_QUERIES = ("intern", "internship", "co-op")   # amazon.jobs search is word-based: "intern" misses
+                                                     # "...Internship..." titles (2026-12-03: Quantum Science)
+
+
 def fetch_amazon(token, company, now=None):
-    """amazon.jobs search.json: public JSON behind the search page, newest first, day-only dates."""
+    """amazon.jobs search.json: public JSON behind the search page, newest first, day-only dates.
+    One search per word in AMAZON_QUERIES, merged by job link; titles still go through _job's filter."""
     now = now or int(time.time())
+    out, seen = [], set()
+    for q in AMAZON_QUERIES:
+        out += _amazon_query(q, company, now, seen)
+    return out
+
+
+AGO_UNITS = {"minute": 60, "hour": 3600, "day": 86400, "month": 30 * 86400, "year": 365 * 86400}
+
+
+def ago_seconds(text: str | None) -> int | None:
+    """amazon.jobs `updated_time` ("less than a minute", "about 6 hours", "9 days", "about 1 month",
+    "over 1 year") -> seconds ago. None if it can't be read."""
+    t = (text or "").strip().lower()
+    if t.startswith("less than a minute"):
+        return 0
+    m = re.match(r"(?:about |over |almost )?(\d+|an?) (minute|hour|day|month|year)s?\b", t)
+    if not m:
+        return None
+    n = 1 if m.group(1) in ("a", "an") else int(m.group(1))
+    return n * AGO_UNITS[m.group(2)]
+
+
+AMAZON_ALL_PAGES = 25    # "internship" is a loose word search (~1,900 hits): enough pages for every real title
+
+
+def fetch_amazon_all(now=None) -> list[dict]:
+    """Every US intern / co-op on amazon.jobs, any age, for the Amazon tab: no date window, no hiding.
+    Each row has `posted` (the day it went up) and `updated` (Amazon's "updated N ago", made absolute)."""
+    now = now or int(time.time())
+    out, seen = [], set()
+    for q in AMAZON_QUERIES:
+        for page in range(AMAZON_ALL_PAGES):
+            rows = get_json(f"https://www.amazon.jobs/en/search.json?base_query={q}&country=USA&sort=recent"
+                            f"&result_limit=100&offset={page * 100}").get("jobs") or []
+            for j in rows:
+                title, path = (j.get("title") or "").strip(), j.get("job_path") or ""
+                if not path or path in seen or j.get("country_code") not in (None, "USA"):
+                    continue
+                if not classify.is_early_career(title, from_intern_feed=False) or classify.FOREIGN_TITLE.search(title):
+                    continue
+                seen.add(path)
+                ago = ago_seconds(j.get("updated_time"))
+                posted = day_start_pt(j.get("posted_date"))
+                out.append({
+                    "title": title, "url": "https://www.amazon.jobs" + path,
+                    "company": j.get("company_name") or "Amazon",
+                    "location": j.get("normalized_location") or j.get("location") or "",
+                    "category": j.get("job_category") or "",
+                    "posted": posted, "updated": now - ago if ago is not None else posted,
+                    "kind": classify.kind(title, []), "field": tech.title_field(title),
+                })
+            if len(rows) < 100:
+                break
+    out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)
+    return out
+
+
+def _amazon_query(q, company, now, seen):
     out = []
     for page in range(5):
-        d = get_json(f"https://www.amazon.jobs/en/search.json?base_query=intern&country=USA&sort=recent"
+        d = get_json(f"https://www.amazon.jobs/en/search.json?base_query={q}&country=USA&sort=recent"
                      f"&result_limit=100&offset={page * 100}")
         rows = d.get("jobs") or []
         oldest = now
         for j in rows:
             posted = day_start_pt(j.get("posted_date"))
             oldest = min(oldest, posted or now)
-            if j.get("country_code") not in (None, "USA"):
+            if j.get("country_code") not in (None, "USA") or j.get("job_path") in seen:
                 continue
+            seen.add(j.get("job_path"))
             jd = _strip_html(" ".join(j.get(k) or "" for k in ("description", "basic_qualifications",
                                                                "preferred_qualifications")))
             row = _job("amazon", j.get("company_name") or company, j.get("title"),

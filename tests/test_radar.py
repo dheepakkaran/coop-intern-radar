@@ -1890,3 +1890,38 @@ def test_list_plus_board_job_reaches_ai_reader_and_is_hidden(tmp_path):
     assert seen and "U.S. Persons" in seen[0]
     jobs = json.load(open(tmp_path / "o" / "jobs.json"))["jobs"]
     assert not any(j["match"] for j in jobs if j["company"] == "Pacific Fusion")
+
+
+def test_amazon_full_list(monkeypatch):
+    """Amazon tab: every US intern/co-op of any age, merged across the search words, newest update first."""
+    now = 2_000_000_000
+    assert ats.ago_seconds("less than a minute") == 0
+    assert ats.ago_seconds("about 6 hours") == 6 * 3600
+    assert ats.ago_seconds("1 day") == 86400 and ats.ago_seconds("about 1 month") == 30 * 86400
+    assert ats.ago_seconds("over 1 year") == 365 * 86400 and ats.ago_seconds("soon") is None
+    pages = {
+        "intern": [{"title": "SDE Intern", "job_path": "/en/jobs/1/a", "country_code": "USA",
+                    "posted_date": "January 1, 2020", "updated_time": "about 2 hours"},
+                   {"title": "Senior Manager, Internal Comms", "job_path": "/en/jobs/2/b", "country_code": "USA",
+                    "posted_date": "May 1, 2033", "updated_time": "1 day"}],
+        "internship": [{"title": "2027 Quantum Science Internship - Masters", "job_path": "/en/jobs/3/c",
+                        "country_code": "USA", "posted_date": "May 10, 2033", "updated_time": "9 days"},
+                       {"title": "SDE Intern", "job_path": "/en/jobs/1/a", "country_code": "USA",
+                        "posted_date": "January 1, 2020", "updated_time": "about 2 hours"}],
+        "co-op": [{"title": "Embedded Firmware Co-op", "job_path": "/en/jobs/4/d", "country_code": "CAN",
+                   "posted_date": "May 10, 2033", "updated_time": "1 day"}],
+    }
+    monkeypatch.setattr(ats, "get_json", lambda url, **k: {"jobs": pages[re.search(r"base_query=([^&]+)", url).group(1)]})
+    rows = ats.fetch_amazon_all(now=now)
+    assert [r["url"][-1] for r in rows] == ["a", "c"]          # old job kept, sorted by update; no dup, no non-intern, US only
+    assert rows[0]["updated"] == now - 7200 and rows[1]["kind"] == "intern"
+
+
+def test_build_writes_amazon_list(tmp_path):
+    out = tmp_path / "site"
+    now = 2_000_000_000
+    build.run(str(tmp_path / "s.json.gz"), str(out), fetch=_fake_fetch(now, [], []), poll="yes", now=now,
+              jd_fetch=lambda u: None, poll_fn=lambda boards: ([], {}),
+              amazon_fn=lambda now: [{"title": "SDE Intern", "posted": 1, "updated": 2}])
+    d = json.load(open(out / "amazon.json"))
+    assert d["jobs"][0]["title"] == "SDE Intern" and d["at"]

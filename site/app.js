@@ -8,7 +8,7 @@
 
   const marks = store.get("radar.marks", {}); // url -> "applied" | "skip" | "save"
   const st = Object.assign(
-    { board: "all", mine: false, repost: false, win: 1, kind: "all", fields: [], places: [], term: "", q: "", hideDone: true, cc: false },
+    { board: "all", co: "all", amzSort: "updated", mine: false, repost: false, win: 1, kind: "all", fields: [], places: [], term: "", q: "", hideDone: true, cc: false },
     store.get("radar.filters", {})
   );
   delete st.view;   // pre-2026-12-02 "My matches / All / Reposted" tabs are now the My checks + Reposted toggles
@@ -34,9 +34,37 @@
     return (j._board = hit ? hit[0] : "other");
   };
   if (!BOARDS.some(([k]) => k === st.board)) st.board = "all";
+  // big-company tabs: matched on the company name, so a company shows up whatever board or list it came from
+  const OWN = "own career site, polled directly every 30 min";
+  const LISTS = "the Simplify / vanshb03 lists only for now (its own site is not polled)";
+  const COMPANIES = [
+    ["all", "All companies", null, ""],
+    ["amazon", "Amazon", /^(amazon|aws\b)/i, "Amazon: <b>every</b> US intern / co-op on amazon.jobs, any age, read straight from its site every 30 min. No 24 h cutoff and no checks: nothing is hidden."],
+    ["google", "Google", /^(google|deepmind)/i, `Google: ${OWN} (first results page; created date)`],
+    ["apple", "Apple", /^apple\b/i, `Apple: ${OWN} (Students team, US)`],
+    ["microsoft", "Microsoft", /^microsoft/i, `Microsoft: ${LISTS}`],
+    ["meta", "Meta", /^(meta\b|facebook)/i, `Meta: ${LISTS}`],
+    ["nvidia", "NVIDIA", /^nvidia/i, "NVIDIA: its Workday board plus the lists"],
+    ["tesla", "Tesla", /^tesla/i, `Tesla: ${LISTS}`],
+    ["intel", "Intel", /^intel\b/i, "Intel: its Workday board plus the lists"],
+    ["amd", "AMD", /^(amd\b|advanced micro devices)/i, "AMD: its Workday board plus the lists"],
+    ["qualcomm", "Qualcomm", /^qualcomm/i, "Qualcomm: its board plus the lists"],
+    ["ibm", "IBM", /^ibm\b/i, "IBM: its board plus the lists"],
+    ["adobe", "Adobe", /^adobe/i, "Adobe: its Workday board plus the lists"],
+    ["salesforce", "Salesforce", /^salesforce/i, "Salesforce: its Workday board plus the lists"],
+    ["netflix", "Netflix", /^netflix/i, "Netflix: its board plus the lists"],
+    ["cisco", "Cisco", /^cisco/i, "Cisco: its board plus the lists"],
+  ];
+  const coOf = (j) => {
+    if (j._co !== undefined) return j._co;
+    const hit = COMPANIES.find(([, , rx]) => rx && rx.test((j.company || "").trim()));
+    return (j._co = hit ? hit[0] : "");
+  };
+  if (!COMPANIES.some(([k]) => k === st.co)) st.co = "all";
   st.fields = st.fields || [];
   st.places = st.places || [];
   let data = { meta: null, jobs: [] };
+  let amz = null;   // data/amazon.json: every Amazon US intern/co-op, any age (null = not loaded)
   const open = new Set();
   const NOT_TECH = "not an AI/ML, Data or Software role";
   const TECH = ["AI/ML", "Data", "Software"];
@@ -222,6 +250,7 @@
     // fresh jobs only in My matches / All; a job that was posted earlier and only showed up again lives in "Reposted"
     if (!sameView(j)) return false;
     if (st.board !== "all" && boardOf(j) !== st.board) return false;
+    if (st.co !== "all" && coOf(j) !== st.co) return false;
     if (j.posted < now - st.win * 86400) return false;
     if (st.kind !== "all" && j.kind !== st.kind) return false;
     if (st.fields.length && !st.fields.includes(j.field)) return false;
@@ -241,10 +270,10 @@
 
   let fieldsFor = null;
   function buildFields() {  // field chips for the jobs of the current view only
-    const key = `${st.board}|${st.mine}|${st.repost}`;
+    const key = `${st.board}|${st.co}|${st.mine}|${st.repost}`;
     if (fieldsFor === key) return;
     fieldsFor = key;
-    const pool = data.jobs.filter((j) => sameView(j) && (st.board === "all" || boardOf(j) === st.board));
+    const pool = data.jobs.filter((j) => sameView(j) && (st.board === "all" || boardOf(j) === st.board) && (st.co === "all" || coOf(j) === st.co));
     const fields = [...new Set(pool.map((j) => j.field))]
       .sort((x, y) => (TECH.indexOf(x) + 1 || 9) - (TECH.indexOf(y) + 1 || 9) || x.localeCompare(y));
     st.fields = st.fields.filter((f) => fields.includes(f));
@@ -269,10 +298,81 @@
     $("boardnote").innerHTML = (BOARDS.find(([k]) => k === board) || BOARDS[0])[3];
   }
 
+  function buildCompanies(now) {  // same idea: counts follow every filter except the company itself
+    const co = st.co;
+    st.co = "all";
+    const pool = data.jobs.filter((j) => visible(j, now));
+    st.co = co;
+    const n = (k) => (k === "all" ? pool.length : k === "amazon" && amz ? amzList().length
+      : pool.filter((j) => coOf(j) === k).length);
+    $("company").innerHTML = COMPANIES.map(([k, label]) => {
+      const c = n(k);
+      return `<button data-v="${k}" role="tab" class="${c ? "" : "empty"}" aria-selected="${k === co}">${esc(label)}<span>${c}</span></button>`;
+    }).join("");
+    $("company").querySelectorAll("button").forEach((b) => {
+      b.classList.toggle("on", b.dataset.v === co);
+      b.onclick = () => { st.co = b.dataset.v; save(); render(); };
+    });
+    $("conote").innerHTML = (COMPANIES.find(([k]) => k === co) || COMPANIES[0])[3] + (co === "amazon"
+      ? ` <span class="seg sm amzsort" role="group" aria-label="Sort">${[["updated", "Recently updated"], ["posted", "Recently posted"]]
+        .map(([v, t]) => `<button data-v="${v}" class="${st.amzSort === v ? "on" : ""}">${t}</button>`).join("")}</span>` : "");
+    $("conote").querySelectorAll(".amzsort button").forEach((b) => {
+      b.onclick = () => { st.amzSort = b.dataset.v; save(); render(); };
+    });
+    $("conote").hidden = co === "all";
+  }
+
+  // ---- Amazon tab: the full amazon.jobs list, any age, sorted by update or post date ----------------
+  const amzWhen = (j) => (st.amzSort === "posted" ? j.posted || 0 : Math.max(j.updated || 0, j.posted || 0));
+  function amzList() {
+    const q = st.q.toLowerCase();
+    return (amz ? amz.jobs : []).filter((j) => {
+      if (st.kind !== "all" && j.kind !== st.kind) return false;
+      if (st.places.length) {
+        const l = j.location || "";
+        if (!st.places.some((p) => (p === "Remote" ? /remote|virtual/i.test(l) : /\b(MA|Massachusetts|Boston)\b/.test(l)))) return false;
+      }
+      if (st.hideDone && ["applied", "skip"].includes(marks[j.url])) return false;
+      return !q || `${j.title} ${j.location} ${j.category}`.toLowerCase().includes(q);
+    }).sort((a, b) => amzWhen(b) - amzWhen(a));
+  }
+  function amzRow(j) {
+    const m = marks[j.url] || "";
+    const fresh = Date.now() / 1000 - amzWhen(j) < 86400;
+    const meta = [j.location || "Location not listed", j.category, j.field].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
+    return `<li class="job${m === "applied" || m === "skip" ? " done" : ""}" data-url="${esc(j.url)}" data-key="${esc(j.url)}">
+      <div class="jh"><div>
+          <div class="co"><b>${esc(j.company)}</b>${
+            j.updated ? `<span class="age${fresh && st.amzSort === "updated" ? " fresh" : ""}" title="${esc(new Date(j.updated * 1000).toLocaleString())}">updated ${ago(j.updated)}</span>` : ""}${
+            j.posted ? `<span class="age${fresh && st.amzSort === "posted" ? " fresh" : ""}">posted ${dateText(j.posted)}</span>` : ""}${
+            j.kind === "co-op" ? '<span class="kind coop">Co-op</span>' : '<span class="kind">Intern</span>'}</div>
+          <a class="title" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">${esc(j.title)}</a>
+          <div class="jmeta">${meta}</div>
+        </div></div>
+      <div class="jf"><div class="acts">
+          <button data-m="save" class="${m === "save" ? "on" : ""}">Save</button>
+          <button data-m="applied" class="${m === "applied" ? "on" : ""}">Applied</button>
+          <button data-m="skip" class="${m === "skip" ? "on" : ""}">Skip</button>
+      </div></div>
+    </li>`;
+  }
+
   function render() {
     buildFields();
     const now = Date.now() / 1000;
     buildBoards(now);
+    buildCompanies(now);
+    const amzMode = st.co === "amazon";
+    document.body.classList.toggle("amz", amzMode);
+    if (amzMode) {
+      if (!amz) { $("jobs").innerHTML = ""; $("count").textContent = "Loading the Amazon list…"; return; }
+      const list = amzList();
+      $("jobs").innerHTML = list.map(amzRow).join("");
+      $("empty").hidden = list.length > 0;
+      $("count").textContent = `${list.length} Amazon roles (all ages) · ${list.filter((j) => j.kind === "co-op").length} co-op · ` +
+        `${list.filter((j) => j.field).length} tech titles · amazon.jobs read ${ago(amz.at)}`;
+      return;
+    }
     const list = data.jobs.filter((j) => visible(j, now));
     $("jobs").innerHTML = list.map(row).join("");
     $("empty").hidden = list.length > 0;
@@ -382,5 +482,8 @@
   fetch("data/jobs.json", { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
+    .then(() => fetch("data/amazon.json", { cache: "no-store" }))
+    .then((r) => (r.ok ? r.json() : { at: 0, jobs: [] }))
+    .then((d) => { amz = d; render(); }, () => { amz = { at: 0, jobs: [] }; render(); })
     .catch((e) => { $("count").textContent = "Could not load jobs (" + e.message + "). Try again in a minute."; });
 })();

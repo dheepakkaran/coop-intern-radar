@@ -252,3 +252,8 @@ details[open] summary::before { content: "– "; }
 .boardnote { margin: 10px 0 0; font-size: 13px; color: var(--muted); min-height: 1.2em; }
 .boardnote b { color: var(--fg); font-weight: 600; }
 .toggle.mine { color: var(--fg); font-weight: 600; }
+.tabs.boards.companies { margin-top: 12px; }
+.tabs.boards.companies button { font-size: 13px; }
+/* Amazon tab: full list, no time window / checks */
+body.amz #win, body.amz .legend, body.amz #fields, body.amz #term, body.amz .toggle:not(:has(#hideDone)) { display: none; }
+.amzsort { display: inline-flex; margin-left: 8px; vertical-align: middle; }
