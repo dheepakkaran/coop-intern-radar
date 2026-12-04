@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 
 GRAD = (2028, 5)  # the site owner's expected graduation (year, month): MS, May 2028
 US_SINCE = (2026, 1)  # in the US since January 2026 (MS started Spring 2026): "N years of US residency" needs N <= this
-RULES_VERSION = 15  # bump when the rules here or in tech.py change: cached JD verdicts are then redone
+RULES_VERSION = 16  # bump when the rules here or in tech.py change: cached JD verdicts are then redone
 TERM_TAG = False  # Dheepak decides later: True -> a JD that offers only a summer term gets the tag "Term: summer"
 
 TAG = re.compile(r"<[^>]+>")
@@ -60,7 +60,7 @@ CITIZEN = re.compile(
     r"obtain and maintain (an? )?(\w+ ){0,3}clearance|"
     r"must (either )?be (\(\w\) )?an? (\(\w+\) )?u\.?s\.? (person|citizen)|u\.?s\.? person status|\bperson status required|"
     r"(^|[.:;]\s*)citizenship (is )?required|proof of u\.?s\.? citizenship|restricted to u\.?s\.? citizens|"
-    r"(available|open) (only )?to citizens of|\b(eea|eu|european economic area|european union) citizens?(hip)?\b", re.I)
+    r"(available|open) (only )?to citizens of|\b(is|are) (only )?for u\.?s\.? citizens\b|\b(eea|eu|european economic area|european union) citizens?(hip)?\b", re.I)
 # ---- export control: access only for U.S. persons (2026-11-16, Pacific Fusion HPC/DevOps Engineering Intern) ----
 # The CITIZEN patterns look inside one sentence, but postings split the rule from the "U.S. person" part ("... subject to
 # U.S. export control laws, such as ITAR or EAR. Under these regulations, we are required to ensure that such access

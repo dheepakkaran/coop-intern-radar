@@ -562,7 +562,7 @@ def fetch_amazon_all(now=None) -> list[dict]:
                     "kind": classify.kind(title, []), "field": tech.title_field(title),
                     "_basic": _strip_html(h.get("basicQualification") or ""), "_pref": "", "_desc": ""})
     for r in out:
-        r["check"] = master_check(r.pop("_basic"), r.pop("_pref"), r.pop("_desc"))
+        r["check"] = master_check(r.pop("_basic"), r.pop("_pref"), r.pop("_desc"), r["title"])
     out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)
     return out
 
@@ -581,14 +581,36 @@ AMZ_DEGREE = [   # first match wins; only used when the general rules found no d
 ]
 
 
-def master_check(basic: str, pref: str, desc: str) -> dict:
+# Company tabs (Amazon, Google): a role counts when its title is AI/ML, Data or Software (tech.title_field) or one of
+# these tech titles the general list leaves out. Their JDs carry company-wide boilerplate ("machine learning", "AWS"),
+# so JD terms are not used here (2026-12-04 audit: consultants, supply chain and ASIC roles all "passed" on JD terms).
+TAB_TECH = re.compile(r"system development engineer|student researcher|\bresearch intern|user experience engineer|"
+                      r"firmware|security engineer|business intelligence|applied scien|research scien|data scien", re.I)
+
+
+def tab_tech(title: str) -> bool:
+    return bool(tech.title_field(title)) or bool(title and TAB_TECH.search(title) and not tech.TITLE_NOT.search(title))
+
+
+def _q(s: str) -> str:
+    return (s or "").replace("\u2019", "'").replace("\u2018", "'")
+
+
+def master_check(basic: str, pref: str, desc: str, title: str | None = None) -> dict:
     """Can an MS student (graduating May 2028) apply? Read from the qualifications, as the rules read any JD.
     degree: ms_only (asks for master's students) | ms_ok (bachelor's or above / bachelor's and master's) | ms_preferred (master's in the preferred list)
             | ug_only | phd_only | mba_only | other_only (one named program) | ug_preferred | unclear;  grad: fits | misses | not_stated;  citizen: True/False.
     verdict: ok (master's fits, nothing blocks) | no (one rule blocks) | check (not stated / unsure)."""
+    basic, pref, desc = _q(basic), _q(pref), _q(desc)   # Amazon writes Master’s with a curly apostrophe
     quals = " ".join(x for x in (basic, pref) if x)
-    e = eligibility.check(quals or desc)              # graduation date, citizenship, CPT: any line counts
+    e = eligibility.check(quals or desc)              # graduation date: the qualification lines
     lab, quo = e["labels"], dict(e["quotes"])
+    # Citizenship / clearance / export control / CPT rejection sit in the description too (Amazon Leo export control,
+    # ADC and National Security TS/SCI, 2026-12-04 audit): read every part for those.
+    ea = eligibility.check(" ".join(x for x in (basic, pref, desc) if x))
+    for k in ("citizenship", "cpt"):
+        if ea["labels"][k] in ("required", "rejected"):
+            lab[k], quo[k] = ea["labels"][k], ea["quotes"].get(k)
     # Degree: the required list (basic) decides; the preferred list can only add "master's preferred".
     degree, dq = "unclear", None
     for text in (basic, basic + " " + desc if desc else ""):
@@ -613,13 +635,15 @@ def master_check(basic: str, pref: str, desc: str) -> dict:
     if degree in ("ms_ok", "unclear", "ug_only") and pref and not excluded and (m := MS_PREF.search(pref)):
         degree, quo["degree"] = "ms_preferred", eligibility._quote(MS_PREF, pref)
     citizen = lab["citizenship"] == "required"
-    if degree in ("ug_only", "phd_only", "mba_only", "other_only") or lab["grad"] == "misses" or citizen or lab["cpt"] == "rejected":
+    is_tech = True if title is None else tab_tech(title)
+    if (degree in ("ug_only", "phd_only", "mba_only", "other_only") or lab["grad"] == "misses" or citizen
+            or lab["cpt"] == "rejected" or not is_tech):
         verdict = "no"
     elif degree in ("ms_only", "ms_ok", "ms_preferred"):
         verdict = "ok"
     else:
         verdict = "check"
-    return {"verdict": verdict, "degree": degree, "grad": lab["grad"], "citizen": citizen,
+    return {"verdict": verdict, "degree": degree, "grad": lab["grad"], "citizen": citizen, "tech": is_tech,
             "cpt_rejected": lab["cpt"] == "rejected",
             "quotes": {k: v for k, v in quo.items() if v and k in ("degree", "grad", "citizenship", "cpt")},
             "rules": eligibility.RULES_VERSION}
@@ -683,7 +707,7 @@ def fetch_google_all(now=None) -> list[dict]:
                         "category": "", "posted": int(created) if created else None,
                         "updated": int(updated) if updated else None,
                         "kind": classify.kind(title, []), "field": tech.title_field(title),
-                        "check": master_check(basic, pref, " ".join((txt(3), txt(10))))})
+                        "check": master_check(basic, pref, " ".join((txt(3), txt(10))), title)})
     if cut:
         print(f"[warn] google: searches with more than one page: {'; '.join(cut)}", file=sys.stderr)
     out.sort(key=lambda r: max(r["updated"] or 0, r["posted"] or 0), reverse=True)

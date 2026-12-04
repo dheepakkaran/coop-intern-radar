@@ -78,7 +78,7 @@ TAG = re.compile(r"<[^>]+>")
 
 # Phrases that contain a tech word but name a different job ("Data Center Growth & Development" = real estate).
 NOT_TECH_PHRASE = re.compile(r"data cent(er|re)s? (growth|development|construction|facilit\w*|real estate|"
-                             r"operations technician|technician|site selection|energy|power|mechanical|electrical)", re.I)
+                             r"operations technician|technician|site selection|energy|power|mechanical|electrical|infrastructure|design engineer|engineering operations|critical facilit\w*)", re.I)
 
 
 def title_field(title: str) -> str | None:

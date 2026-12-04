@@ -5,7 +5,8 @@
   "use strict";
   const { $, store, marks, esc, ago, dateText, fullDate } = UI;
   const DEFAULTS = { kind: "all", fresh: false, hideDone: false };
-  const st = Object.assign({ co: "amazon", sort: "updated", ms: false, q: "", ...DEFAULTS }, store.get("radar.companies", {}));
+  const st = Object.assign({ co: "amazon", sort: "updated", ms: true, q: "", ...DEFAULTS }, store.get("radar.companies", {}));
+  if (!st.v2) { st.ms = true; st.v2 = 1; }   // 2026-12-04: "fits me" on by default, once, over older saved settings
   delete st.show;   // pre-2026-12-04 "All / Open to master's / New & updated" segment
   const save = () => store.set("radar.companies", st);
 
@@ -31,13 +32,13 @@
     ug_preferred: ["warn", "Bachelor's preferred"], ug_only: ["bad", "Bachelor's only"], phd_only: ["bad", "PhD only"],
     mba_only: ["bad", "MBA only"], other_only: ["bad", "Other program only"], unclear: ["none", "Degree not stated"],
   };
-  function fromElig(e) {   // a Job boards role's eligibility -> the check the full lists carry
-    if (!e || !e.labels) return { verdict: "check", degree: "unclear", grad: "not_stated", quotes: {} };
+  function fromElig(e, isTech = true) {   // a Job boards role's eligibility -> the check the full lists carry
+    if (!e || !e.labels) return { verdict: isTech ? "check" : "no", degree: "unclear", grad: "not_stated", quotes: {}, tech: isTech };
     const lab = e.labels;
     const citizen = lab.citizenship === "required", cpt = lab.cpt === "rejected";
-    const verdict = ["ug_only", "phd_only"].includes(lab.degree) || lab.grad === "misses" || citizen || cpt ? "no"
+    const verdict = ["ug_only", "phd_only"].includes(lab.degree) || lab.grad === "misses" || citizen || cpt || !isTech ? "no"
       : lab.degree === "ms_ok" ? "ok" : "check";
-    return { verdict, degree: lab.degree, grad: lab.grad, citizen, cpt_rejected: cpt, quotes: e.quotes || {} };
+    return { verdict, degree: lab.degree, grad: lab.grad, citizen, cpt_rejected: cpt, quotes: e.quotes || {}, tech: isTech };
   }
 
   // ---- data -------------------------------------------------------------------------------------------------
@@ -56,7 +57,7 @@
     return board.jobs.filter((j) => !j.reposted && j.posted >= cut && rx.test((j.company || "").trim())).map((j) => ({
       key: j.key || j.url, url: j.url, title: j.title, company: j.company, category: j.field || "",
       location: (j.locations.slice(0, 2).join(" · ") || "") + (j.locations.length > 2 ? ` +${j.locations.length - 2}` : ""),
-      posted: j.posted, updated: null, kind: j.kind, check: fromElig(j.elig), source: (j.sources || []).join(", "),
+      posted: j.posted, updated: null, kind: j.kind, check: fromElig(j.elig, !/not an AI\/ML, Data or Software/.test(j.why_not || "")), source: (j.sources || []).join(", "),
     }));
   }
   const when = (j) => (st.sort === "posted" ? j.posted || 0 : Math.max(j.updated || 0, j.posted || 0));
@@ -81,11 +82,13 @@
     const checks = [{ name: "Degree", s: ds, word: dt, quote: q.degree }, { name: "Graduation", s: gs[0], word: gs[1], quote: q.grad },
       { name: "Authorization", s: c.citizen || c.cpt_rejected ? "bad" : "ok",
         word: c.citizen ? "Citizenship required" : c.cpt_rejected ? "CPT / OPT not accepted" : "No block found",
-        quote: c.citizen ? q.citizenship : c.cpt_rejected ? q.cpt : "" }];
+        quote: c.citizen ? q.citizenship : c.cpt_rejected ? q.cpt : "" },
+      { name: "Role", s: c.tech === false ? "bad" : "ok", word: c.tech === false ? "Not an AI/ML, Data or Software role" : "Tech role", quote: "" }];
     const blocker = checks.find((x) => x.s === "bad");
     const reason = blocker ? { s: "bad", text: blocker.word } : { s: ds === "none" ? "none" : ds, text: dt };
     const verdict = c.verdict === "ok" ? { cls: "ok", text: "Open to master's" }
-      : c.verdict === "no" ? { cls: "no", text: "Not for master's" } : { cls: "warn", text: "Check" };
+      : c.verdict === "no" ? { cls: "no", text: c.tech === false && !checks.slice(0, 3).some((x) => x.s === "bad") ? "Not tech" : "Not for master's" }
+      : { cls: "warn", text: "Check" };
     const fr = freshOf(j);
     const edited = j.updated && j.updated - (j.posted || 0) > 3600;
     const main = st.sort === "posted" || !edited ? (j.posted ? ago(j.posted) : "–") : ago(j.updated);
@@ -146,7 +149,7 @@
   $("q").value = st.q;
   $("q").oninput = (e) => { st.q = e.target.value.trim(); save(); render(); };
   const reset = () => {
-    Object.assign(st, DEFAULTS, { q: "", ms: false });
+    Object.assign(st, DEFAULTS, { q: "", ms: true });
     save(); $("q").value = ""; $("msOnly").checked = false; $("freshOnly").checked = false; $("hideDone").checked = false; render();
   };
   $("freset").onclick = reset;

@@ -2023,3 +2023,24 @@ def test_amazon_check_no_masters_is_final():
     b = "BA/BS Graduation Year: Winter 2027 or Spring/Summer 2028. No Masters/PhD Eagerness to learn"
     r = ats.master_check(b, "Master's degree in CS preferred", "This internship is for undergraduate students at US schools.")
     assert r["verdict"] == "no" and r["degree"] == "ug_only"
+
+
+def test_audit_2026_12_04():
+    # veterans program for U.S. citizens (Amazon SDE Apprentice)
+    assert _e("This apprenticeship opportunity is for U.S. citizens who have served in the U.S. Armed Forces.")["auth"] == "no"
+
+
+def test_tab_check_reads_description_and_role():
+    lim = "Export Control Requirement: Due to applicable export control laws and regulations, candidates must be a U.S. citizen or national, U.S. permanent resident (i.e., current Green Card holder), or lawfully admitted into the U.S. as a refugee or granted asylum."
+    b = "Are enrolled in a Bachelor's degree or above in Computer Science"
+    assert ats.master_check(b, "", lim, "Software Development Engineer Intern, Amazon Leo")["verdict"] == "no"
+    assert ats.master_check(b, "", "Build services.", "Software Development Engineer Intern")["verdict"] == "ok"
+    # not a tech role -> no, even when the degree fits
+    r = ats.master_check(b, "", "Build services.", "UX Designer Intern \u2013 Summer 2027")
+    assert r["verdict"] == "no" and r["tech"] is False
+    assert ats.master_check(b, "", "", "Data Center Infrastructure Engineer Intern")["tech"] is False
+    # curly apostrophe in the preferred list (Amazon Security Engineer)
+    r = ats.master_check("Currently working towards a Bachelor's Degree in Computer Science",
+                         "Enrolled in a Master\u2019s Degree in Computer Science, with an expected conferral date between October 2027 \u2013 December 2030.",
+                         "", "Security Engineer Internship \u2013 2027 (US)")
+    assert r["verdict"] == "ok" and r["degree"] == "ms_preferred"
