@@ -584,7 +584,7 @@ AMZ_DEGREE = [   # first match wins; only used when the general rules found no d
 # Company tabs (Amazon, Google): a role counts when its title is AI/ML, Data or Software (tech.title_field) or one of
 # these tech titles the general list leaves out. Their JDs carry company-wide boilerplate ("machine learning", "AWS"),
 # so JD terms are not used here (2026-12-04 audit: consultants, supply chain and ASIC roles all "passed" on JD terms).
-TAB_TECH = re.compile(r"system development engineer|student researcher|\bresearch intern|user experience engineer|"
+TAB_TECH = re.compile(r"system development engineer|quality assurance engineer|student researcher|\bresearch intern|user experience engineer|"
                       r"firmware|security engineer|business intelligence|applied scien|research scien|data scien", re.I)
 
 
@@ -594,6 +594,64 @@ def tab_tech(title: str) -> bool:
 
 def _q(s: str) -> str:
     return (s or "").replace("\u2019", "'").replace("\u2018", "'")
+
+
+# ---- 2026-12-04 Amazon audit (all 104 US interns read by hand; notes in docs/amazon-audit.md) ----------------
+# The title names the program when Amazon runs one req per student level: "(Undergraduate)", "PhD Student Science
+# Recruiting", "MBA ...", "Master's Student". It is final over a generic "Bachelor's degree or above" line.
+TITLE_LEVEL = [("ug", re.compile(r"\bundergrad(uate)?s?\b", re.I)), ("ms", re.compile(r"\bmaster'?s\b", re.I)),
+               ("phd", re.compile(r"\bph\.?d\b", re.I)), ("mba", re.compile(r"\bmba\b", re.I))]
+TITLE_DEGREE = {"ug": "ug_only", "ms": "ms_only", "phd": "phd_only", "mba": "mba_only"}
+
+
+def title_degree(title):
+    """(degree, quote) from the job title, or (None, None). One level named -> that level only;
+    master's named with another ("PhD or Masters Student") -> master's fits."""
+    t = _q(title)
+    lv = [k for k, rx in TITLE_LEVEL if rx.search(t)]
+    if len(lv) == 1:
+        return TITLE_DEGREE[lv[0]], f"Title: {t}"
+    if "ms" in lv:
+        return "ms_ok", f"Title: {t}"
+    return None, None
+
+
+# "Currently enrolled in a bachelor's degree program" (no "or above / or Master's" after it): undergraduates.
+UG_PROGRAM = re.compile(r"(enrolled in|enrolled pursuing|working towards?|pursuing)\s+(an?\s+)?bachelor'?s?", re.I)
+UG_OPEN = re.compile(r"\s*(degree\s*)?(program\s*)?(or\b|and\b|,|/)", re.I)
+
+
+def ug_program(text):
+    for m in UG_PROGRAM.finditer(text or ""):
+        if not UG_OPEN.match(text[m.end():m.end() + 40]):
+            return eligibility._quote(re.compile(re.escape(m.group(0))), text)
+    return None
+
+
+# "dual degree / sub-matriculation master's completed concurrently with your bachelor's" is still a bachelor's req.
+DUAL = re.compile(r"dual degree|sub-?matriculation|concurrently with your bachelor", re.I)
+MS_OR_ABOVE = re.compile(r"master'?s?( degree)? or (above|higher|greater)", re.I)
+# Amazon's graduation windows: "conferral date between October 2027 – December 2030", "all requirements anticipated
+# to be completed between December 2027 and August 2028", "expected completion date between ...", "December 1, 2027
+# and June 30, 2028", "October 2027 through December 2029". The general reader only looks next to "graduat...".
+_MON = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?:\d{1,2},?\s+)?(20\d\d)"
+AMZ_WINDOW = re.compile(r"(?:conferral|completion|completed|graduation|graduat\w+ dates?)[^.;]{0,30}?(?:between|from)?\s*"
+                        + _MON + r"\s*(?:and|to|through|thru|-|–|—)\s*" + _MON, re.I)
+
+
+def amazon_window(text):
+    """('fits'|'misses'|None, quote): is May 2028 inside a stated Amazon graduation window?"""
+    g = eligibility._months(eligibility.GRAD)
+    found = []
+    for m in AMZ_WINDOW.finditer(text or ""):
+        a = int(m.group(2)) * 12 + eligibility.MONTHS[m.group(1).lower()[:3]]
+        b = int(m.group(4)) * 12 + eligibility.MONTHS[m.group(3).lower()[:3]]
+        found.append(("fits" if min(a, b) <= g <= max(a, b) else "misses", m.group(0).strip()))
+    for res in ("fits", "misses"):            # one fitting window is enough (JDs repeat the line)
+        for r, q in found:
+            if r == res:
+                return r, q
+    return None, None
 
 
 def master_check(basic: str, pref: str, desc: str, title: str | None = None) -> dict:
@@ -630,10 +688,24 @@ def master_check(basic: str, pref: str, desc: str, title: str | None = None) -> 
         quo["degree"] = dq
     if degree == "ms_ok" and (q := eligibility._quote(MS_ONLY, basic or desc)) and not BACHELOR.search(q):
         degree, quo["degree"] = "ms_only", q
+    req = basic or desc
+    if degree in ("ms_ok", "unclear") and (q := eligibility._quote(MS_OR_ABOVE, req)) and not re.search(r"bachelor", req, re.I):
+        degree, quo["degree"] = "ms_only", q          # "working towards a Master's Degree or above" (UX Researcher)
+    if degree == "ms_ok" and (q := ug_program(req)):
+        if DUAL.search(req):                          # AFRP: bachelor's, or a dual master's done with it
+            degree, quo["degree"] = "ug_only", q
+        elif not re.search(r"master", req, re.I):     # one line says bachelor's program, another "or above"
+            degree, quo["degree"] = "mixed", q
     # Amazon often lists "working towards a Bachelor's" as required and "... a Master's" as preferred: both apply.
     excluded = eligibility.MS_EXCLUDED.search(" ".join(x for x in (basic, desc) if x))   # "No Masters/PhD" is final
     if degree in ("ms_ok", "unclear", "ug_only") and pref and not excluded and (m := MS_PREF.search(pref)):
         degree, quo["degree"] = "ms_preferred", eligibility._quote(MS_PREF, pref)
+    td, tq = title_degree(title) if title else (None, None)
+    if td and (td != "ms_ok" or degree in ("unclear", "mixed")):
+        degree, quo["degree"] = td, tq                # the title names the student level: it wins
+    w, wq = amazon_window(req)
+    if w and lab["grad"] != "fits" or w == "misses":
+        lab["grad"], quo["grad"] = w, wq
     citizen = lab["citizenship"] == "required"
     is_tech = True if title is None else tab_tech(title)
     if (degree in ("ug_only", "phd_only", "mba_only", "other_only") or lab["grad"] == "misses" or citizen

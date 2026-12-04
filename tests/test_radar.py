@@ -2044,3 +2044,41 @@ def test_tab_check_reads_description_and_role():
                          "Enrolled in a Master\u2019s Degree in Computer Science, with an expected conferral date between October 2027 \u2013 December 2030.",
                          "", "Security Engineer Internship \u2013 2027 (US)")
     assert r["verdict"] == "ok" and r["degree"] == "ms_preferred"
+
+
+# ---- 2026-12-04 full Amazon audit (docs/amazon-audit.md) --------------------------------------------------------
+def test_amazon_title_names_the_level():
+    b = "Are enrolled in a Bachelor's degree or above"
+    r = ats.master_check(b, "", "", "2027 Frontier AI & Robotics Internship (Undergraduate) - United States")
+    assert r["degree"] == "ug_only" and r["verdict"] == "no" and r["quotes"]["degree"].startswith("Title:")
+    r = ats.master_check("Are enrolled in a PhD", "", "", "2027 Applied Science Internship - Computer Vision, PhD Student Science Recruiting")
+    assert r["degree"] == "phd_only"
+    r = ats.master_check("", "", "", "2027 Data Science Internship - United States, PhD or Masters Student")
+    assert r["degree"] == "ms_ok" and r["verdict"] != "no"
+    assert ats.title_degree("Software Development Engineer Intern")[0] is None
+
+
+@pytest.mark.parametrize("text,grad", [
+    ("Currently working towards a Bachelor's Degree with an expected conferral date between October 2027 – December 2030.", "fits"),
+    ("Currently enrolled in a bachelor's degree program with all requirements anticipated to be completed between December 2027 and August 2028.", "fits"),
+    ("Currently enrolled in a Bachelor's degree with an expected completion date between December 2027 and August 2028", "fits"),
+    ("Currently enrolled in MBA program with anticipated graduation dates between December 1, 2027 and June 30, 2028", "fits"),
+    ("Currently enrolled pursuing a Bachelor's degree with a conferral date between December 2026 and August 2027", "misses"),
+])
+def test_amazon_graduation_window(text, grad):
+    assert ats.master_check(text, "", "")["grad"] == grad
+
+
+def test_amazon_audit_degree_rules():
+    ux = "Currently working towards a Master's Degree or above in Human-Centered Interaction, with an expected conferral date between December 2027 – June 2028."
+    assert ats.master_check(ux, "", "")["degree"] == "ms_only"
+    afrp = ("Currently enrolled in a bachelor's degree program in Accounting (or a dual degree/sub-matriculation master's degree program "
+            "completed concurrently with your bachelor's degree at the same institution) with a graduation conferral date between December 2027 and June 2028")
+    assert ats.master_check(afrp, "", "")["degree"] == "ug_only"
+    ops = ("Currently enrolled in a bachelor's degree program with all requirements anticipated to be completed between December 2027 and August 2028. "
+           "Pursuing a Bachelor's degree or above in Industrial, Mechanical, Civil Engineering")
+    r = ats.master_check(ops, "", "")
+    assert r["degree"] == "mixed" and r["verdict"] == "check"
+    # "or above" / "or Master's" right after bachelor's is not a bachelor's-only line
+    assert ats.master_check("Are enrolled in a Bachelor's degree or above in Computer Science", "", "")["degree"] == "ms_ok"
+    assert ats.tab_tech("Quality Assurance Engineer, Summer US 2027")

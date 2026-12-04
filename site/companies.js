@@ -31,6 +31,7 @@
     ms_only: ["ok", "Master's students wanted"], ms_preferred: ["ok", "Master's preferred"], ms_ok: ["ok", "Bachelor's & Master's"],
     ug_preferred: ["warn", "Bachelor's preferred"], ug_only: ["bad", "Bachelor's only"], phd_only: ["bad", "PhD only"],
     mba_only: ["bad", "MBA only"], other_only: ["bad", "Other program only"], unclear: ["none", "Degree not stated"],
+    mixed: ["warn", "Bachelor's program, also \"or above\""],
   };
   function fromElig(e, isTech = true) {   // a Job boards role's eligibility -> the check the full lists carry
     if (!e || !e.labels) return { verdict: isTech ? "check" : "no", degree: "unclear", grad: "not_stated", quotes: {}, tech: isTech };
