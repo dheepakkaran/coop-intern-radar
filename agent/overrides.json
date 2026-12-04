@@ -1,4 +1,25 @@
 {
+ "bloomberg industry group|engineering intern news automation": {
+  "company": "Bloomberg Industry Group",
+  "confidence": 88,
+  "jd_hash": "e372874cfa68ae2a",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Machine Learning, Sciences, Maths, or related field."
+  },
+  "read_at": 1796402236,
+  "tech": "AI/ML",
+  "title": "Engineering Intern - News Automation",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "blue cross blue shield of massachusetts|healthcare data analytics cost reporting intern": {
   "company": "Blue Cross Blue Shield of Massachusetts",
   "confidence": 92,
