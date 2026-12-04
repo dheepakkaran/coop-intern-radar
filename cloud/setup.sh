@@ -15,7 +15,7 @@ W="npx wrangler"
 [ -d node_modules ] || npm install --no-audit --no-fund
 
 echo "== 1/6 Cloudflare login"
-$W whoami 2>/dev/null | grep -q "associated with the email" || $W login
+$W whoami 2>/dev/null | grep -q "associated with the email" || $W login --device   # code flow: the localhost:8976 callback never arrived on this laptop
 
 echo "== 2/6 KV namespace"
 if grep -q 'id = "SET_BY_SETUP"' wrangler.toml; then
