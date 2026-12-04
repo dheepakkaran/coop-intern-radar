@@ -81,6 +81,28 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "general dynamics information technology|software development intern": {
+  "company": "General Dynamics Information Technology",
+  "confidence": 92,
+  "jd_hash": "06532cc18c585e61",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in an associate's, bachelor's or master's degree program in computer science, IT, engineering, or other STEM field from a United States-based college or university.",
+   "sponsorship": "Sponsorship is not available for this role."
+  },
+  "read_at": 1796389635,
+  "tech": "Software",
+  "title": "Software Development Intern",
+  "us": true,
+  "was": "needs review: citizenship, sponsorship"
+ },
  "hewlett packard enterprise|research associate intern": {
   "company": "Hewlett Packard Enterprise",
   "confidence": 85,
@@ -166,27 +188,6 @@
   "title": "Machine Learning Engineer Intern",
   "us": true,
   "was": "needs review: grad"
- },
- "kla|machine learning ai intern physics informed modeling of wafer shape and": {
-  "company": "KLA",
-  "confidence": 90,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "MS or PhD level student"
-  },
-  "read_at": 1796358791,
-  "tech": "AI/ML",
-  "title": "Machine Learning / AI Intern: Physics-Informed Modeling of Wafer Shape and",
-  "us": true,
-  "was": "unverified: no job description"
  },
  "kla|scanning electron microscopy digital twin intern": {
   "company": "KLA",
