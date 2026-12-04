@@ -252,27 +252,6 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "national laboratory of the rockies|graduate intern power system protection study for ibrs and data centers": {
-  "company": "National Laboratory of the Rockies",
-  "confidence": 85,
-  "jd_hash": "2a2d558a1559cc33",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {
-   "degree": "Graduate: Must be enrolled as a full-time student in a master's degree program from an accredited institution."
-  },
-  "read_at": 1796262342,
-  "tech": null,
-  "title": "Graduate Intern - Power System Protection Study for IBRs and Data Centers",
-  "us": true,
-  "was": "match"
- },
  "northeastern university|data analyst intern": {
   "company": "Northeastern University",
   "confidence": 92,
