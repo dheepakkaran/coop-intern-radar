@@ -497,6 +497,14 @@ def test_elig_degree():
           "Job Qualifications Bachelor's degree in process Experience programming with C#"]
     for s in no:
         assert _e(s)["degree"] == "no", s
+    # Explicit master's exclusion beats the word "Masters" (Twitch on amazon.jobs, 2026-12-04)
+    for s in ["Basic Qualifications BA/BS Graduation Year: Winter 2027 or Spring/Summer 2028. No Masters/PhD Eagerness",
+              "This internship is for undergraduate students at North American colleges/universities",
+              "Master's students are not eligible for this program.",
+              "This role is not open to graduate students.",
+              "We do not accept Master's or PhD applicants; bachelor's only."]:
+        assert _e(s)["degree"] == "no", s
+    assert _e("No master's degree required. Pursuing a BS or MS in CS.")["degree"] == "ok"
     assert _e("Proficient in MS Excel and PowerPoint.")["degree"] == "unknown"  # MS Office is not a degree
     assert _e("Bachelor's degree preferred, any major considered.")["degree"] == "check"
 

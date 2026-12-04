@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 
 GRAD = (2028, 5)  # the site owner's expected graduation (year, month): MS, May 2028
 US_SINCE = (2026, 1)  # in the US since January 2026 (MS started Spring 2026): "N years of US residency" needs N <= this
-RULES_VERSION = 14  # bump when the rules here or in tech.py change: cached JD verdicts are then redone
+RULES_VERSION = 15  # bump when the rules here or in tech.py change: cached JD verdicts are then redone
 TERM_TAG = False  # Dheepak decides later: True -> a JD that offers only a summer term gets the tag "Term: summer"
 
 TAG = re.compile(r"<[^>]+>")
@@ -217,7 +217,15 @@ UG_ONLY = re.compile(
     r"pursuing an? undergraduate'?s? degree|\ban undergraduate student\b|undergraduate students (currently )?enrolled|"
     r"\b(freshman|sophomore)s?( or (sophomore|junior))?( year)?\b|\bjuniors?,? (or |and )?seniors?\b|"
     r"enrolled in an? bachelor of (science|arts|engineering)|"
-    r"\bundergraduate students? (pursuing|majoring|enrolled|studying|in)\b|bachelor'?s degree (in process|in progress)", re.I)
+    r"\bundergraduate students? (pursuing|majoring|enrolled|studying|in|at|attending|from)\b|bachelor'?s degree (in process|in progress)", re.I)
+# An explicit "no master's" line beats every softer mention (Twitch 2026-12-04: "BA/BS Graduation Year: ...
+# No Masters/PhD" was read as ms_ok because it says "Masters"). "No master's degree required" is not an exclusion.
+MS_EXCLUDED = re.compile(
+    r"\bno (master'?s?|masters'|ms|m\.s\.|graduate|grad)( students?| candidates?| degrees?)?\s*(/|,|or\b|and\b|\.|;|$)(?![^.]{0,40}(required|needed|necessary))|"
+    r"(master'?s?|graduate|grad) (degree )?(students?|candidates?) (are |will )?(not (be )?(eligible|considered|accepted)|ineligible|excluded)|"
+    r"not (open|available) to (master'?s?|graduate|grad) (degree )?(students?|candidates?)|"
+    r"(do|does|will) not (accept|consider) (master'?s?|graduate|grad) (degree )?(students?|candidates?|applicants?)|"
+    r"\bexclud\w* (master'?s?|graduate) (students?|candidates?)|bachelor'?s? (degree )?(students? )?only\b", re.I)
 # A requirement line ("must be pursuing a Bachelor's", "enrolled in a PhD program") beats a softer mention elsewhere
 # (an intro that says "undergraduate and graduate programs", a pay table that lists Masters).
 UG_MUST = re.compile(r"(must|should|required to) (be )?(currently )?(pursuing|enrolled in|working toward\w*) (a |an )?"
@@ -355,7 +363,9 @@ def labels(jd: str) -> tuple[dict, dict]:
         lab["sponsorship"], quo["sponsorship"] = "sponsors", q
 
     ug_must, phd_must = _quote(UG_MUST, t), _quote(PHD_MUST, t)
-    if ug_must and not GRADWORD.search(ug_must):
+    if (q := _quote(MS_EXCLUDED, t)):
+        lab["degree"], quo["degree"] = "ug_only", q
+    elif ug_must and not GRADWORD.search(ug_must):
         lab["degree"], quo["degree"] = "ug_only", ug_must
     elif phd_must and not GRADWORD.search(phd_must):
         lab["degree"], quo["degree"] = "phd_only", phd_must
