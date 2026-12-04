@@ -20,6 +20,28 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "carebridge|engineering graduate intern": {
+  "company": "CareBridge",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in an accredited Masters degree program in Information Technology, Computer Science, Data Analytics, Actuarial Science, Mathematics or a related field of study.",
+   "sponsorship": "Students must be authorized to work in the U.S. without future visa sponsorship requirements"
+  },
+  "read_at": 1796400436,
+  "tech": "Software",
+  "title": "Engineering Graduate Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "diamond foundry|front end engineering team intern": {
   "company": "Diamond Foundry",
   "confidence": 90,
@@ -103,27 +125,6 @@
   "us": true,
   "was": "needs review: citizenship, sponsorship"
  },
- "hewlett packard enterprise|research associate intern": {
-  "company": "Hewlett Packard Enterprise",
-  "confidence": 85,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Must be pursuing Ph.D./MS (or equivalent post-graduate degree) in Computer Science, Electrical Engineering, or relevant studies."
-  },
-  "read_at": 1796362391,
-  "tech": "Software",
-  "title": "Research Associate Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
  "hyundai motor company|adas software engineer intern": {
   "company": "Hyundai Motor Company",
   "confidence": 88,
@@ -189,9 +190,9 @@
   "us": true,
   "was": "needs review: grad"
  },
- "kla|scanning electron microscopy digital twin intern": {
+ "kla|machine learning ai intern physics informed modeling of wafer shape and": {
   "company": "KLA",
-  "confidence": 92,
+  "confidence": 93,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
@@ -202,13 +203,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Some College (working towards a BS, MS, or PhD Level Degree)"
+   "degree": "Currently pursuing a BS, MS, or PhD in Mechanical Engineering, Electrical Engineering, Computer Science, Physics, Applied Mathematics, or a related field, with a focus on machine learning or AI."
   },
-  "read_at": 1796362391,
+  "read_at": 1796400436,
   "tech": "AI/ML",
-  "title": "Scanning Electron Microscopy Digital Twin Intern",
+  "title": "Machine Learning / AI Intern: Physics-Informed Modeling of Wafer Shape and",
   "us": true,
-  "was": "not an AI/ML, Data or Software role"
+  "was": "unverified: no job description"
  },
  "life time|digital product analyst intern": {
   "company": "Life Time",
