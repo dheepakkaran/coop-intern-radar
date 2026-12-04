@@ -148,6 +148,25 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "iheartmedia|national programming group intern": {
+  "company": "iHeartMedia",
+  "confidence": 95,
+  "jd_hash": "943a5736cee5446c",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "not an AI/ML, Data or Software role",
+  "quotes": {},
+  "read_at": 1796426642,
+  "tech": null,
+  "title": "National Programming Group Intern",
+  "us": true,
+  "was": "match"
+ },
  "jabil|software engineer intern power electronics": {
   "company": "Jabil",
   "confidence": 85,
@@ -191,9 +210,9 @@
   "us": true,
   "was": "needs review: grad"
  },
- "kla|machine learning ai intern physics informed modeling of wafer shape and": {
+ "kla|scanning electron microscopy digital twin intern": {
   "company": "KLA",
-  "confidence": 93,
+  "confidence": 88,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
@@ -204,13 +223,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a BS, MS, or PhD in Mechanical Engineering, Electrical Engineering, Computer Science, Physics, Applied Mathematics, or a related field, with a focus on machine learning or AI."
+   "degree": "Some College (working towards a BS, MS, or PhD Level Degree)"
   },
-  "read_at": 1796400436,
+  "read_at": 1796426642,
   "tech": "AI/ML",
-  "title": "Machine Learning / AI Intern: Physics-Informed Modeling of Wafer Shape and",
+  "title": "Scanning Electron Microscopy Digital Twin Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "not an AI/ML, Data or Software role"
  },
  "life time|digital product analyst intern": {
   "company": "Life Time",
@@ -275,27 +294,48 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "podium|software engineer intern": {
-  "company": "Podium",
+ "synopsys|computational mechanics meshing intern": {
+  "company": "Synopsys",
   "confidence": 92,
-  "jd_hash": "65ad1a4eb08e75ec",
+  "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
-   "grad": "fits",
+   "grad": "not_stated",
    "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "degree": "Student in Computer Science, Software Engineering, or related degree, graduating in December 2027 or May/December 2028",
-   "grad": "Student in Computer Science, Software Engineering, or related degree, graduating in December 2027 or May/December 2028"
+   "degree": "Currently pursuing a Master's degree in Engineering, Mathematics, Physics, or Computer Science ; Mechanical, Aerospace, or Civil Engineering preferred, ideally in the later stages of the program."
   },
-  "read_at": 1796262342,
+  "read_at": 1796426642,
   "tech": "Software",
-  "title": "Software Engineer Intern",
+  "title": "Computational Mechanics & Meshing Intern",
   "us": true,
-  "was": "needs review: degree, grad"
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "university corporation for atmospheric research|2027 nsf unidata student intern": {
+  "company": "University Corporation for Atmospheric Research",
+  "confidence": 85,
+  "jd_hash": "66e260e3a4a8abcd",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "The 2027 NSF Unidata Summer Internship offers graduate students and upper-level undergraduates the opportunity to work closely with Unidata's professional staff on software development projects that interest them and benefit the wider Unidata community.",
+   "sponsorship": "Visa Sponsored Job: No"
+  },
+  "read_at": 1796426642,
+  "tech": "Software",
+  "title": "2027 NSF Unidata Student Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "visa|associate cybersecurity engineer intern": {
   "company": "Visa",
