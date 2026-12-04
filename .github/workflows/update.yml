@@ -96,11 +96,22 @@ jobs:
       - name: Deploy the site this run?
         id: pages
         run: |
-          if [ -z "${{ vars.RADAR_API }}" ] || [ "${{ github.event_name }}" = "push" ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"; echo "Pages deploy: yes"
+          # Only a push that changed site/ redeploys (the review agent's correction pushes do not touch site/).
+          deploy=false
+          if [ -z "${{ vars.RADAR_API }}" ]; then
+            deploy=true; why="no API set up yet"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            before="${{ github.event.before }}"
+            if git fetch -q --depth 1 origin "$before" 2>/dev/null; then
+              if git diff --name-only "$before" "${{ github.sha }}" | grep -q '^site/'; then deploy=true; why="site/ changed"
+              else why="push did not change site/"; fi
+            else
+              deploy=true; why="could not compare with the previous commit"   # new branch / force push: deploy to be safe
+            fi
           else
-            echo "deploy=false" >> "$GITHUB_OUTPUT"; echo "Pages deploy: no (data goes through the API)"
+            why="data goes through the API"
           fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"; echo "Pages deploy: $deploy ($why)"
 
       - uses: actions/upload-pages-artifact@v5
         if: steps.pages.outputs.deploy == 'true'
