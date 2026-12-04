@@ -921,7 +921,7 @@ def fetch_workday_all(token: str, company: str, now=None, cache=None) -> list[di
     host, tenant, site = token.split("|")
     api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
     base = f"https://{host}/{site}" if "myworkdayjobs" in host else f"https://{host}/recruiting/{tenant}/{site}"
-    first = get_json(api, body={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+    first = _patient_json(api, body={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
     has_country, us = _wd_us_facet(first.get("facets"))
     if has_country and not us:
         return []
@@ -942,8 +942,8 @@ def fetch_workday_all(token: str, company: str, now=None, cache=None) -> list[di
 
     for applied, text, trusted in searches:
         for page in range(WD_MAX_PAGES * 2):
-            d = get_json(api, body={"appliedFacets": applied, "limit": WD_PAGE, "offset": page * WD_PAGE,
-                                    "searchText": text})
+            d = _patient_json(api, body={"appliedFacets": applied, "limit": WD_PAGE, "offset": page * WD_PAGE,
+                                         "searchText": text})
             posts = d.get("jobPostings") or []
             for p in posts:
                 path, title = p.get("externalPath"), (p.get("title") or "").strip()
@@ -1015,15 +1015,15 @@ def fetch_apple_all(token: str, company: str, now=None, cache=None) -> list[dict
 EIGHTFOLD_PAGE_GAP = 3   # seconds between search pages: Eightfold answers 429 to quick reads
 
 
-def _patient_json(url):
+def _patient_json(url, body=None):
     """get_json that waits out one 429 / 403 (FULL_BACKOFF) before giving up: the list pages must come through."""
     try:
-        return get_json(url)
+        return get_json(url, body=body)
     except urllib.error.HTTPError as e:
         if e.code not in (403, 429):
             raise
         time.sleep(FULL_BACKOFF)
-        return get_json(url)
+        return get_json(url, body=body)
 
 
 def fetch_eightfold_all(token: str, company: str, now=None, cache=None) -> list[dict]:

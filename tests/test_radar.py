@@ -2296,3 +2296,24 @@ def test_eightfold_full_list(monkeypatch):
     assert rows[0]["check"]["degree"] == "phd_only" and rows[0]["check"]["verdict"] == "no"
     ats.fetch_eightfold_all("apply.careers.microsoft.com|microsoft.com", "Microsoft", cache=cache)
     assert len(reads) == 1
+
+
+def test_build_big_company_reads_share_a_time_budget(tmp_path, monkeypatch):
+    """Over FULL_RUN_SECONDS the rest wait for the next run, which starts with them (oldest list first)."""
+    monkeypatch.setattr(build, "FULL_RUN_SECONDS", 0)     # the budget is used up after the first big company
+    now, calls = 2_000_000_000, []
+
+    def mk(name):
+        def fn(now, cache=None):
+            calls.append(name)
+            return []
+        fn.every, fn.cached = 6 * 3600, True
+        return fn
+    fns = {"a": mk("a"), "b": mk("b")}
+    run = lambda t: build.run(str(tmp_path / "s.json.gz"), str(tmp_path / "site"), fetch=_fake_fetch(t, [], []),
+                              poll="yes", now=t, jd_fetch=lambda u: None, poll_fn=lambda boards: ([], {}), full_fns=fns)
+    ticks = iter(range(10_000))
+    monkeypatch.setattr(build, "_clock", lambda: next(ticks))
+    run(now)
+    run(now + 1800)
+    assert calls == ["a", "b"]          # run 1 read a, then the budget was gone; run 2 read b first (never read)

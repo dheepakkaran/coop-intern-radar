@@ -247,12 +247,21 @@ def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources
     # A company read every N hours (fn.every, seconds) keeps its last list in between; role checks are cached in
     # state["full_checks"] (url -> check), pruned to the roles still listed.
     full_cache = state.setdefault("full_checks", {})
-    for name, fn in (("amazon", amazon_fn), ("google", google_fn), *(full_fns or {}).items()):
+    # Big-company reads share FULL_RUN_SECONDS per run (one run read 7 new companies in ~10 min, 2026-12-04):
+    # the most overdue go first, the rest keep their last list and go first next run.
+    started, big_read = _clock(), False
+    by_age = sorted((full_fns or {}).items(), key=lambda kv: (state.get(f"{kv[0]}_all") or {}).get("at") or 0)
+    for name, fn in (("amazon", amazon_fn), ("google", google_fn), *by_age):
         if do_poll and fn:
+            big = bool(getattr(fn, "every", 0))
+            if big and big_read and _clock() - started > FULL_RUN_SECONDS:   # one big company always gets read
+                print(f"[info] {name} full list: run time budget used, next run", file=sys.stderr)
+                continue
             prev = state.get(f"{name}_all") or {}
             pending = any((j.get("check") or {}).get("pending") for j in prev.get("jobs") or [])
             if prev.get("at") and now - prev["at"] < getattr(fn, "every", 0) and not pending:
                 continue        # read recently and every description read: keep the list until it is due
+            big_read = big_read or big
             try:
                 jobs = fn(now=now, cache=full_cache) if getattr(fn, "cached", False) else fn(now=now)
                 state[f"{name}_all"] = {"at": now, "jobs": jobs}
@@ -609,6 +618,10 @@ def speed(state: dict, now: int, days: int = 7) -> dict:
     pct = lambda q: lags[min(len(lags) - 1, int(q * len(lags)))] if lags else None
     return {"days": days, "n": len(lags), "median_min": round(pct(0.5) / 60) if lags else None,
             "p90_min": round(pct(0.9) / 60) if lags else None, "found_by": by}
+
+
+FULL_RUN_SECONDS = 8 * 60
+_clock = time.monotonic      # tests replace it
 
 
 def full_fns() -> dict:
