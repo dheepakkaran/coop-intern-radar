@@ -294,27 +294,6 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "synopsys|computational mechanics meshing intern": {
-  "company": "Synopsys",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a Master's degree in Engineering, Mathematics, Physics, or Computer Science ; Mechanical, Aerospace, or Civil Engineering preferred, ideally in the later stages of the program."
-  },
-  "read_at": 1796426642,
-  "tech": "Software",
-  "title": "Computational Mechanics & Meshing Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
  "university corporation for atmospheric research|2027 nsf unidata student intern": {
   "company": "University Corporation for Atmospheric Research",
   "confidence": 85,
