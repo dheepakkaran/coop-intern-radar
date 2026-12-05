@@ -63,9 +63,9 @@
   "us": true,
   "was": "needs review: degree"
  },
- "honeywell|full stack data engineer masters coop": {
+ "honeywell|full stack data engineer co op": {
   "company": "Honeywell",
-  "confidence": 90,
+  "confidence": 92,
   "jd_hash": "c139806de1ed9aca",
   "labels": {
    "citizenship": "required",
@@ -79,9 +79,9 @@
    "citizenship": "US Person Restricted Site \u2013 US Person requirement: US export laws require candidates to be a US citizen, permanent resident, or have asylum/refugee status",
    "degree": "Currently enrolled in a Master's program in Computer Science, Engineering, or a related field"
   },
-  "read_at": 1796410524,
+  "read_at": 1796432218,
   "tech": "Data",
-  "title": "Full Stack Data Engineer (Masters Coop)",
+  "title": "Full Stack Data Engineer Co-op",
   "us": true,
   "was": "match"
  },
