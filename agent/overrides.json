@@ -147,52 +147,10 @@
   "us": true,
   "was": "needs review: degree"
  },
- "nvidia|agentic ai engineer intern summer 2027": {
-  "company": "NVIDIA",
-  "confidence": 93,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a Masters or PhD in Computer Science, Computer Engineering, or a related field"
-  },
-  "read_at": 1796443096,
-  "tech": "AI/ML",
-  "title": "Agentic AI Engineer Intern - Summer 2027",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "oclc|test engineer intern": {
-  "company": "OCLC",
-  "confidence": 90,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Must be currently enrolled in an accredited college or university pursuing a degree."
-  },
-  "read_at": 1796434019,
-  "tech": "Software",
-  "title": "Test Engineer Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
  "tencent|large model algorithm researcher intern": {
   "company": "Tencent",
-  "confidence": 92,
-  "jd_hash": null,
+  "confidence": 87,
+  "jd_hash": "2ff8079d2d3dc060",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -202,13 +160,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "1\u3001Master's degree or above in NLP, Machine Learning, Pattern Recognition, Artificial Intelligence, Computer Science, or a related field."
+   "degree": "Master's degree or above in NLP, Machine Learning, Pattern Recognition, Artificial Intelligence, Computer Science, or a related field."
   },
-  "read_at": 1796443096,
+  "read_at": 1796488920,
   "tech": "AI/ML",
   "title": "Large Model Algorithm Researcher Intern",
   "us": true,
-  "was": "not an AI/ML, Data or Software role"
+  "was": "needs review: degree"
  },
  "terrapower|ai developer intern finance": {
   "company": "TerraPower",
@@ -251,28 +209,5 @@
   "title": "AI Developer Intern - HR Technology & Workforce Intelligence",
   "us": true,
   "was": "fails: citizenship"
- },
- "visa|associate cybersecurity engineer intern": {
-  "company": "Visa",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a Bachelor's or Master's Degree in Computer Science, Computer Engineering, Computer Information Systems/Management Information Systems (CIS/MIS), Cybersecurity, Business, or a related field.",
-   "grad": "Graduating December 2027 \u2013 August 2028.",
-   "sponsorship": "Work Authorization: Visa will not sponsor applicants for work visas in connection with this position."
-  },
-  "read_at": 1796421242,
-  "tech": "Software",
-  "title": "Associate Cybersecurity Engineer Intern",
-  "us": true,
-  "was": "unverified: no job description"
  }
 }
