@@ -20,27 +20,6 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
- "blue cross blue shield of massachusetts|healthcare data analytics cost reporting intern": {
-  "company": "Blue Cross Blue Shield of Massachusetts",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Academic Focus: Currently pursuing a Bachelor's or Master's degree in Data Analytics, Health Informatics, Computer Science, Finance, Business Analytics, or a related quantitative field."
-  },
-  "read_at": 1796358791,
-  "tech": "Data",
-  "title": "Healthcare Data Analytics & Cost Reporting Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
  "carebridge|engineering graduate intern": {
   "company": "CareBridge",
   "confidence": 85,
@@ -63,46 +42,26 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
- "environmental defense fund|flood resilience intern": {
-  "company": "Environmental Defense Fund",
+ "dlh|ai technology support intern": {
+  "company": "DLH",
   "confidence": 85,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "unclear",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {},
-  "read_at": 1796321601,
-  "tech": "AI/ML",
-  "title": "Flood Resilience Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
- "general dynamics information technology|software development intern": {
-  "company": "General Dynamics Information Technology",
-  "confidence": 92,
-  "jd_hash": "06532cc18c585e61",
+  "jd_hash": "de52450f8f4cb5e7",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
    "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
+   "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently enrolled in an associate's, bachelor's or master's degree program in computer science, IT, engineering, or other STEM field from a United States-based college or university.",
-   "sponsorship": "Sponsorship is not available for this role."
+   "degree": "Current enrollment in, or demonstrated interest in pursuing, a degree in Computer Science, Artificial Intelligence, Cybersecurity, Information Technology, or a related field."
   },
-  "read_at": 1796389635,
-  "tech": "Software",
-  "title": "Software Development Intern",
+  "read_at": 1796430418,
+  "tech": "AI/ML",
+  "title": "AI & Technology Support Intern",
   "us": true,
-  "was": "needs review: citizenship, sponsorship"
+  "was": "needs review: degree"
  },
  "honeywell|full stack data engineer masters coop": {
   "company": "Honeywell",
@@ -126,28 +85,6 @@
   "us": true,
   "was": "match"
  },
- "hyundai motor company|adas software engineer intern": {
-  "company": "Hyundai Motor Company",
-  "confidence": 88,
-  "jd_hash": "ead9c075277653bd",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a full-time engineering degree with a focus on electrical engineering, computer science, aerospace engineering, robotics, or a related field.",
-   "sponsorship": "This position is not eligible for employment-based immigration sponsorship."
-  },
-  "read_at": 1796358791,
-  "tech": "Software",
-  "title": "ADAS Software Engineer Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "iheartmedia|national programming group intern": {
   "company": "iHeartMedia",
   "confidence": 95,
@@ -166,27 +103,6 @@
   "title": "National Programming Group Intern",
   "us": true,
   "was": "match"
- },
- "jabil|software engineer intern power electronics": {
-  "company": "Jabil",
-  "confidence": 85,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Students Pursuing Bachelors (Rising Senior) or Masters' degree."
-  },
-  "read_at": 1796358791,
-  "tech": "Software",
-  "title": "Software Engineer Intern - Power Electronics",
-  "us": true,
-  "was": "unverified: no job description"
  },
  "keysight technologies|machine learning engineer intern": {
   "company": "Keysight Technologies",
@@ -210,31 +126,10 @@
   "us": true,
   "was": "needs review: grad"
  },
- "kla|scanning electron microscopy digital twin intern": {
-  "company": "KLA",
-  "confidence": 88,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Some College (working towards a BS, MS, or PhD Level Degree)"
-  },
-  "read_at": 1796426642,
-  "tech": "AI/ML",
-  "title": "Scanning Electron Microscopy Digital Twin Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
- "life time|digital product analyst intern": {
-  "company": "Life Time",
+ "mckinstry|ai software development intern": {
+  "company": "McKinstry",
   "confidence": 85,
-  "jd_hash": null,
+  "jd_hash": "64eac3f292584216",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -244,77 +139,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Enrolled in an accredited university or college program."
+   "degree": "Junior standing or higher required."
   },
-  "read_at": 1796362391,
-  "tech": "Data",
-  "title": "Digital Product Analyst Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
- "life time|machine learning intern": {
-  "company": "Life Time",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a degree in Computer Science, Machine Learning, or a related field"
-  },
-  "read_at": 1796421242,
+  "read_at": 1796430418,
   "tech": "AI/ML",
-  "title": "Machine Learning Intern",
+  "title": "AI Software Development Intern",
   "us": true,
-  "was": "unverified: no job description"
- },
- "northeastern university|data analyst intern": {
-  "company": "Northeastern University",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing an MS Degree candidate in Data Analysis, Statistics, Math, IS, Analytics, Data Science, or related field"
-  },
-  "read_at": 1796358791,
-  "tech": "Data",
-  "title": "Data Analyst Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "university corporation for atmospheric research|2027 nsf unidata student intern": {
-  "company": "University Corporation for Atmospheric Research",
-  "confidence": 85,
-  "jd_hash": "66e260e3a4a8abcd",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "The 2027 NSF Unidata Summer Internship offers graduate students and upper-level undergraduates the opportunity to work closely with Unidata's professional staff on software development projects that interest them and benefit the wider Unidata community.",
-   "sponsorship": "Visa Sponsored Job: No"
-  },
-  "read_at": 1796426642,
-  "tech": "Software",
-  "title": "2027 NSF Unidata Student Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
+  "was": "needs review: degree"
  },
  "visa|associate cybersecurity engineer intern": {
   "company": "Visa",
