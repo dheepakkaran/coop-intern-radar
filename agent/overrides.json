@@ -147,6 +147,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "oclc|test engineer intern": {
+  "company": "OCLC",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be currently enrolled in an accredited college or university pursuing a degree."
+  },
+  "read_at": 1796434019,
+  "tech": "Software",
+  "title": "Test Engineer Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "visa|associate cybersecurity engineer intern": {
   "company": "Visa",
   "confidence": 92,
