@@ -146,6 +146,27 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "roche|computational science and informatics intern computational science and informatics pathology lab solution": {
+  "company": "Roche",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be pursuing a Master's Degree (enrolled student)."
+  },
+  "read_at": 1796510549,
+  "tech": "AI/ML",
+  "title": "Computational Science and Informatics Intern - Computational Science and Informatics - Pathology Lab Solution",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "tencent|large model algorithm researcher intern": {
   "company": "Tencent",
   "confidence": 87,
@@ -231,28 +252,5 @@
   "title": "Application Developer Intern",
   "us": true,
   "was": "match"
- },
- "visa|associate cybersecurity engineer intern": {
-  "company": "Visa",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a Bachelor's or Master's Degree in Computer Science, Computer Engineering, Computer Information Systems/Management Information Systems (CIS/MIS), Cybersecurity, Business, or a related field.",
-   "grad": "Graduating December 2027 \u2013 August 2028.",
-   "sponsorship": "Work Authorization: Visa will not sponsor applicants for work visas in connection with this position."
-  },
-  "read_at": 1796421242,
-  "tech": "Software",
-  "title": "Associate Cybersecurity Engineer Intern",
-  "us": true,
-  "was": "unverified: no job description"
  }
 }
