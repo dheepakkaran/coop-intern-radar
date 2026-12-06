@@ -1,25 +1,4 @@
 {
- "dlh|ai technology support intern": {
-  "company": "DLH",
-  "confidence": 85,
-  "jd_hash": "de52450f8f4cb5e7",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Current enrollment in, or demonstrated interest in pursuing, a degree in Computer Science, Artificial Intelligence, Cybersecurity, Information Technology, or a related field."
-  },
-  "read_at": 1796430418,
-  "tech": "AI/ML",
-  "title": "AI & Technology Support Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "intel|gpu compiler engineer intern": {
   "company": "Intel",
   "confidence": 93,
