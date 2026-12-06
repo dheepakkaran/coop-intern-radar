@@ -61,26 +61,5 @@
   "title": "AI Software Development Intern",
   "us": true,
   "was": "needs review: degree"
- },
- "terrapower|ai developer intern finance": {
-  "company": "TerraPower",
-  "confidence": 85,
-  "jd_hash": "e86f0db0638b2214",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a degree in Computer Science, Data Science, Engineering, or a related technical field."
-  },
-  "read_at": 1796443096,
-  "tech": "AI/ML",
-  "title": "AI Developer Intern - Finance",
-  "us": true,
-  "was": "fails: citizenship"
  }
 }
