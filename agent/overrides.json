@@ -1,25 +1,4 @@
 {
- "bloomberg industry group|engineering intern news automation": {
-  "company": "Bloomberg Industry Group",
-  "confidence": 88,
-  "jd_hash": "e372874cfa68ae2a",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a degree in Computer Science, Machine Learning, Sciences, Maths, or related field."
-  },
-  "read_at": 1796505148,
-  "tech": "AI/ML",
-  "title": "Engineering Intern - News Automation",
-  "us": true,
-  "was": "needs review: degree"
- },
  "dlh|ai technology support intern": {
   "company": "DLH",
   "confidence": 85,
@@ -41,28 +20,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "honeywell|full stack data engineer co op": {
-  "company": "Honeywell",
-  "confidence": 92,
-  "jd_hash": "c139806de1ed9aca",
-  "labels": {
-   "citizenship": "required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "fails: citizenship",
-  "quotes": {
-   "citizenship": "US Person Restricted Site \u2013 US Person requirement: US export laws require candidates to be a US citizen, permanent resident, or have asylum/refugee status",
-   "degree": "Currently enrolled in a Master's program in Computer Science, Engineering, or a related field"
-  },
-  "read_at": 1796432218,
-  "tech": "Data",
-  "title": "Full Stack Data Engineer Co-op",
-  "us": true,
-  "was": "match"
- },
  "iheartmedia|national programming group intern": {
   "company": "iHeartMedia",
   "confidence": 95,
@@ -82,28 +39,6 @@
   "us": true,
   "was": "match"
  },
- "keysight technologies|machine learning engineer intern": {
-  "company": "Keysight Technologies",
-  "confidence": 88,
-  "jd_hash": "91e4b7e21c2e669e",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "MS students with substantial research or project experience will be considered.",
-   "grad": "Candidates who wish to be considered must be currently enrolled in an accredited college/university as of September 2027."
-  },
-  "read_at": 1796358791,
-  "tech": "AI/ML",
-  "title": "Machine Learning Engineer Intern",
-  "us": true,
-  "was": "needs review: grad"
- },
  "mckinstry|ai software development intern": {
   "company": "McKinstry",
   "confidence": 85,
@@ -122,48 +57,6 @@
   "read_at": 1796430418,
   "tech": "AI/ML",
   "title": "AI Software Development Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
- "roche|computational science and informatics intern computational science and informatics pathology lab solution": {
-  "company": "Roche",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Must be pursuing a Master's Degree (enrolled student)."
-  },
-  "read_at": 1796510549,
-  "tech": "AI/ML",
-  "title": "Computational Science and Informatics Intern - Computational Science and Informatics - Pathology Lab Solution",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "tencent|large model algorithm researcher intern": {
-  "company": "Tencent",
-  "confidence": 87,
-  "jd_hash": "2ff8079d2d3dc060",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Master's degree or above in NLP, Machine Learning, Pattern Recognition, Artificial Intelligence, Computer Science, or a related field."
-  },
-  "read_at": 1796488920,
-  "tech": "AI/ML",
-  "title": "Large Model Algorithm Researcher Intern",
   "us": true,
   "was": "needs review: degree"
  },
@@ -208,28 +101,5 @@
   "title": "AI Developer Intern - HR Technology & Workforce Intelligence",
   "us": true,
   "was": "fails: citizenship"
- },
- "us foods|application developer intern": {
-  "company": "US Foods",
-  "confidence": 93,
-  "jd_hash": "2a6e895e2707fe2a",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "rejected",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "fails: cpt",
-  "quotes": {
-   "cpt": "Please note: We are unable to provide internships to students that require sponsorship for employment visa status (e.g., OPT, F-1, H-1B or any other visa status) now or in the future.",
-   "degree": "Currently pursuing a Bachelor's Degree or Master's Degree in Computer Science, Software Engineering, Information Systems/Science or related area of study",
-   "sponsorship": "Please note: We are unable to provide internships to students that require sponsorship for employment visa status (e.g., OPT, F-1, H-1B or any other visa status) now or in the future."
-  },
-  "read_at": 1796505148,
-  "tech": "Software",
-  "title": "Application Developer Intern",
-  "us": true,
-  "was": "match"
  }
 }
