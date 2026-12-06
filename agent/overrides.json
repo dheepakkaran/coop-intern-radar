@@ -20,25 +20,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "iheartmedia|national programming group intern": {
-  "company": "iHeartMedia",
-  "confidence": 95,
-  "jd_hash": "943a5736cee5446c",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "unclear",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {},
-  "read_at": 1796426642,
-  "tech": null,
-  "title": "National Programming Group Intern",
-  "us": true,
-  "was": "match"
- },
  "mckinstry|ai software development intern": {
   "company": "McKinstry",
   "confidence": 85,
