@@ -1840,6 +1840,134 @@
    "where": "office Waltham",
    "hours": 2,
    "sector": "tech"
+  },
+  "evolv-technology": {
+   "company": "Evolv Technology",
+   "kind": "workable",
+   "token": "evolv-technology",
+   "where": "HQ Waltham",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "flexcompute": {
+   "company": "Flexcompute",
+   "kind": "workable",
+   "token": "flexcompute",
+   "where": "HQ Watertown",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "firefly-health": {
+   "company": "Firefly Health",
+   "kind": "workable",
+   "token": "firefly-health",
+   "where": "HQ Boston",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "hycu": {
+   "company": "HYCU",
+   "kind": "bamboohr",
+   "token": "hycu",
+   "where": "HQ Boston",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "buoy-health": {
+   "company": "Buoy Health",
+   "kind": "bamboohr",
+   "token": "buoyhealth",
+   "where": "HQ Boston",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "blueconic": {
+   "company": "BlueConic",
+   "kind": "bamboohr",
+   "token": "blueconic",
+   "where": "HQ Boston",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "black-kite": {
+   "company": "Black Kite",
+   "kind": "rippling",
+   "token": "black-kite",
+   "where": "HQ Boston",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "hydrow": {
+   "company": "Hydrow",
+   "kind": "lever",
+   "token": "Hydrow",
+   "where": "HQ Boston",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "cogito": {
+   "company": "Cogito (Verint)",
+   "kind": "ashby",
+   "token": "verint",
+   "where": "Boston",
+   "hours": 2,
+   "sector": "startups"
+  },
+  "berkshire-grey": {
+   "company": "Berkshire Grey",
+   "kind": "bamboohr",
+   "token": "berkshiregrey",
+   "where": "HQ Bedford",
+   "hours": 2,
+   "sector": "hardware"
+  },
+  "boston-metal": {
+   "company": "Boston Metal",
+   "kind": "workable",
+   "token": "boston-metal",
+   "where": "HQ Woburn",
+   "hours": 2,
+   "sector": "hardware"
+  },
+  "editas-medicine": {
+   "company": "Editas Medicine",
+   "kind": "workable",
+   "token": "editas",
+   "where": "HQ Cambridge",
+   "hours": 2,
+   "sector": "bio"
+  },
+  "inkbit": {
+   "company": "Inkbit",
+   "kind": "workable",
+   "token": "inkbit",
+   "where": "HQ Medford",
+   "hours": 2,
+   "sector": "hardware"
+  },
+  "realtime-robotics": {
+   "company": "Realtime Robotics",
+   "kind": "workable",
+   "token": "realtime-robotics",
+   "where": "HQ Boston",
+   "hours": 2,
+   "sector": "hardware"
+  },
+  "vulcanforms": {
+   "company": "VulcanForms",
+   "kind": "rippling",
+   "token": "vulcanforms",
+   "where": "HQ Devens",
+   "hours": 2,
+   "sector": "hardware"
+  },
+  "walden-robotics": {
+   "company": "Walden Robotics",
+   "kind": "rippling",
+   "token": "walden-robotics",
+   "where": "Boston",
+   "hours": 2,
+   "sector": "hardware"
   }
  },
  "links": {
@@ -1939,22 +2067,10 @@
    "why": "Phenom site",
    "sector": "tech"
   },
-  "berkshire-grey": {
-   "company": "Berkshire Grey",
-   "url": "https://berkshiregrey.bamboohr.com/careers",
-   "why": "BambooHR",
-   "sector": "hardware"
-  },
   "bitsight": {
    "company": "Bitsight",
    "url": "https://www.bitsight.com/careers",
    "why": "JS-rendered; ATS not identified",
-   "sector": "startups"
-  },
-  "black-kite": {
-   "company": "Black Kite",
-   "url": "https://ats.rippling.com/black-kite/jobs",
-   "why": "Rippling; JSON https://ats.rippling.com/api/v2/board/black-kite/jobs works (robots only bl",
    "sector": "startups"
   },
   "blue-cross-blue-shield-of-ma": {
@@ -1962,12 +2078,6 @@
    "url": "https://careers.bluecrossma.org/us/en/search-results?keywords=intern",
    "why": "Phenom site",
    "sector": "tech"
-  },
-  "blueconic": {
-   "company": "BlueConic",
-   "url": "https://www.blueconic.com/careers",
-   "why": "ATS not identified",
-   "sector": "startups"
   },
   "blueprint-medicines": {
    "company": "Blueprint Medicines (now Sanofi)",
@@ -1985,12 +2095,6 @@
    "company": "Boston Engineering",
    "url": "https://www.boston-engineering.com/careers/",
    "why": "SmartRecruiters (API robots: LinkedIn only)",
-   "sector": "hardware"
-  },
-  "boston-metal": {
-   "company": "Boston Metal",
-   "url": "https://apply.workable.com/boston-metal/",
-   "why": "Workable",
    "sector": "hardware"
   },
   "boston-micro-fabrication": {
@@ -2029,12 +2133,6 @@
    "why": "Added. iCIMS; sitemap.xml allowed (66 jobs, 0 intern titles).",
    "sector": "bio"
   },
-  "buoy-health": {
-   "company": "Buoy Health",
-   "url": "https://buoyhealth.bamboohr.com/careers",
-   "why": "BambooHR JSON /careers/list returns 0 jobs",
-   "sector": "startups"
-  },
   "busek": {
    "company": "Busek",
    "url": "https://busek.applytojob.com/apply",
@@ -2064,12 +2162,6 @@
    "url": "https://careers.chewy.com/us/en/search-results?keywords=intern",
    "why": "Phenom site",
    "sector": "tech"
-  },
-  "cogito": {
-   "company": "Cogito",
-   "url": "https://cogitocorp.com/careers/",
-   "why": "ATS not identified",
-   "sector": "startups"
   },
   "cogo-labs": {
    "company": "Cogo Labs",
@@ -2131,12 +2223,6 @@
    "why": "SmartRecruiters: its API robots.txt allows only LinkedIn",
    "sector": "tech"
   },
-  "editas-medicine": {
-   "company": "Editas Medicine",
-   "url": "https://apply.workable.com/editas/",
-   "why": "Workable. Public widget JSON https://apply.workable.com/api/v1/widget/accounts/editas (rob",
-   "sector": "bio"
-  },
   "elucid": {
    "company": "Elucid",
    "url": "https://elucid.applytojob.com",
@@ -2160,24 +2246,6 @@
    "url": "https://jobs.eversource.com/",
    "why": "Radancy site",
    "sector": "hardware"
-  },
-  "evolv-technology": {
-   "company": "Evolv Technology",
-   "url": "https://apply.workable.com/evolv-technology/",
-   "why": "Workable API https://apply.workable.com/api/v1/widget/accounts/evolv-technology ; 25 jobs,",
-   "sector": "startups"
-  },
-  "firefly-health": {
-   "company": "Firefly Health",
-   "url": "https://apply.workable.com/firefly-health/",
-   "why": "Workable API live, 0 jobs",
-   "sector": "startups"
-  },
-  "flexcompute": {
-   "company": "Flexcompute",
-   "url": "https://apply.workable.com/flexcompute/",
-   "why": "Workable API; 28 jobs, 16 MA; simulation software",
-   "sector": "startups"
   },
   "foundation-medicine": {
    "company": "Foundation Medicine",
@@ -2221,18 +2289,6 @@
    "why": "ATS not identified",
    "sector": "startups"
   },
-  "hycu": {
-   "company": "HYCU",
-   "url": "https://hycu.bamboohr.com/careers",
-   "why": "BambooHR; JSON https://hycu.bamboohr.com/careers/list (robots allows); 10 jobs",
-   "sector": "startups"
-  },
-  "hydrow": {
-   "company": "Hydrow",
-   "url": "https://hydrow.com/careers",
-   "why": "ATS not identified",
-   "sector": "startups"
-  },
   "ibm": {
    "company": "IBM (Cambridge)",
    "url": "https://www.ibm.com/careers/search?q=intern",
@@ -2251,12 +2307,6 @@
    "why": "ATS not identified",
    "sector": "startups"
   },
-  "inkbit": {
-   "company": "Inkbit",
-   "url": "https://apply.workable.com/inkbit/",
-   "why": "Workable",
-   "sector": "hardware"
-  },
   "ipg-photonics": {
    "company": "IPG Photonics",
    "url": "",
@@ -2272,7 +2322,7 @@
   "jebbit": {
    "company": "Jebbit",
    "url": "https://www.jebbit.com/careers",
-   "why": "ATS not identified",
+   "why": "acquired by BlueConic; its roles are on BlueConic's board",
    "sector": "startups"
   },
   "kensho": {
@@ -2497,12 +2547,6 @@
    "why": "own job site, no public JSON",
    "sector": "tech"
   },
-  "realtime-robotics": {
-   "company": "Realtime Robotics",
-   "url": "https://apply.workable.com/realtime-robotics/",
-   "why": "Workable",
-   "sector": "hardware"
-  },
   "reggora": {
    "company": "Reggora",
    "url": "https://www.reggora.com/careers",
@@ -2658,18 +2702,6 @@
    "url": "https://www.voyagertherapeutics.com/careers",
    "why": "GH token returns empty jobs list; real board not confirmed.",
    "sector": "bio"
-  },
-  "vulcanforms": {
-   "company": "VulcanForms",
-   "url": "https://ats.rippling.com/vulcanforms/jobs",
-   "why": "Rippling",
-   "sector": "hardware"
-  },
-  "walden-robotics": {
-   "company": "Walden Robotics",
-   "url": "https://ats.rippling.com/walden-robotics/jobs",
-   "why": "Rippling",
-   "sector": "hardware"
   },
   "waters-corporation": {
    "company": "Waters Corporation",

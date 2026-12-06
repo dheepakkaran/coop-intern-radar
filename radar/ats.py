@@ -1263,11 +1263,122 @@ def fetch_smartrecruiters_all(token: str, company: str, now=None, cache=None, ke
     return out
 
 
+# ---- small boards with a list feed and a per-role description (Boston startups, 2026-12-06) -------------------
+def _feed_rows(items, company, cache, keep_place):
+    """items: dicts {id, title, url, places, countries, category, posted, intern, read}; read() -> (jd, posted).
+    Student titles in the US only; each description read once (cached), like the big sites."""
+    budget, out = [FULL_NEW_JDS], []
+    for it in items:
+        title = (it.get("title") or "").strip()
+        if not title or not (it.get("intern") or classify.INTERN.search(title) or LAB_STUDENT.search(title)):
+            continue
+        if STAFF_TITLE.search(title) or classify.FOREIGN_TITLE.search(title):
+            continue
+        locs = [x for x in it.get("places") or [] if x]
+        if not classify.is_us(locs, [c for c in it.get("countries") or [] if c] or None):
+            continue
+        locs = order_places(locs)
+        if keep_place and locs and not any(keep_place(x) for x in locs):
+            continue
+
+        def read(r=it["read"]):
+            try:
+                jd, posted = r()
+            except (Gone, KeyError, AttributeError, json.JSONDecodeError) as e:   # gone or odd page: stays pending
+                raise ValueError(str(e)) from None
+            return jd, posted, None, True
+        c = cached_detail(cache, it["url"], title, read, budget)
+        posted = it.get("posted") or (c or {}).get("posted")
+        out.append({"id": str(it["id"]), "title": title, "url": it["url"], "company": company,
+                    "location": " · ".join(locs[:3]) + (f" +{len(locs) - 3}" if len(locs) > 3 else ""),
+                    "category": it.get("category") or "", "posted": posted, "updated": posted,
+                    "kind": classify.kind(title, []), "field": tech.title_field(title),
+                    "check": c["check"] if c else _pending_check(title)})
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
+def fetch_workable_all(token: str, company: str, now=None, cache=None, keep_place=None) -> list[dict]:
+    """Every US intern / co-op on a Workable board (apply.workable.com; robots.txt allows all): the account's
+    widget list, then each student role's description from the v2 job API."""
+    acct = urllib.parse.quote(token)
+    d = get_json(f"https://apply.workable.com/api/v1/widget/accounts/{acct}")
+    items = []
+    for j in d.get("jobs") or []:
+        places = [", ".join(x for x in (l.get("city"), l.get("region")) if x) for l in j.get("locations") or [] if not l.get("hidden")]
+        places = places or [", ".join(x for x in (j.get("city"), j.get("state")) if x)]
+        if j.get("telecommuting"):
+            places.append("Remote")
+        sc = j.get("shortcode")
+
+        def read(sc=sc):
+            x = get_json(f"https://apply.workable.com/api/v2/accounts/{acct}/jobs/{sc}")
+            jd = " ".join(_strip_html(x.get(k) or "") for k in ("description", "requirements", "benefits"))
+            return jd, iso(x.get("published"))
+        items.append({"id": sc, "title": j.get("title"), "url": j.get("url") or f"https://apply.workable.com/j/{sc}",
+                      "places": places, "countries": [l.get("countryCode") for l in j.get("locations") or []] or None,
+                      "category": j.get("department") or "", "posted": iso(j.get("published_on")),
+                      "intern": bool(re.search(r"intern", j.get("employment_type") or "", re.I)), "read": read})
+    return _feed_rows(items, company, cache, keep_place)
+
+
+def fetch_bamboohr_all(token: str, company: str, now=None, cache=None, keep_place=None) -> list[dict]:
+    """Every US intern / co-op on a BambooHR careers site (<co>.bamboohr.com; robots.txt allows all):
+    /careers/list, then /careers/<id>/detail for each student role."""
+    host = f"https://{urllib.parse.quote(token)}.bamboohr.com"
+    d = get_json(f"{host}/careers/list")
+    items = []
+    for j in d.get("result") or []:
+        loc, ats_loc = j.get("location") or {}, j.get("atsLocation") or {}
+        place = ", ".join(x for x in (loc.get("city") or ats_loc.get("city"), loc.get("state") or ats_loc.get("state")) if x)
+        if not place and str(j.get("isRemote")) in ("1", "True", "true"):
+            place = "Remote"
+        country = ats_loc.get("country")
+        jid = j.get("id")
+
+        def read(jid=jid):
+            x = (get_json(f"{host}/careers/{jid}/detail").get("result") or {}).get("jobOpening") or {}
+            return _strip_html(x.get("description") or ""), iso(x.get("datePosted"))
+        items.append({"id": jid, "title": j.get("jobOpeningName"), "url": f"{host}/careers/{jid}",
+                      "places": [place] if place else [], "countries": ["US" if country in (None, "United States") else country],
+                      "category": j.get("departmentLabel") if j.get("departmentLabel") != "None" else "",
+                      "intern": bool(re.search(r"intern", j.get("employmentStatusLabel") or "", re.I)), "read": read})
+    return _feed_rows(items, company, cache, keep_place)
+
+
+def fetch_rippling_all(token: str, company: str, now=None, cache=None, keep_place=None) -> list[dict]:
+    """Every US intern / co-op on a Rippling board (ats.rippling.com; robots.txt blocks only /internal/): the
+    board's job API, then each student role's page data for its description and date."""
+    slug = urllib.parse.quote(token)
+    items, page = [], 0
+    while page < 20:
+        d = get_json(f"https://ats.rippling.com/api/v2/board/{slug}/jobs?page={page}")
+        for j in d.get("items") or []:
+            locs = j.get("locations") or []
+            url = j.get("url") or f"https://ats.rippling.com/{slug}/jobs/{j.get('id')}"
+
+            def read(url=url):
+                m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', get_text(url), re.S)
+                jp = ((json.loads(m.group(1)) if m else {}).get("props") or {}).get("pageProps", {}).get("apiData", {}).get("jobPost") or {}
+                desc = jp.get("description") or {}
+                jd = " ".join(_strip_html(v or "") for v in (desc.values() if isinstance(desc, dict) else [desc]))
+                return jd, iso(jp.get("createdOn"))
+            items.append({"id": j.get("id"), "title": j.get("name"), "url": url,
+                          "places": [l.get("name") or "" for l in locs], "countries": [l.get("countryCode") for l in locs],
+                          "category": (j.get("department") or {}).get("name") or "", "read": read})
+        page += 1
+        if page >= (d.get("totalPages") or 1):
+            break
+    return _feed_rows(items, company, cache, keep_place)
+
+
 FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all, "workday": fetch_workday_all,
               "apple": fetch_apple_all, "eightfold": fetch_eightfold_all, "oracle": fetch_oracle_all,
-              "jibe": fetch_jibe_all, "lever": fetch_lever_all, "smartrecruiters": fetch_smartrecruiters_all}
-ONE_REQUEST = {"greenhouse", "ashby", "lever"}   # a whole board in one request: outside the big-site time budget
-PLACE_FILTERED = {"workday", "eightfold", "oracle", "smartrecruiters"}   # can skip a role's description by place
+              "jibe": fetch_jibe_all, "lever": fetch_lever_all, "smartrecruiters": fetch_smartrecruiters_all,
+              "workable": fetch_workable_all, "bamboohr": fetch_bamboohr_all, "rippling": fetch_rippling_all}
+ONE_REQUEST = {"greenhouse", "ashby", "lever",   # a whole board in one request: outside the big-site time budget
+               "workable", "bamboohr", "rippling"}   # one list request; only student roles' descriptions, read once
+PLACE_FILTERED = {"workday", "eightfold", "oracle", "smartrecruiters", "workable", "bamboohr", "rippling"}   # can skip a role's description by place
 
 # ---- Boston tab (2026-12-06): every company in Greater Boston / Massachusetts, its own board, MA roles only ----
 # key -> (kind, token, company, hours). Big companies already in FULL_BOARDS (Amazon, Microsoft, Analog Devices...)

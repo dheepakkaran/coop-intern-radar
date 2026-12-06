@@ -2457,6 +2457,59 @@ def test_lever_full_list(monkeypatch):
     assert [r["id"] for r in rows] == ["a"] and rows[0]["kind"] == "co-op" and rows[0]["check"]["degree"] == "ms_only"
 
 
+def _feeds(monkeypatch, pages):
+    monkeypatch.setattr(ats, "FULL_READ_GAP", 0)
+    monkeypatch.setattr(ats, "get_json", lambda url, **k: next(v for key, v in pages.items() if key in url))
+
+
+def test_workable_full_list(monkeypatch):
+    _feeds(monkeypatch, {
+        "/v2/accounts/x/jobs/A1": {"description": "<p>Pursuing a Master's degree in Computer Science</p>", "published": "2026-11-20T00:00:00Z"},
+        "/v1/widget/accounts/x": {"jobs": [
+            {"title": "Machine Learning Intern", "shortcode": "A1", "url": "https://apply.workable.com/j/A1", "published_on": "2026-11-20",
+             "department": "R&D", "locations": [{"city": "Watertown", "region": "Massachusetts", "countryCode": "US"}]},
+            {"title": "Senior Engineer", "shortcode": "B2", "locations": [{"city": "Boston", "region": "Massachusetts", "countryCode": "US"}]},
+            {"title": "Software Intern", "shortcode": "C3", "locations": [{"city": "Berlin", "region": "", "countryCode": "DE"}]}]}})
+    rows = ats.fetch_workable_all("x", "X", cache={})
+    assert [r["id"] for r in rows] == ["A1"] and rows[0]["location"] == "Watertown, Massachusetts"
+    assert rows[0]["check"]["degree"] == "ms_only" and classify.is_ma(rows[0]["location"])
+
+
+def test_bamboohr_full_list(monkeypatch):
+    _feeds(monkeypatch, {
+        "/careers/7/detail": {"result": {"jobOpening": {"description": "<p>Master's students in Data Science</p>", "datePosted": "2026-11-01"}}},
+        "/careers/list": {"result": [
+            {"id": "7", "jobOpeningName": "Data Science Co-op", "employmentStatusLabel": "Intern", "departmentLabel": "None",
+             "location": {"city": "Bedford", "state": "Massachusetts"}, "atsLocation": {"country": "United States"}},
+            {"id": "8", "jobOpeningName": "Join our Talent Community", "location": {"city": "Boston", "state": "Massachusetts"}, "atsLocation": {}}]}})
+    rows = ats.fetch_bamboohr_all("y", "Y", cache={})
+    assert [r["id"] for r in rows] == ["7"] and rows[0]["kind"] == "co-op" and rows[0]["url"] == "https://y.bamboohr.com/careers/7"
+    assert rows[0]["posted"] and rows[0]["category"] == ""
+
+
+def test_rippling_full_list(monkeypatch):
+    page = ('<script id="__NEXT_DATA__" type="application/json">{"props": {"pageProps": {"apiData": {"jobPost": '
+            '{"description": {"role": "<p>Open to master\'s students</p>"}, "createdOn": "2026-11-03T12:43:03-08:00"}}}}}</script>')
+    _feeds(monkeypatch, {"/board/z/jobs": {"items": [
+        {"id": "u1", "name": "Robotics Software Intern", "url": "https://ats.rippling.com/z/jobs/u1",
+         "locations": [{"name": "Devens, MA", "countryCode": "US"}], "department": {"name": "Eng"}},
+        {"id": "u2", "name": "Facility Manager", "url": "x", "locations": [{"name": "Devens, MA", "countryCode": "US"}]}], "totalPages": 1}})
+    monkeypatch.setattr(ats, "get_text", lambda url, **k: page)
+    rows = ats.fetch_rippling_all("z", "Z", cache={})
+    assert [r["id"] for r in rows] == ["u1"] and rows[0]["posted"] and not rows[0]["check"].get("pending")
+
+
+def test_feed_description_gone_stays_pending(monkeypatch):
+    def gone(url, **k):
+        raise ats.Gone(url)
+    monkeypatch.setattr(ats, "FULL_READ_GAP", 0)
+    monkeypatch.setattr(ats, "get_text", gone)
+    monkeypatch.setattr(ats, "get_json", lambda url, **k: {"items": [{"id": "u1", "name": "SWE Intern", "url": "https://r/u1",
+                                                                       "locations": [{"name": "Boston, MA", "countryCode": "US"}]}]})
+    rows = ats.fetch_rippling_all("z", "Z", cache={})
+    assert len(rows) == 1 and rows[0]["check"]["pending"]
+
+
 def test_boston_keeps_only_massachusetts_roles(monkeypatch):
     rows = [{"title": "SWE Intern", "location": "Boston, MA", "url": "1"}, {"title": "SWE Intern", "location": "Austin, TX", "url": "2"}]
     seen = {}

@@ -22,7 +22,7 @@
   }
   fromHash();
   const KIND = { greenhouse: "Greenhouse", ashby: "Ashby", lever: "Lever", workday: "Workday", smartrecruiters: "SmartRecruiters",
-    oracle: "Oracle Cloud", eightfold: "Eightfold", jibe: "its own site" };
+    oracle: "Oracle Cloud", eightfold: "Eightfold", jibe: "its own site", workable: "Workable", bamboohr: "BambooHR", rippling: "Rippling" };
 
   // ---- the master's check, one shape for both sources -------------------------------------------------------
   const DEG = {
