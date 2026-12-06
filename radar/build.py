@@ -250,10 +250,12 @@ def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources
     # Big-company reads share FULL_RUN_SECONDS per run (one run read 7 new companies in ~10 min, 2026-12-04):
     # the most overdue go first, the rest keep their last list and go first next run.
     started, big_read = _clock(), False
-    by_age = sorted((full_fns or {}).items(), key=lambda kv: (state.get(f"{kv[0]}_all") or {}).get("at") or 0)
+    # a site that failed (429) counts as tried: it goes behind the others next run instead of eating the budget again
+    by_age = sorted((full_fns or {}).items(), key=lambda kv: max((state.get(f"{kv[0]}_all") or {}).get("at") or 0,
+                                                                  (state.get("full_tried") or {}).get(kv[0]) or 0))
     for name, fn in (("amazon", amazon_fn), ("google", google_fn), *by_age):
         if do_poll and fn:
-            big = bool(getattr(fn, "every", 0))
+            big = bool(getattr(fn, "every", 0)) and not getattr(fn, "fast", False)   # fast: one request (Greenhouse...)
             if big and big_read and _clock() - started > FULL_RUN_SECONDS:   # one big company always gets read
                 print(f"[info] {name} full list: run time budget used, next run", file=sys.stderr)
                 continue
@@ -266,6 +268,7 @@ def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources
                 jobs = fn(now=now, cache=full_cache) if getattr(fn, "cached", False) else fn(now=now)
                 state[f"{name}_all"] = {"at": now, "jobs": jobs}
             except Exception as e:
+                state.setdefault("full_tried", {})[name] = now
                 print(f"[warn] {name} full list: {e}", file=sys.stderr)
     listed = {j.get("url") for k, v in state.items() if k.endswith("_all") and isinstance(v, dict)
               for j in v.get("jobs") or []}
@@ -632,12 +635,12 @@ def full_fns() -> dict:
     for k, (kind, token, company, hours) in ats.FULL_BOARDS.items():
         def fn(now, cache=None, kind=kind, token=token, company=company):
             return ats.FULL_FETCH[kind](token, company, now=now, cache=cache)
-        fn.every, fn.cached = int(hours * 3600), True
+        fn.every, fn.cached, fn.fast = int(hours * 3600), True, kind in ats.ONE_REQUEST
         out[k] = fn
     for k, (kind, token, company, hours) in ats.BOSTON_BOARDS.items():   # Boston tab: state["bos-<key>_all"]
         def fn(now, cache=None, kind=kind, token=token, company=company):
             return ats.fetch_boston(kind, token, company, now=now, cache=cache)
-        fn.every, fn.cached = int(hours * 3600), True
+        fn.every, fn.cached, fn.fast = int(hours * 3600), True, kind in ats.ONE_REQUEST
         out[f"bos-{k}"] = fn
     return out
 

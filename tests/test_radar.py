@@ -2354,6 +2354,31 @@ def test_build_big_company_reads_share_a_time_budget(tmp_path, monkeypatch):
     assert calls == ["a", "b"]          # run 1 read a, then the budget was gone; run 2 read b first (never read)
 
 
+
+def test_fast_boards_skip_the_budget_and_failed_sites_go_last(tmp_path, monkeypatch):
+    monkeypatch.setattr(build, "FULL_RUN_SECONDS", 0)
+    now, calls = 2_000_000_000, []
+
+    def mk(name, fast=False, fail=False):
+        def fn(now, cache=None):
+            calls.append(name)
+            if fail:
+                raise OSError("429")
+            return []
+        fn.every, fn.cached, fn.fast = 6 * 3600, True, fast
+        return fn
+    fns = {"slow1": mk("slow1", fail=True), "slow2": mk("slow2"), "gh1": mk("gh1", True), "gh2": mk("gh2", True)}
+    run = lambda t: build.run(str(tmp_path / "s.json.gz"), str(tmp_path / "site"), fetch=_fake_fetch(t, [], []),
+                              poll="yes", now=t, jd_fetch=lambda u: None, poll_fn=lambda boards: ([], {}), full_fns=fns)
+    ticks = iter(range(10_000))
+    monkeypatch.setattr(build, "_clock", lambda: next(ticks))
+    run(now)
+    assert calls == ["slow1", "gh1", "gh2"]     # budget gone after slow1, but one-request boards still read
+    calls.clear()
+    run(now + 1800)
+    assert calls[0] == "slow2"                  # slow1 failed last run: it goes behind the never-read slow2
+
+
 @pytest.mark.parametrize("text,degree,citizen", [
     # Microsoft Research interns (2026-12-04): "Doctorate" is PhD
     ("Required Qualifications Currently enrolled in a Doctorate Degree program in Computer Science", "phd_only", "not_required"),

@@ -1266,6 +1266,7 @@ def fetch_smartrecruiters_all(token: str, company: str, now=None, cache=None, ke
 FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all, "workday": fetch_workday_all,
               "apple": fetch_apple_all, "eightfold": fetch_eightfold_all, "oracle": fetch_oracle_all,
               "jibe": fetch_jibe_all, "lever": fetch_lever_all, "smartrecruiters": fetch_smartrecruiters_all}
+ONE_REQUEST = {"greenhouse", "ashby", "lever"}   # a whole board in one request: outside the big-site time budget
 PLACE_FILTERED = {"workday", "eightfold", "oracle", "smartrecruiters"}   # can skip a role's description by place
 
 # ---- Boston tab (2026-12-06): every company in Greater Boston / Massachusetts, its own board, MA roles only ----
