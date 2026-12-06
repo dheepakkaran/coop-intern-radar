@@ -5,8 +5,9 @@
   "use strict";
   const { $, store, marks, esc, ago, dateText, fullDate } = UI;
   const DEFAULTS = { kind: "all", fresh: false, hideDone: false };
-  const st = Object.assign({ co: "amazon", sort: "updated", ms: true, q: "", ...DEFAULTS }, store.get("radar.companies", {}));
+  const st = Object.assign({ co: "", cat: "", view: "", coq: "", sort: "updated", ms: true, q: "", ...DEFAULTS }, store.get("radar.companies", {}));
   if (!st.v2) { st.ms = true; st.v2 = 1; }   // 2026-12-04: "fits me" on by default, once, over older saved settings
+  if (!st.v3) { st.co = ""; st.v3 = 1; }     // 2026-12-06: categories; start from every company, not Amazon
   delete st.show;   // pre-2026-12-04 "All / Open to master's / New & updated" segment
   const save = () => store.set("radar.companies", st);
 
@@ -52,8 +53,48 @@
   const hasFull = (co) => isFull(co) && (!(FULL.find(([k]) => k === co)[3]) || !!(full[co] && full[co].at));
   const boardRx = (co) => (FULL.find(([k]) => k === co) || RECENT.find(([k]) => k === co))[FULL.some(([k]) => k === co) ? 3 : 2];
   const known = (co) => isFull(co) || RECENT.some(([k]) => k === co);
-  if (known(location.hash.slice(1).toLowerCase())) st.co = location.hash.slice(1).toLowerCase();
-  if (!known(st.co)) st.co = "amazon";
+
+  // ---- categories: one per company (what it mainly does), tags for the rest ------------------------------------
+  const CATS = [
+    ["ai", "AI labs", "Frontier model labs"],
+    ["big", "Big tech", "The largest platforms"],
+    ["chips", "Chips & hardware", "Semiconductors, devices, EVs"],
+    ["cloud", "Cloud, data & infra", "Cloud, data, networks, SaaS"],
+    ["fin", "Fintech", "Payments, trading, crypto"],
+    ["consumer", "Consumer & creative", "Apps, marketplaces, design"],
+  ];
+  const META = {
+    openai: ["ai", ["LLMs", "Research"]], anthropic: ["ai", ["LLMs", "Research", "Safety"]],
+    amazon: ["big", ["Cloud", "AI", "Retail"]], google: ["big", ["AI", "Cloud", "Search"]], apple: ["big", ["Hardware", "Devices"]],
+    microsoft: ["big", ["AI", "Cloud"]], meta: ["big", ["AI", "Social"]],
+    nvidia: ["chips", ["AI", "GPUs"]], intel: ["chips", ["CPUs", "Fabs"]], qualcomm: ["chips", ["Mobile", "Wireless"]], amd: ["chips", ["AI", "GPUs", "CPUs"]],
+    ti: ["chips", ["Analog", "Embedded"]], micron: ["chips", ["Memory"]], analogdevices: ["chips", ["Analog", "Boston"]],
+    marvell: ["chips", ["Networking"]], broadcom: ["chips", ["Networking", "Software"]], tesla: ["chips", ["EVs", "Robotics"]],
+    databricks: ["cloud", ["AI", "Data"]], cloudflare: ["cloud", ["Networking", "Security"]], dropbox: ["cloud", ["Storage"]],
+    salesforce: ["cloud", ["SaaS", "AI"]], ibm: ["cloud", ["AI", "Consulting"]], cisco: ["cloud", ["Networking", "Security"]],
+    stripe: ["fin", ["Payments"]], robinhood: ["fin", ["Trading"]], coinbase: ["fin", ["Crypto"]],
+    airbnb: ["consumer", ["Marketplace"]], pinterest: ["consumer", ["Social"]], lyft: ["consumer", ["Mobility"]],
+    netflix: ["consumer", ["Streaming"]], adobe: ["consumer", ["Creative", "AI"]], figma: ["consumer", ["Design"]],
+  };
+  const VIEWS = [
+    ["hiring", "Hiring now", "Has at least one intern or co-op role open", "at least one role open", '<path d="M4 12h3l2-6 4 12 2-6h5"/>'],
+    ["fit", "Best fit for me", "Has roles open to a master's student (AI/ML, Data or Software, May 2028)", "roles open to a master's student, most first", '<path d="m5 12 4.5 4.5L19 7"/>'],
+    ["coop", "Co-op", "Has co-op roles", "co-op roles, most first", '<path d="M8 7h11M8 12h11M8 17h11M4 7h.01M4 12h.01M4 17h.01"/>'],
+    ["boston", "Boston roles", "Has a role in Massachusetts", "roles in Massachusetts, most first", '<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'],
+  ];
+  const catOf = (k) => (META[k] || ["big"])[0];
+  const tagsOf = (k) => (META[k] || [, []])[1];
+  function fromHash() {
+    const k = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    if (!k) return;
+    st.coq = "";
+    if ($("coq")) $("coq").value = "";
+    if (CATS.some(([c]) => c === k)) { st.cat = k; st.view = ""; st.co = ""; }
+    else if (VIEWS.some(([v]) => v === k)) { st.view = k; st.cat = ""; st.co = ""; }
+    else if (known(k)) st.co = k;
+  }
+  fromHash();
+  if (st.co && !known(st.co)) st.co = "";
 
   // ---- the master's check, one shape for both sources -------------------------------------------------------
   const DEG = {
@@ -89,6 +130,27 @@
       location: (j.locations.slice(0, 2).join(" · ") || "") + (j.locations.length > 2 ? ` +${j.locations.length - 2}` : ""),
       posted: j.posted, updated: null, kind: j.kind, check: fromElig(j.elig, !/not an AI\/ML, Data or Software/.test(j.why_not || "")), source: (j.sources || []).join(", "),
     }));
+  }
+  const ALL_KEYS = [...FULL.map(([k]) => k), ...RECENT.map(([k]) => k)];
+  const nameOf = (k) => (FULL.find(([x]) => x === k) || RECENT.find(([x]) => x === k))[1];
+  const MA = /\bMA\b|Massachusetts|\bBoston\b|\bCambridge, MA/;
+  const statsOf = (k) => {
+    const r = rowsOf(k);
+    return { n: r.length, fit: r.filter((j) => j.check.verdict === "ok").length, coop: r.filter((j) => j.kind === "co-op").length,
+      ma: r.filter((j) => MA.test(j.location || "")).length };
+  };
+  const inView = (k, v, x = statsOf(k)) => (v === "hiring" ? x.n > 0 : v === "fit" ? x.fit > 0 : v === "coop" ? x.coop > 0 : v === "boston" ? x.ma > 0 : true);
+  function scopeKeys() {   // the companies whose roles the list shows
+    if (st.co) return [st.co];
+    if (st.cat) return ALL_KEYS.filter((k) => catOf(k) === st.cat);
+    if (st.view) return ALL_KEYS.filter((k) => inView(k, st.view));
+    return ALL_KEYS;
+  }
+  function scopeRows() {
+    const rows = scopeKeys().flatMap((k) => rowsOf(k));
+    if (st.view === "boston") return rows.filter((j) => MA.test(j.location || ""));   // a company picked in a view keeps the view's roles
+    if (st.view === "coop") return rows.filter((j) => j.kind === "co-op");
+    return rows;
   }
   const when = (j) => (st.sort === "posted" ? j.posted || 0 : Math.max(j.updated || 0, j.posted || 0));
   const RANK = { new: 0, upd: 1, "": 2 };
@@ -142,34 +204,132 @@
   // ---- drawing --------------------------------------------------------------------------------------------------
   const open = new Set();
   const moreCount = () => ["kind", "fresh", "hideDone"].filter((k) => st[k] !== DEFAULTS[k]).length;
+  const icon = (body) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${body}</svg>`;
+  const CAT_ICON = {
+    ai: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1"/><circle cx="12" cy="12" r="3"/>',
+    big: '<path d="M4 20V5l8-2v17M12 9h8v11M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
+    chips: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 0 9.5z"/>',
+    fin: '<path d="M4 19h16M6 15l4-5 3 3 5-6"/><path d="M15 7h3v3"/>',
+    consumer: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  };
+  const initials = (name) => name.replace(/[^A-Za-z0-9 &]/g, " ").split(/\s+/).filter((w) => w && w !== "&").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  let lastPanel = "";
+  const go = () => { open.clear(); save(); setHash(); render(); };
+  function setHash() { history.replaceState(null, "", st.co ? `#${st.co}` : st.cat ? `#${st.cat}` : st.view ? `#${st.view}` : location.pathname + location.search); }
+
+  function companyCard(k, x) {
+    const read = isFull(k) && full[k] && full[k].at;
+    const src = hasFull(k) ? "Full list" : "Last 2 days";
+    const tip = `${nameOf(k)} · ${CATS.find(([c]) => c === catOf(k))[1]}${tagsOf(k).length ? ` · ${tagsOf(k).join(", ")}` : ""} · ${
+      hasFull(k) ? `its own site, every US intern role${read ? ` · read ${ago(full[k].at)}` : ""}` : "job boards and lists, last 2 days"}`;
+    const loaded = (isFull(k) && k in full) || (!hasFull(k) && board);
+    return `<button class="cc s-${catOf(k)} ${k === st.co ? "on" : ""} ${x.n ? "" : "zero"}" data-v="${k}" type="button" aria-pressed="${k === st.co}" title="${esc(tip)}">
+      <span class="av">${esc(initials(nameOf(k)))}</span>
+      <span class="cc-b"><b>${esc(nameOf(k))}</b><small>${esc([src, ...tagsOf(k).slice(0, 2)].join(" · "))}</small></span>
+      <span class="cc-n"><b>${loaded ? x.n : "–"}</b>${x.fit ? `<em>${x.fit} fit</em>` : `<i>${x.n === 1 ? "role" : "roles"}</i>`}</span></button>`;
+  }
+
+  function directory() {
+    const stats = Object.fromEntries(ALL_KEYS.map((k) => [k, statsOf(k)]));
+    const loaded = !!board || Object.keys(full).length > 0;
+    // quick views
+    $("views").innerHTML = `<span class="views-l">Quick views</span>` + VIEWS.map(([v, label, tip, , ic]) => {
+      const n = ALL_KEYS.filter((k) => inView(k, v, stats[k])).length;
+      const on = st.view === v && !st.coq;
+      return `<button class="vw ${on ? "on" : ""}" data-v="${v}" type="button" aria-pressed="${on}" title="${esc(tip)}">${icon(ic)}${label}<span>${loaded ? n : "–"}</span></button>`;
+    }).join("");
+    $("views").querySelectorAll(".vw").forEach((b) => { b.onclick = () => {
+      const v = b.dataset.v, closing = st.view === v && !st.coq;
+      st.view = closing ? "" : v; st.cat = "";
+      if (st.coq) { st.coq = ""; $("coq").value = ""; }
+      if (st.co && st.view && !inView(st.co, st.view)) st.co = "";
+      go();
+    }; });
+    // category cards
+    $("cats").innerHTML = CATS.map(([c, label, blurb]) => {
+      const keys = ALL_KEYS.filter((k) => catOf(k) === c);
+      const roles = keys.reduce((t, k) => t + stats[k].n, 0), fit = keys.reduce((t, k) => t + stats[k].fit, 0);
+      const on = st.cat === c && !st.coq;
+      return `<button class="cat s-${c} ${on ? "on" : ""}" data-v="${c}" type="button" role="tab" aria-selected="${on}" aria-expanded="${on}" aria-controls="cpanel">
+        <span class="cat-h"><span class="cat-i">${icon(CAT_ICON[c])}</span><b>${label}</b></span>
+        <small class="cat-d">${blurb}</small>
+        <span class="cat-n"><span><b>${keys.length}</b> ${keys.length === 1 ? "company" : "companies"}</span><span><b>${loaded ? roles : "–"}</b> roles</span>${fit ? `<em>${fit} fit</em>` : ""}</span>
+        <span class="cat-chev" aria-hidden="true"></span></button>`;
+    }).join("");
+    $("cats").querySelectorAll(".cat").forEach((b) => { b.onclick = () => {
+      const c = b.dataset.v, closing = st.cat === c && !st.coq;
+      st.cat = closing ? "" : c; st.view = "";
+      if (st.coq) { st.coq = ""; $("coq").value = ""; }
+      if (st.co && st.cat && catOf(st.co) !== st.cat) st.co = "";
+      go();
+    }; });
+    // the panel: a category, a quick view, or the companies a search finds
+    const word = st.coq.toLowerCase();
+    const show = !!(st.cat || st.view || word);
+    const keys = ALL_KEYS.filter((k) => (word ? `${nameOf(k)} ${tagsOf(k).join(" ")} ${CATS.find(([c]) => c === catOf(k))[1]}`.toLowerCase().includes(word)
+      : st.cat ? catOf(k) === st.cat : st.view ? inView(k, st.view, stats[k]) : false));
+    const metric = (k) => (st.view === "coop" ? stats[k].coop : st.view === "boston" ? stats[k].ma : stats[k].fit);
+    keys.sort((a, b) => metric(b) - metric(a) || stats[b].n - stats[a].n || nameOf(a).localeCompare(nameOf(b)));
+    $("cpanel").className = `cpanel ${show ? "open" : ""} ${st.cat && !word ? `s-${st.cat}` : ""}`;
+    $("cpanel").setAttribute("aria-hidden", String(!show));
+    const vw = VIEWS.find(([v]) => v === st.view), ct = CATS.find(([c]) => c === st.cat);
+    $("cpTitle").innerHTML = word ? `<b>Matches for “${esc(st.coq)}”</b><span>${keys.length} ${keys.length === 1 ? "company" : "companies"}</span>`
+      : ct ? `<b>${ct[1]}</b><span>${keys.filter((k) => stats[k].n).length} hiring now · ${keys.length} companies</span>`
+      : vw ? `<b>${vw[1]}</b><span>${keys.length} ${keys.length === 1 ? "company" : "companies"} · ${vw[3]}</span>` : "";
+    const car = $("car");
+    const panelKey = `${st.cat}|${st.view}|${word}`;
+    const keep = panelKey === lastPanel ? car.scrollLeft : 0;
+    car.classList.toggle("one", keys.length <= 6);
+    car.innerHTML = show ? keys.map((k) => companyCard(k, stats[k])).join("") || `<p class="car-empty">No company matches.</p>` : "";
+    car.scrollLeft = keep;
+    lastPanel = panelKey;
+    car.querySelectorAll("button.cc").forEach((b) => { b.onclick = () => {
+      st.co = st.co === b.dataset.v ? "" : b.dataset.v;
+      go();
+      document.querySelector(".tbar").scrollIntoView({ behavior: "smooth", block: "start" });
+    }; });
+    arrows();
+    $("dirSub").textContent = `${ALL_KEYS.length} companies · ${FULL.length} read in full`;
+  }
+  function arrows() {
+    const car = $("car"), max = car.scrollWidth - car.clientWidth - 2;
+    $("carPrev").disabled = car.scrollLeft <= 2;
+    $("carNext").disabled = car.scrollLeft >= max;
+    car.classList.toggle("fade-l", car.scrollLeft > 2);
+    car.classList.toggle("fade-r", car.scrollLeft < max);
+  }
+  const slide = (dir) => { const car = $("car"); car.scrollBy({ left: dir * car.clientWidth * 0.85, behavior: "smooth" }); };
+
   function render() {
-    const items = FULL.map(([k, label, tip]) => ({ key: k, label, badge: hasFull(k) ? "Full list" : "", tip, always: true,
-      count: full[k] || (!hasFull(k) && board) ? rowsOf(k).length : null }));
-    const recent = RECENT.map(([k, label]) => ({ key: k, label, count: board ? rowsOf(k).length : 0,
-      tip: "Roles from the job boards and lists in the last 2 days" })).sort((a, b) => b.count - a.count);
-    UI.picker($("cos"), [...items, { sep: "Last 2 days" }, ...recent], st.co, (v) => {
-      st.co = v; open.clear(); save(); history.replaceState(null, "", `#${v}`); render();
-    });
-    const fullCo = hasFull(st.co) ? FULL.find(([k]) => k === st.co) : null;
-    const name = (FULL.find(([k]) => k === st.co) || RECENT.find(([k]) => k === st.co))[1];
-    const src = full[st.co];
-    $("coSrc").innerHTML = fullCo
-      ? `<b>${esc(name)}</b> · every US internship on its own site, any age · ${esc(fullCo[2])} · ${src && src.at ? `read ${ago(src.at)}` : "loading…"}`
-      : `<b>${esc(name)}</b> · roles from the job boards and lists in the last 2 days (${isFull(st.co) ? "its own site has not been read yet: it slows readers down, the next read tries again" : "its own site is not read in full yet"})`;
+    directory();
+    const fullCo = st.co && hasFull(st.co) ? FULL.find(([k]) => k === st.co) : null;
+    const name = st.co ? nameOf(st.co) : "";
+    const src = st.co ? full[st.co] : null;
+    const clear = `<button class="linkbtn" id="scopeClear" type="button">Show every company</button>`;
+    const ct = CATS.find(([c]) => c === st.cat), vw = VIEWS.find(([v]) => v === st.view);
+    $("coSrc").innerHTML = st.co
+      ? (fullCo ? `Roles below: <b>${esc(name)}</b> · every US internship on its own site, any age · ${esc(fullCo[2])} · ${src && src.at ? `read ${ago(src.at)}` : "loading…"}`
+        : `Roles below: <b>${esc(name)}</b> · roles from the job boards and lists in the last 2 days (${isFull(st.co) ? "its own site has not been read yet: it slows readers down, the next read tries again" : "its own site is not read in full yet"})`)
+        + (st.view === "boston" ? " · <b>Massachusetts roles only</b>" : st.view === "coop" ? " · <b>co-op roles only</b>" : "") + ` · ${clear}`
+      : ct ? `Roles below: every <b>${ct[1]}</b> company together · pick a company to narrow it · ${clear}`
+      : vw ? `Roles below: <b>${vw[1]}</b>${st.view === "boston" ? " · only the Massachusetts roles" : st.view === "coop" ? " · only the co-op roles" : ""} · ${clear}`
+      : `Roles below: every company together · open a category or a quick view to narrow it`;
+    if ($("scopeClear")) $("scopeClear").onclick = () => { st.co = ""; st.cat = ""; st.view = ""; st.coq = ""; $("coq").value = ""; go(); };
     $("supd").textContent = src && src.at ? `${name} read ${ago(src.at)}` : board ? `Updated ${ago(board.meta.generated)}` : "Loading…";
 
-    const all = rowsOf(st.co);
+    const all = scopeRows();
     const n = (f) => all.filter(f).length;
     $("kRoles").textContent = all.length;
     $("kNew").textContent = n((j) => freshOf(j) === "new");
     $("kUpd").textContent = n((j) => freshOf(j) === "upd");
     $("kMs").textContent = n((j) => j.check.verdict === "ok");
     const list = visible(all);
-    const loading = isFull(st.co) && !(st.co in full) ? true : fullCo ? !src : !board;
+    const loading = st.co ? (isFull(st.co) && !(st.co in full) ? true : fullCo ? !src : !board) : !board && !Object.keys(full).length;
     $("jobs").innerHTML = list.map((j) => UI.row(model(j), open.has(j.key))).join("");
     $("empty").hidden = loading || list.length > 0;
     // a full list with no student roles at all says so, instead of blaming the filters
-    $("emptyMsg").textContent = all.length ? "No roles match these filters." : `${name} has no US intern or student roles open right now.`;
+    $("emptyMsg").textContent = all.length ? "No roles match these filters." : st.co ? `${name} has no US intern or student roles open right now.` : "No roles open here right now.";
     $("freset2").hidden = !all.length;
     $("count").textContent = loading ? "Loading…" : `${list.length} of ${all.length} ${all.length === 1 ? "role" : "roles"} · new and updated in the last 10 days first`;
     $("whenCol").textContent = st.sort === "posted" ? "Posted" : "Updated";
@@ -181,18 +341,26 @@
   UI.toggle($("msOnly"), st.ms, (v) => { st.ms = v; save(); render(); });
   UI.toggle($("freshOnly"), st.fresh, (v) => { st.fresh = v; save(); render(); });
   UI.toggle($("hideDone"), st.hideDone, (v) => { st.hideDone = v; save(); render(); });
+  $("coq").value = st.coq;
+  $("coq").oninput = (e) => { st.coq = e.target.value.trim(); save(); render(); };
+  $("carPrev").onclick = () => slide(-1);
+  $("carNext").onclick = () => slide(1);
+  $("car").addEventListener("scroll", arrows, { passive: true });
+  window.addEventListener("resize", arrows);
+  $("car").addEventListener("keydown", (e) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); slide(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); slide(-1); }
+  });
   $("q").value = st.q;
   $("q").oninput = (e) => { st.q = e.target.value.trim(); save(); render(); };
   const reset = () => {
     Object.assign(st, DEFAULTS, { q: "", ms: true });
-    save(); $("q").value = ""; $("msOnly").checked = false; $("freshOnly").checked = false; $("hideDone").checked = false; render();
+    save(); $("q").value = ""; $("msOnly").checked = true; $("freshOnly").checked = false; $("hideDone").checked = false; render();
   };
   $("freset").onclick = reset;
   $("freset2").onclick = reset;
-  window.addEventListener("hashchange", () => {
-    const k = location.hash.slice(1).toLowerCase();
-    if (known(k) && k !== st.co) { st.co = k; open.clear(); save(); render(); }
-  });
+  window.addEventListener("hashchange", () => { fromHash(); open.clear(); save(); render(); });
   UI.bindRows($("jobs"), open, render);
   UI.menus();
 

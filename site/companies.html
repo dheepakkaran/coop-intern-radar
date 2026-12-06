@@ -21,7 +21,7 @@
   <section class="phead">
     <div>
       <h1>Companies</h1>
-      <p class="sub">Every internship at one company, any age, read from its own career site and checked for a master's student.</p>
+      <p class="sub">Every internship at the big companies, any age, read from their own career sites and checked for a master's student. Browse by category, or start from a quick view.</p>
     </div>
     <dl class="stats">
       <div><dt>Roles</dt><dd id="kRoles">–</dd></div>
@@ -31,8 +31,24 @@
     </dl>
   </section>
 
-  <nav class="picker" id="cos" role="tablist" aria-label="Company"></nav>
-  <p class="pnote" id="coSrc"></p>
+  <section class="dir" aria-label="Companies by category">
+    <div class="dir-top">
+      <h2 class="dir-h">Browse companies <span class="dim" id="dirSub"></span></h2>
+      <label class="search sm"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13 13-2.8-2.8"/></svg><input id="coq" type="search" placeholder="Find a company or tag (AI, Cloud…)" aria-label="Find a company or tag"></label>
+    </div>
+    <div class="views" id="views" role="group" aria-label="Quick views"></div>
+    <div class="cats" id="cats" role="tablist" aria-label="Category" style="--n:6"></div>
+    <div class="cpanel" id="cpanel">
+      <div class="cpanel-in">
+        <div class="cp-head">
+          <div class="cp-title" id="cpTitle"></div>
+          <div class="cp-tools"><div class="car-nav"><button class="car-btn" id="carPrev" type="button" aria-label="Scroll back">&#8249;</button><button class="car-btn" id="carNext" type="button" aria-label="Scroll on">&#8250;</button></div></div>
+        </div>
+        <div class="car" id="car" tabindex="0" aria-label="Companies"></div>
+      </div>
+    </div>
+    <p class="dir-note" id="coSrc"></p>
+  </section>
 
   <section class="tbar" aria-label="Search and filters">
     <label class="search"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13 13-2.8-2.8"/></svg><input id="q" type="search" placeholder="Search title, team or place" aria-label="Search"></label>
@@ -74,7 +90,8 @@
           <dt>Microsoft, Qualcomm</dt><dd>Their own careers sites (Eightfold), the search API their robots.txt allows; intern titles, US only, read every 6 hours. Until a read gets through (these sites slow readers down), the tab shows their job-board roles.</dd>
           <dt>Databricks, Stripe, Airbnb, Pinterest, Dropbox, Robinhood, Cloudflare, Coinbase, Lyft, Figma</dt><dd>Their own Greenhouse job boards, read every 2 hours. The place comes from the posting's office (some boards only say "In-Office"); US roles only, no new-grad or high-school roles.</dd>
           <dt>AMD, Texas Instruments, Micron, Analog Devices, Marvell, Broadcom</dt><dd>Their own careers sites: AMD's (5 s between pages, its robots.txt crawl-delay), TI's Oracle Cloud site, and the Workday sites of Micron, Analog Devices, Marvell and Broadcom. Intern / co-op titles, US only, read every 6 hours, each description read once.</dd>
-          <dt>Others</dt><dd>Roles from the job boards and community lists in the last 2 days, matched by company name. Their own sites are not read in full yet.</dd>
+          <dt>Others</dt><dd>Roles from the job boards and community lists in the last 2 days, matched by company name (cards marked "Last 2 days"). Their own sites are not read in full yet.</dd>
+          <dt>Categories</dt><dd>Each company sits in one category by what it mainly does; tags (AI, Cloud, Networking…) add the rest and work in the company search. Quick views are counted from the roles themselves: Hiring now has at least one role, Best fit has roles open to master's, Co-op has co-op roles, Boston roles has a Massachusetts place.</dd>
         </dl>
       </div>
       <div>
