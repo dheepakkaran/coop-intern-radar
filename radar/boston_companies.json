@@ -43,6 +43,13 @@
    "where": "HQ Medford MA",
    "hours": 2
   },
+  "agilent-technologies": {
+   "company": "Agilent Technologies",
+   "kind": "workday",
+   "token": "agilent.wd5.myworkdayjobs.com|agilent|Agilent_Student_Careers",
+   "where": "site Lexington",
+   "hours": 6
+  },
   "allegro-microsystems": {
    "company": "Allegro MicroSystems",
    "kind": "workday",
@@ -56,6 +63,20 @@
    "token": "allspice",
    "where": "office Boston + SF",
    "hours": 2
+  },
+  "alnylam-pharmaceuticals": {
+   "company": "Alnylam Pharmaceuticals",
+   "kind": "greenhouse",
+   "token": "alnylampharmaceuticals",
+   "where": "HQ Cambridge; Norton mfg",
+   "hours": 2
+  },
+  "amgen": {
+   "company": "Amgen",
+   "kind": "workday",
+   "token": "amgen.wd1.myworkdayjobs.com|amgen|Careers",
+   "where": "site Cambridge (Amgen Research)",
+   "hours": 6
   },
   "amwell": {
    "company": "Amwell",
@@ -92,11 +113,39 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "asimov": {
+   "company": "Asimov",
+   "kind": "ashby",
+   "token": "asimov",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "astrazeneca": {
+   "company": "AstraZeneca",
+   "kind": "workday",
+   "token": "astrazeneca.wd3.myworkdayjobs.com|astrazeneca|Careers",
+   "where": "sites Waltham + Boston/Kendall (Alexion Boston)",
+   "hours": 6
+  },
+  "athenahealth": {
+   "company": "athenahealth",
+   "kind": "workday",
+   "token": "athenahealth.wd1.myworkdayjobs.com|athenahealth|External",
+   "where": "office Boston",
+   "hours": 6
+  },
   "axcelis-technologies": {
    "company": "Axcelis Technologies",
    "kind": "workday",
    "token": "axcelis.wd1.myworkdayjobs.com|axcelis|axcelis",
    "where": "HQ Beverly",
+   "hours": 6
+  },
+  "azenta": {
+   "company": "Azenta",
+   "kind": "workday",
+   "token": "azenta.wd1.myworkdayjobs.com|azenta|AzentaJobs",
+   "where": "HQ Burlington",
    "hours": 6
   },
   "babel-street": {
@@ -113,12 +162,40 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "beam-therapeutics": {
+   "company": "Beam Therapeutics",
+   "kind": "greenhouse",
+   "token": "beamtherapeutics",
+   "where": "HQ Cambridge; Durham",
+   "hours": 2
+  },
+  "becton-dickinson": {
+   "company": "Becton Dickinson (BD)",
+   "kind": "workday",
+   "token": "bdx.wd1.myworkdayjobs.com|bdx|EXTERNAL_CAREER_SITE_USA",
+   "where": "site Andover",
+   "hours": 6
+  },
   "benchling": {
    "company": "Benchling",
    "kind": "ashby",
    "token": "benchling",
    "where": "office Boston",
    "hours": 2
+  },
+  "beth-israel-lahey-health": {
+   "company": "Beth Israel Lahey Health",
+   "kind": "workday",
+   "token": "bilh.wd1.myworkdayjobs.com|bilh|External",
+   "where": "HQ Cambridge; BIDMC Boston, Lahey Burlington",
+   "hours": 6
+  },
+  "biogen": {
+   "company": "Biogen",
+   "kind": "workday",
+   "token": "biibhr.wd3.myworkdayjobs.com|biibhr|external",
+   "where": "HQ Cambridge; RTP",
+   "hours": 6
   },
   "bj-s-wholesale-club": {
    "company": "BJ's Wholesale Club",
@@ -156,6 +233,27 @@
    "where": "HQ Waltham",
    "hours": 6
   },
+  "boston-medical-center": {
+   "company": "Boston Medical Center",
+   "kind": "workday",
+   "token": "bmc.wd1.myworkdayjobs.com|bmc|bmc",
+   "where": "HQ Boston",
+   "hours": 6
+  },
+  "bristol-myers-squibb": {
+   "company": "Bristol Myers Squibb",
+   "kind": "workday",
+   "token": "bristolmyerssquibb.wd5.myworkdayjobs.com|bristolmyerssquibb|BMS",
+   "where": "site Cambridge Crossing (CX)",
+   "hours": 6
+  },
+  "butterfly-network": {
+   "company": "Butterfly Network",
+   "kind": "greenhouse",
+   "token": "butterflynetwork",
+   "where": "HQ Burlington",
+   "hours": 2
+  },
   "cambridge-mobile-telematics": {
    "company": "Cambridge Mobile Telematics",
    "kind": "greenhouse",
@@ -182,6 +280,13 @@
    "kind": "ashby",
    "token": "catalant",
    "where": "HQ Boston",
+   "hours": 2
+  },
+  "cellarity": {
+   "company": "Cellarity",
+   "kind": "greenhouse",
+   "token": "cellarity",
+   "where": "HQ Somerville (Flagship)",
    "hours": 2
   },
   "centaur-labs": {
@@ -275,6 +380,27 @@
    "where": "Converse HQ Boston",
    "hours": 6
   },
+  "crispr-therapeutics": {
+   "company": "CRISPR Therapeutics",
+   "kind": "workday",
+   "token": "crisprtx.wd12.myworkdayjobs.com|crisprtx|careers",
+   "where": "US HQ Boston",
+   "hours": 6
+  },
+  "dana-farber-cancer-institute": {
+   "company": "Dana-Farber Cancer Institute",
+   "kind": "workday",
+   "token": "danafarber.wd5.myworkdayjobs.com|danafarber|dana-farber",
+   "where": "HQ Boston Longwood",
+   "hours": 6
+  },
+  "danaher": {
+   "company": "Danaher (Cytiva / Beckman / Leica)",
+   "kind": "workday",
+   "token": "danaher.wd1.myworkdayjobs.com|danaher|DanaherJobs",
+   "where": "Cytiva Marlborough; Waltham",
+   "hours": 6
+  },
   "datadog": {
    "company": "Datadog",
    "kind": "greenhouse",
@@ -303,6 +429,20 @@
    "where": "HQ Boston (per Failory)",
    "hours": 2
   },
+  "dyne-therapeutics": {
+   "company": "Dyne Therapeutics",
+   "kind": "greenhouse",
+   "token": "dynetherapeutics",
+   "where": "HQ Waltham",
+   "hours": 2
+  },
+  "dyno-therapeutics": {
+   "company": "Dyno Therapeutics",
+   "kind": "greenhouse",
+   "token": "dynotherapeutics",
+   "where": "HQ Watertown",
+   "hours": 2
+  },
   "electric-hydrogen": {
    "company": "Electric Hydrogen",
    "kind": "greenhouse",
@@ -317,12 +457,27 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "eli-lilly": {
+   "company": "Eli Lilly (Lilly Seaport Boston)",
+   "kind": "workday",
+   "token": "lilly.wd5.myworkdayjobs.com|lilly|LLY",
+   "where": "Lilly Institute for Genetic Medicine, Boston Seaport",
+   "hours": 6,
+   "unverified": true
+  },
   "entegris": {
    "company": "Entegris",
    "kind": "workday",
    "token": "entegris.wd1.myworkdayjobs.com|entegris|EntegrisCareers",
    "where": "Billerica, Bedford",
    "hours": 6
+  },
+  "entrada-therapeutics": {
+   "company": "Entrada Therapeutics",
+   "kind": "greenhouse",
+   "token": "entradatherapeutics",
+   "where": "HQ Boston",
+   "hours": 2
   },
   "everbridge": {
    "company": "Everbridge",
@@ -365,6 +520,13 @@
    "token": "fmr.wd1.myworkdayjobs.com|fmr|FidelityCareers",
    "where": "HQ Boston",
    "hours": 6
+  },
+  "flagship-pioneering": {
+   "company": "Flagship Pioneering (incl. portfolio postings)",
+   "kind": "greenhouse",
+   "token": "flagshippioneeringinc",
+   "where": "HQ Cambridge",
+   "hours": 2
   },
   "flywire": {
    "company": "Flywire",
@@ -415,11 +577,25 @@
    "where": "office Boston",
    "hours": 6
   },
+  "fresenius-medical-care": {
+   "company": "Fresenius Medical Care",
+   "kind": "workday",
+   "token": "freseniusmedicalcare.wd3.myworkdayjobs.com|freseniusmedicalcare|fme",
+   "where": "NA HQ Waltham",
+   "hours": 6
+  },
   "ge-aerospace": {
    "company": "GE Aerospace",
    "kind": "workday",
    "token": "geaerospace.wd5.myworkdayjobs.com|geaerospace|GE_ExternalSite",
    "where": "Lynn",
+   "hours": 6
+  },
+  "ge-healthcare": {
+   "company": "GE HealthCare",
+   "kind": "workday",
+   "token": "gehc.wd5.myworkdayjobs.com|gehc|GEHC_ExternalSite",
+   "where": "sites Marlborough / Boston (small)",
    "hours": 6
   },
   "ge-vernova": {
@@ -436,6 +612,20 @@
    "where": "office Boston (HQ Pittsburgh)",
    "hours": 2
   },
+  "generate-biomedicines": {
+   "company": "Generate:Biomedicines",
+   "kind": "greenhouse",
+   "token": "generatebiomedicines",
+   "where": "HQ Somerville",
+   "hours": 2
+  },
+  "ginkgo-bioworks": {
+   "company": "Ginkgo Bioworks",
+   "kind": "greenhouse",
+   "token": "ginkgobioworks",
+   "where": "HQ Boston Seaport",
+   "hours": 2
+  },
   "globalization-partners": {
    "company": "Globalization Partners (G-P)",
    "kind": "greenhouse",
@@ -449,6 +639,20 @@
    "token": "gradientai",
    "where": "HQ Boston",
    "hours": 2
+  },
+  "gsk": {
+   "company": "GSK",
+   "kind": "workday",
+   "token": "gsk.wd5.myworkdayjobs.com|gsk|GSKCareers",
+   "where": "site Cambridge/Boston (small)",
+   "hours": 6
+  },
+  "haemonetics": {
+   "company": "Haemonetics",
+   "kind": "workday",
+   "token": "haemonetics.wd5.myworkdayjobs.com|haemonetics|HAE",
+   "where": "HQ Boston",
+   "hours": 6
   },
   "hasbro": {
    "company": "Hasbro",
@@ -478,6 +682,35 @@
    "where": "HQ Cambridge",
    "hours": 2
   },
+  "insulet": {
+   "company": "Insulet",
+   "kind": "workday",
+   "token": "insulet.wd5.myworkdayjobs.com|insulet|insuletcareers",
+   "where": "HQ Acton",
+   "hours": 6
+  },
+  "intellia-therapeutics": {
+   "company": "Intellia Therapeutics",
+   "kind": "workday",
+   "token": "intelliatx.wd1.myworkdayjobs.com|intelliatx|intelliatxcareers",
+   "where": "HQ Cambridge",
+   "hours": 6
+  },
+  "ipsen": {
+   "company": "Ipsen",
+   "kind": "workday",
+   "token": "ipsen.wd103.myworkdayjobs.com|ipsen|Ipsen_Careers",
+   "where": "US HQ Cambridge",
+   "hours": 6,
+   "unverified": true
+  },
+  "ironwood-pharmaceuticals": {
+   "company": "Ironwood Pharmaceuticals",
+   "kind": "greenhouse",
+   "token": "ironwoodpharmaceuticals",
+   "where": "HQ Boston",
+   "hours": 2
+  },
   "iterative-health": {
    "company": "Iterative Health",
    "kind": "greenhouse",
@@ -493,6 +726,13 @@
    "hours": 6,
    "unverified": true
   },
+  "johnson-johnson": {
+   "company": "Johnson & Johnson (incl. Abiomed / J&J MedTech Danvers)",
+   "kind": "workday",
+   "token": "jj.wd5.myworkdayjobs.com|jj|JJ",
+   "where": "Abiomed Danvers; J&J Innovation Cambridge",
+   "hours": 6
+  },
   "jpmorgan-chase": {
    "company": "JPMorgan Chase",
    "kind": "oracle",
@@ -507,11 +747,32 @@
    "where": "office Concord / Cambridge",
    "hours": 2
   },
+  "keros-therapeutics": {
+   "company": "Keros Therapeutics",
+   "kind": "greenhouse",
+   "token": "keros",
+   "where": "HQ Lexington",
+   "hours": 2
+  },
   "klaviyo": {
    "company": "Klaviyo",
    "kind": "greenhouse",
    "token": "klaviyo",
    "where": "HQ Boston",
+   "hours": 2
+  },
+  "korro-bio": {
+   "company": "Korro Bio",
+   "kind": "lever",
+   "token": "korrobio",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "kymera-therapeutics": {
+   "company": "Kymera Therapeutics",
+   "kind": "greenhouse",
+   "token": "kymeratherapeutics",
+   "where": "HQ Watertown",
    "hours": 2
   },
   "later": {
@@ -584,6 +845,14 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "lonza": {
+   "company": "Lonza",
+   "kind": "workday",
+   "token": "lonza.wd3.myworkdayjobs.com|lonza|Lonza_Careers",
+   "where": "Portsmouth NH (not MA, ~1h from Boston)",
+   "hours": 6,
+   "unverified": true
+  },
   "lovepop": {
    "company": "Lovepop",
    "kind": "lever",
@@ -605,6 +874,13 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "manifold-bio": {
+   "company": "Manifold Bio",
+   "kind": "greenhouse",
+   "token": "manifoldbio",
+   "where": "HQ Boston",
+   "hours": 2
+  },
   "markforged": {
    "company": "Markforged",
    "kind": "greenhouse",
@@ -612,12 +888,26 @@
    "where": "Waltham",
    "hours": 2
   },
+  "mass-general-brigham": {
+   "company": "Mass General Brigham",
+   "kind": "workday",
+   "token": "massgeneralbrigham.wd1.myworkdayjobs.com|massgeneralbrigham|MGBExternal",
+   "where": "HQ Boston/Somerville (MGH, BWH)",
+   "hours": 6
+  },
   "maven-agi": {
    "company": "Maven AGI",
    "kind": "ashby",
    "token": "maven-agi",
    "where": "HQ Boston",
    "hours": 2
+  },
+  "medtronic": {
+   "company": "Medtronic",
+   "kind": "workday",
+   "token": "medtronic.wd1.myworkdayjobs.com|medtronic|MedtronicCareers",
+   "where": "MA intern hub (Danvers/Billerica/Boston)",
+   "hours": 6
   },
   "memfault": {
    "company": "Memfault",
@@ -633,6 +923,13 @@
    "where": "US HQ Boston (Siemens)",
    "hours": 2
   },
+  "merck-co": {
+   "company": "Merck & Co. (MSD)",
+   "kind": "workday",
+   "token": "msd.wd5.myworkdayjobs.com|msd|SearchJobs",
+   "where": "research site Cambridge (320 Bent St)",
+   "hours": 6
+  },
   "mitre": {
    "company": "MITRE",
    "kind": "workday",
@@ -645,6 +942,13 @@
    "kind": "workday",
    "token": "mksinst.wd1.myworkdayjobs.com|mksinst|MKSCareersUniversity",
    "where": "HQ Andover",
+   "hours": 6
+  },
+  "moderna": {
+   "company": "Moderna",
+   "kind": "workday",
+   "token": "modernatx.wd1.myworkdayjobs.com|modernatx|M_tx",
+   "where": "HQ Cambridge; Norwood mfg",
    "hours": 6
   },
   "modulate": {
@@ -689,6 +993,13 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "novartis": {
+   "company": "Novartis (Biomedical Research, Cambridge)",
+   "kind": "workday",
+   "token": "novartis.wd3.myworkdayjobs.com|novartis|Novartis_Careers",
+   "where": "BioMedical Research HQ Cambridge",
+   "hours": 6
+  },
   "onapsis": {
    "company": "Onapsis",
    "kind": "greenhouse",
@@ -731,6 +1042,13 @@
    "where": "HQ Cambridge",
    "hours": 6,
    "unverified": true
+  },
+  "pfizer": {
+   "company": "Pfizer",
+   "kind": "workday",
+   "token": "pfizer.wd1.myworkdayjobs.com|pfizer|PfizerCareers",
+   "where": "sites Cambridge (Kendall) + Andover",
+   "hours": 6
   },
   "phasev": {
    "company": "PhaseV",
@@ -782,6 +1100,13 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "prime-medicine": {
+   "company": "Prime Medicine",
+   "kind": "greenhouse",
+   "token": "primemedicine",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
   "proof": {
    "company": "Proof",
    "kind": "lever",
@@ -824,12 +1149,47 @@
    "where": "HQ Somerville/Boston",
    "hours": 2
   },
+  "recursion": {
+   "company": "Recursion",
+   "kind": "greenhouse",
+   "token": "recursionpharmaceuticals",
+   "where": "no confirmed MA office (SLC/Toronto/London/NYC)",
+   "hours": 2
+  },
   "red-hat": {
    "company": "Red Hat",
    "kind": "workday",
    "token": "redhat.wd5.myworkdayjobs.com|redhat|jobs",
    "where": "office Boston",
    "hours": 6
+  },
+  "relay-therapeutics": {
+   "company": "Relay Therapeutics",
+   "kind": "greenhouse",
+   "token": "relaytherapeutics",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "repligen": {
+   "company": "Repligen",
+   "kind": "workday",
+   "token": "repligen.wd108.myworkdayjobs.com|repligen|Repligen_Careers",
+   "where": "HQ Waltham",
+   "hours": 6
+  },
+  "revvity": {
+   "company": "Revvity (ex-PerkinElmer)",
+   "kind": "workday",
+   "token": "revvity.wd103.myworkdayjobs.com|revvity|External",
+   "where": "HQ Waltham; Hopkinton",
+   "hours": 6
+  },
+  "ring-therapeutics": {
+   "company": "Ring Therapeutics",
+   "kind": "greenhouse",
+   "token": "ringtherapeutics",
+   "where": "HQ Cambridge (Flagship)",
+   "hours": 2
   },
   "rocket-software": {
    "company": "Rocket Software",
@@ -873,12 +1233,55 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "sanofi": {
+   "company": "Sanofi (incl. Genzyme, Blueprint)",
+   "kind": "workday",
+   "token": "sanofi.wd3.myworkdayjobs.com|sanofi|SanofiCareers",
+   "where": "US hub Cambridge; Framingham, Waltham",
+   "hours": 6,
+   "unverified": true
+  },
   "santander-us": {
    "company": "Santander US",
    "kind": "workday",
    "token": "santander.wd3.myworkdayjobs.com|santander|SantanderCareers",
    "where": "US HQ Boston",
    "hours": 6
+  },
+  "sarepta-therapeutics": {
+   "company": "Sarepta Therapeutics",
+   "kind": "workday",
+   "token": "sarepta.wd5.myworkdayjobs.com|sarepta|sarepta_external",
+   "where": "HQ Cambridge; Andover",
+   "hours": 6
+  },
+  "sartorius": {
+   "company": "Sartorius",
+   "kind": "workday",
+   "token": "sartorius.wd3.myworkdayjobs.com|sartorius|sartoriuscareers",
+   "where": "site Marlborough",
+   "hours": 6
+  },
+  "scholar-rock": {
+   "company": "Scholar Rock",
+   "kind": "lever",
+   "token": "scholarrock",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "schrodinger": {
+   "company": "Schrodinger",
+   "kind": "greenhouse",
+   "token": "schrdinger",
+   "where": "office Cambridge MA (HQ NYC)",
+   "hours": 2
+  },
+  "seaport-therapeutics": {
+   "company": "Seaport Therapeutics",
+   "kind": "greenhouse",
+   "token": "seaporttherapeutics",
+   "where": "HQ Boston",
+   "hours": 2
   },
   "sensata-technologies": {
    "company": "Sensata Technologies",
@@ -929,6 +1332,13 @@
    "where": "HQ Somerville",
    "hours": 2
   },
+  "smith-nephew": {
+   "company": "Smith+Nephew",
+   "kind": "workday",
+   "token": "smithnephew.wd5.myworkdayjobs.com|smithnephew|External",
+   "where": "sites Andover, Mansfield",
+   "hours": 6
+  },
   "snyk": {
    "company": "Snyk",
    "kind": "ashby",
@@ -964,6 +1374,20 @@
    "where": "HQ Boston",
    "hours": 6
   },
+  "stoke-therapeutics": {
+   "company": "Stoke Therapeutics",
+   "kind": "greenhouse",
+   "token": "stoketherapeutics",
+   "where": "HQ Bedford",
+   "hours": 2
+  },
+  "stryker": {
+   "company": "Stryker",
+   "kind": "workday",
+   "token": "stryker.wd1.myworkdayjobs.com|stryker|StrykerCareers",
+   "where": "minor MA presence",
+   "hours": 6
+  },
   "suno": {
    "company": "Suno",
    "kind": "ashby",
@@ -985,12 +1409,40 @@
    "where": "HQ Woburn",
    "hours": 2
   },
+  "takeda": {
+   "company": "Takeda",
+   "kind": "workday",
+   "token": "takeda.wd502.myworkdayjobs.com|takeda|External",
+   "where": "US HQ Cambridge/Boston (Kendall, Lexington)",
+   "hours": 6
+  },
   "tamr": {
    "company": "Tamr",
    "kind": "ashby",
    "token": "tamr",
    "where": "HQ Cambridge",
    "hours": 2
+  },
+  "tango-therapeutics": {
+   "company": "Tango Therapeutics",
+   "kind": "greenhouse",
+   "token": "tangotherapeutics",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "tessera-therapeutics": {
+   "company": "Tessera Therapeutics",
+   "kind": "greenhouse",
+   "token": "tesseratherapeutics",
+   "where": "HQ Somerville",
+   "hours": 2
+  },
+  "thermo-fisher-scientific": {
+   "company": "Thermo Fisher Scientific",
+   "kind": "workday",
+   "token": "thermofisher.wd5.myworkdayjobs.com|thermofisher|ThermoFisherCareers",
+   "where": "HQ Waltham; Bedford, Billerica sites",
+   "hours": 6
   },
   "tjx": {
    "company": "TJX",
@@ -1048,12 +1500,33 @@
    "where": "HQ Lowell",
    "hours": 6
   },
+  "umass-memorial-health": {
+   "company": "UMass Memorial Health",
+   "kind": "workday",
+   "token": "ummh.wd1.myworkdayjobs.com|ummh|Careers",
+   "where": "HQ Worcester",
+   "hours": 6
+  },
+  "valo-health": {
+   "company": "Valo Health",
+   "kind": "greenhouse",
+   "token": "valohealth",
+   "where": "HQ Boston/Lexington",
+   "hours": 2
+  },
   "veracode": {
    "company": "Veracode",
    "kind": "greenhouse",
    "token": "veracode",
    "where": "HQ Burlington MA",
    "hours": 2
+  },
+  "vertex-pharmaceuticals": {
+   "company": "Vertex Pharmaceuticals",
+   "kind": "workday",
+   "token": "vrtx.wd501.myworkdayjobs.com|vrtx|vertex_careers",
+   "where": "HQ Boston Seaport",
+   "hours": 6
   },
   "vestmark": {
    "company": "Vestmark",
@@ -1083,6 +1556,13 @@
    "where": "HQ Boston",
    "hours": 2
   },
+  "wave-life-sciences": {
+   "company": "Wave Life Sciences",
+   "kind": "greenhouse",
+   "token": "wavelifesciencesusainc",
+   "where": "US HQ Cambridge; Lexington",
+   "hours": 2
+  },
   "wellington-management": {
    "company": "Wellington Management",
    "kind": "workday",
@@ -1104,11 +1584,25 @@
    "where": "HQ Cambridge",
    "hours": 2
   },
+  "xilio-therapeutics": {
+   "company": "Xilio Therapeutics",
+   "kind": "greenhouse",
+   "token": "xiliotherapeutics",
+   "where": "HQ Waltham",
+   "hours": 2
+  },
   "zipcar": {
    "company": "Zipcar",
    "kind": "workday",
    "token": "avisbudget.wd1.myworkdayjobs.com|avisbudget|Zipcar_Careers",
    "where": "HQ Boston",
+   "hours": 6
+  },
+  "zoll-medical": {
+   "company": "ZOLL Medical",
+   "kind": "workday",
+   "token": "zoll.wd5.myworkdayjobs.com|zoll|ZOLLMedicalCorp",
+   "where": "HQ Chelmsford",
    "hours": 6
   },
   "zoominfo": {
@@ -1130,10 +1624,20 @@
    "url": "",
    "why": "careers page has no readable job board yet"
   },
+  "abbvie": {
+   "company": "AbbVie (incl. Cerevel)",
+   "url": "https://careers.abbvie.com/en",
+   "why": "Added. careers.abbvie.com front over SmartRecruiters (2,046 postings). '2027 Agentic AI In"
+  },
   "aerodyne-research": {
    "company": "Aerodyne Research",
    "url": "",
    "why": "careers page has no readable job board yet"
+  },
+  "agios-pharmaceuticals": {
+   "company": "Agios Pharmaceuticals",
+   "url": "https://phe.tbe.taleo.net/phe03/ats/careers/v2/jobSearch?act=redirectCwsV2&cws=37&org=AGIOS",
+   "why": "Taleo Business Edition; HTML only."
   },
   "akamai": {
    "company": "Akamai",
@@ -1144,6 +1648,11 @@
    "company": "Akili",
    "url": "https://www.akiliinteractive.com/",
    "why": "acquired by Virtual Therapeutics 2024; no board found"
+  },
+  "alkermes": {
+   "company": "Alkermes",
+   "url": "https://www.alkermes.com/careers",
+   "why": "Added. Taleo; HTML only."
   },
   "alsym-energy": {
    "company": "Alsym Energy",
@@ -1175,6 +1684,11 @@
    "url": "https://www.bain.com/careers/find-a-role/",
    "why": "own site"
   },
+  "bayer": {
+   "company": "Bayer (Cambridge R&D)",
+   "url": "https://talent.bayer.com/careers",
+   "why": "Eightfold. robots allows /api/pcsx but it answers 'PCSX is not enabled'; apply/v2 returned"
+  },
   "bcg": {
    "company": "BCG",
    "url": "https://careers.bcg.com/global/en/search-results?keywords=intern",
@@ -1205,6 +1719,16 @@
    "url": "https://www.blueconic.com/careers",
    "why": "ATS not identified"
   },
+  "blueprint-medicines": {
+   "company": "Blueprint Medicines (now Sanofi)",
+   "url": "https://www.blueprintmedicines.com/careers/",
+   "why": "GH board returns JSON but 0 jobs - acquired by Sanofi (2025); use Sanofi board."
+  },
+  "boston-children-s-hospital": {
+   "company": "Boston Children's Hospital",
+   "url": "https://jobs.bostonchildrens.org/working-at-childrens/internships/",
+   "why": "BrassRing behind a TalentBrew-style site; no public JSON."
+  },
   "boston-engineering": {
    "company": "Boston Engineering",
    "url": "https://www.boston-engineering.com/careers/",
@@ -1220,6 +1744,11 @@
    "url": "",
    "why": "careers page has no readable job board yet"
   },
+  "boston-scientific": {
+   "company": "Boston Scientific",
+   "url": "https://jobs.bostonscientific.com/",
+   "why": "SAP SuccessFactors Career Site Builder (Workday guess 422). robots.txt disallows /services"
+  },
   "botkeeper": {
    "company": "Botkeeper",
    "url": "https://botkeeper.applytojob.com",
@@ -1229,6 +1758,16 @@
    "company": "Brightcove",
    "url": "https://www.brightcove.com/en/company/careers/",
    "why": "now Bending Spoons; ATS not identified"
+  },
+  "broad-institute": {
+   "company": "Broad Institute",
+   "url": "https://www.broadinstitute.org/careers",
+   "why": "Workday CXS returned 403 for broad_institute; postings now on Avature (broadinstitute.avat"
+  },
+  "bruker": {
+   "company": "Bruker",
+   "url": "https://uscareers-bruker.icims.com/jobs/search",
+   "why": "Added. iCIMS; sitemap.xml allowed (66 jobs, 0 intern titles)."
   },
   "buoy-health": {
    "company": "Buoy Health",
@@ -1240,10 +1779,20 @@
    "url": "https://busek.applytojob.com/apply",
    "why": "JazzHR"
   },
+  "c4-therapeutics": {
+   "company": "C4 Therapeutics",
+   "url": "https://c4therapeutics.com/life-at-c4t/open-positions/",
+   "why": "Added. ADP WFN embed; no public JSON."
+  },
   "charles-river-analytics": {
    "company": "Charles River Analytics",
    "url": "",
    "why": "careers page has no readable job board yet"
+  },
+  "charles-river-laboratories": {
+   "company": "Charles River Laboratories",
+   "url": "https://jobs.criver.com/",
+   "why": "SuccessFactors (company=charlesrivp) + Avature (crl.avature.net). No public JSON found."
   },
   "chewy": {
    "company": "Chewy",
@@ -1305,6 +1854,11 @@
    "url": "https://www.dynatrace.com/careers/jobs",
    "why": "SmartRecruiters: its API robots.txt allows only LinkedIn"
   },
+  "editas-medicine": {
+   "company": "Editas Medicine",
+   "url": "https://apply.workable.com/editas/",
+   "why": "Workable. Public widget JSON https://apply.workable.com/api/v1/widget/accounts/editas (rob"
+  },
   "elucid": {
    "company": "Elucid",
    "url": "https://elucid.applytojob.com",
@@ -1314,6 +1868,11 @@
    "company": "Embark Veterinary",
    "url": "https://embarkvet.com/careers/",
    "why": "ATS not identified"
+  },
+  "emulate": {
+   "company": "Emulate",
+   "url": "https://emulatebio.com/careers/",
+   "why": "No ATS API found."
   },
   "eversource": {
    "company": "Eversource",
@@ -1335,6 +1894,11 @@
    "url": "https://apply.workable.com/flexcompute/",
    "why": "Workable API; 28 jobs, 16 MA; simulation software"
   },
+  "foundation-medicine": {
+   "company": "Foundation Medicine",
+   "url": "https://careers.foundationmedicine.com/",
+   "why": "Site serves Greenhouse application assets but no public GH token found; site returns 202/e"
+  },
   "general-dynamics-mission-systems": {
    "company": "General Dynamics Mission Systems",
    "url": "https://gdmissionsystems.com/careers",
@@ -1349,6 +1913,16 @@
    "company": "Hanover Insurance",
    "url": "https://www.hanover.com/careers",
    "why": "Dayforce"
+  },
+  "harvard-university": {
+   "company": "Harvard University (incl. Wyss Institute)",
+   "url": "https://careers.harvard.edu/jobs-wyss",
+   "why": "Added. Wyss staff jobs are posted via Harvard's SmartRecruiters (377 postings). Wyss postd"
+  },
+  "hologic": {
+   "company": "Hologic",
+   "url": "https://na.careers.hologic.com/en/search",
+   "why": "Drupal front over Oracle Recruiting (job ids 3000003...); Oracle host/siteNumber not expos"
   },
   "humatics": {
    "company": "Humatics",
@@ -1420,6 +1994,11 @@
    "url": "https://careers.l3harris.com/en",
    "why": "SuccessFactors"
   },
+  "lantheus": {
+   "company": "Lantheus",
+   "url": "https://recruiting.ultipro.com/LAN1018LMII/JobBoard/8cb8bdef-5c4b-4689-a408-96fe4b0a207e",
+   "why": "Added. UKG/UltiPro. robots.txt DISALLOWS */JobBoardView (the JSON search endpoint) - one c"
+  },
   "laudio": {
    "company": "Laudio",
    "url": "https://www.laudio.com/careers",
@@ -1475,6 +2054,11 @@
    "url": "https://www.mfs.com/en-us/what-we-do/careers.html",
    "why": "job platform not found"
   },
+  "milliporesigma-emd": {
+   "company": "MilliporeSigma / EMD (Merck KGaA)",
+   "url": "https://careers.emdgroup.com/us/en/students-and-graduates",
+   "why": "Added. Interns/co-ops staffed via Randstad Sourceright; site 403s to curl."
+  },
   "mimecast": {
    "company": "Mimecast",
    "url": "https://careers.mimecast.com/",
@@ -1509,6 +2093,16 @@
    "company": "New Balance",
    "url": "https://careers.newbalance.com/",
    "why": "site did not answer"
+  },
+  "novo-nordisk": {
+   "company": "Novo Nordisk",
+   "url": "https://www.novonordisk.com/careers/find-a-job.html",
+   "why": "SuccessFactors; no public JSON."
+  },
+  "nuvalent": {
+   "company": "Nuvalent",
+   "url": "https://www.nuvalent.com/careers",
+   "why": "GH token returns empty jobs list; real board not confirmed."
   },
   "offerfit": {
    "company": "OfferFit",
@@ -1605,6 +2199,11 @@
    "url": "https://jobs.siemens.com/",
    "why": "Avature"
   },
+  "siemens-healthineers": {
+   "company": "Siemens Healthineers",
+   "url": "https://careers.siemens-healthineers.com/global/en",
+   "why": "Phenom front-end; no public JSON."
+  },
   "silverfort": {
    "company": "Silverfort",
    "url": "https://www.silverfort.com/careers/",
@@ -1635,6 +2234,11 @@
    "url": "https://www.symbotic.com/careers/open-positions/",
    "why": "Workday site not exposed"
   },
+  "teleflex": {
+   "company": "Teleflex",
+   "url": "https://careers.teleflex.com/",
+   "why": "Added. SuccessFactors (company=teleflex); /sitemap.xml feed has 185 jobs, 4 intern titles,"
+  },
   "teradar": {
    "company": "Teradar",
    "url": "https://www.teradar.com/careers",
@@ -1649,6 +2253,11 @@
    "company": "Textron Systems",
    "url": "https://www.textron.com/careers",
    "why": "Taleo"
+  },
+  "tufts-medicine": {
+   "company": "Tufts Medicine",
+   "url": "https://careers.tuftsmedicine.org/us/en",
+   "why": "Added. Phenom; no public JSON."
   },
   "vecna-robotics": {
    "company": "Vecna Robotics",
@@ -1680,6 +2289,11 @@
    "url": "https://jobs.vista.com/",
    "why": "SuccessFactors, no public JSON"
   },
+  "voyager-therapeutics": {
+   "company": "Voyager Therapeutics",
+   "url": "https://www.voyagertherapeutics.com/careers",
+   "why": "GH token returns empty jobs list; real board not confirmed."
+  },
   "vulcanforms": {
    "company": "VulcanForms",
    "url": "https://ats.rippling.com/vulcanforms/jobs",
@@ -1690,6 +2304,11 @@
    "url": "https://ats.rippling.com/walden-robotics/jobs",
    "why": "Rippling"
   },
+  "waters-corporation": {
+   "company": "Waters Corporation",
+   "url": "https://uscareers-waters.icims.com/jobs/search",
+   "why": "iCIMS. No public JSON; robots.txt allows /sitemap.xml (160 job URLs) -> 11 intern titles n"
+  },
   "wayfair": {
    "company": "Wayfair",
    "url": "https://www.wayfair.com/careers/jobs",
@@ -1699,6 +2318,11 @@
    "company": "Wellframe (HealthEdge)",
    "url": "https://careers-healthedge.icims.com",
    "why": "acquired by HealthEdge; iCIMS, no public JSON"
+  },
+  "whitehead-institute": {
+   "company": "Whitehead Institute",
+   "url": "https://wi.mit.edu/careers",
+   "why": "No ATS link found in page."
   },
   "yesware": {
    "company": "Yesware",
