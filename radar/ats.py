@@ -601,7 +601,7 @@ def _q(s: str) -> str:
 # ---- 2026-12-04 Amazon audit (all 104 US interns read by hand; notes in docs/amazon-audit.md) ----------------
 # The title names the program when Amazon runs one req per student level: "(Undergraduate)", "PhD Student Science
 # Recruiting", "MBA ...", "Master's Student". It is final over a generic "Bachelor's degree or above" line.
-TITLE_LEVEL = [("ug", re.compile(r"\bundergrad(uate)?s?\b", re.I)), ("ms", re.compile(r"\bmaster'?s\b", re.I)),
+TITLE_LEVEL = [("ug", re.compile(r"\bundergrad(uate)?s?\b", re.I)), ("ms", re.compile(r"\bmaster'?s\b|\bm\.?s\.?/ph\.?d\b", re.I)),
                ("phd", re.compile(r"\bph\.?d\b", re.I)), ("mba", re.compile(r"\bmba\b", re.I))]
 TITLE_DEGREE = {"ug": "ug_only", "ms": "ms_only", "phd": "phd_only", "mba": "mba_only"}
 
@@ -820,6 +820,12 @@ FULL_BOARDS = {
     "coinbase": ("greenhouse", "coinbase", "Coinbase", 2),
     "lyft": ("greenhouse", "lyft", "Lyft", 2),
     "figma": ("greenhouse", "figma", "Figma", 2),
+    "amd": ("jibe", "careers.amd.com", "AMD", 6),
+    "ti": ("oracle", "edbz.fa.us2.oraclecloud.com|CX", "Texas Instruments", 6),
+    "micron": ("workday", "micron.wd1.myworkdayjobs.com|micron|External", "Micron", 6),
+    "analogdevices": ("workday", "analogdevices.wd1.myworkdayjobs.com|analogdevices|External", "Analog Devices", 6),
+    "marvell": ("workday", "marvell.wd1.myworkdayjobs.com|marvell|MarvellCareers", "Marvell", 6),
+    "broadcom": ("workday", "broadcom.wd1.myworkdayjobs.com|broadcom|External_Career", "Broadcom", 6),
 }
 FULL_NEW_JDS = 40
 FULL_READ_GAP = 2     # seconds between description reads on one site
@@ -1097,8 +1103,96 @@ def fetch_eightfold_all(token: str, company: str, now=None, cache=None) -> list[
     return out
 
 
+ORACLE_ALL_PAGES = 40   # 25 a page; the keyword search is loose (TI: ~490 hits for "intern"), the title decides
+
+
+def fetch_oracle_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+    """Every US intern / co-op on an Oracle Cloud HCM site (Texas Instruments), any age: the site's keyword
+    search, then the title must say intern / co-op and a place must be in the US. Each description read once."""
+    host, site = token.split("|")
+    budget, out, seen = [FULL_NEW_JDS], [], set()
+    for kw in ("intern", "co-op"):
+        for page in range(ORACLE_ALL_PAGES):
+            if page or kw != "intern":
+                time.sleep(FULL_READ_GAP)
+            finder = (f"findReqs;siteNumber={site},keyword={kw},limit={ORACLE_PAGE},"
+                      f"offset={page * ORACLE_PAGE},sortBy=POSTING_DATES_DESC")
+            items = _patient_json(f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+                                  f"&expand=requisitionList.secondaryLocations&finder={urllib.parse.quote(finder, safe=';,=')}")
+            reqs = ((items or {}).get("items") or [{}])[0].get("requisitionList") or []
+            for r in reqs:
+                title, rid = (r.get("Title") or "").strip(), r.get("Id")
+                if not title or rid in seen:
+                    continue
+                seen.add(rid)
+                if not classify.INTERN.search(title) or classify.FOREIGN_TITLE.search(title) or STAFF_TITLE.search(title):
+                    continue
+                sec = r.get("secondaryLocations") or []
+                locs = [x for x in [r.get("PrimaryLocation")] + [x.get("Name") for x in sec] if x]
+                ccs = [c for c in [r.get("PrimaryLocationCountry")] + [x.get("CountryCode") for x in sec] if c]
+                if not classify.is_us(locs, ccs or None):
+                    continue
+                us_locs = [l for i, l in enumerate(locs) if i >= len(ccs) or ccs[i] == "US"] or locs
+                url = f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{rid}"
+                detail = _oracle_detail(host, site, rid)
+
+                def read(detail=detail):
+                    text, posted, _ = detail()
+                    return text, posted, None, True
+                c = cached_detail(cache, url, title, read, budget)
+                posted = iso(r.get("PostedDate"))
+                out.append({"id": str(rid), "title": title, "url": url, "company": company,
+                            "location": " · ".join(us_locs[:3]) + (f" +{len(us_locs) - 3}" if len(us_locs) > 3 else ""),
+                            "category": r.get("JobFamily") or "", "posted": posted, "updated": posted,
+                            "kind": classify.kind(title, []), "field": tech.title_field(title),
+                            "check": c["check"] if c else _pending_check(title)})
+            if len(reqs) < ORACLE_PAGE:
+                break
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
+JIBE_GAP = 5   # careers.amd.com robots.txt: crawl-delay 5
+
+
+def fetch_jibe_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+    """Every US intern / co-op on a Jibe (iCIMS) careers site (AMD): /api/jobs keyword search; the description
+    comes with the list, so nothing else is read. Pages wait JIBE_GAP seconds (the site's crawl-delay)."""
+    host = token
+    out, seen = [], set()
+    for n, kw in enumerate(("intern", "internship", "co-op")):
+        for page in range(1, 11):
+            if n or page > 1:
+                time.sleep(JIBE_GAP)
+            d = _patient_json(f"https://{host}/api/jobs?keywords={kw}&page={page}&limit=100") or {}
+            jobs = d.get("jobs") or []
+            for j in jobs:
+                x = j.get("data") or {}
+                title, rid = (x.get("title") or "").strip(), x.get("req_id") or x.get("slug")
+                if not title or rid in seen:
+                    continue
+                seen.add(rid)
+                if not classify.INTERN.search(title) or classify.FOREIGN_TITLE.search(title) or STAFF_TITLE.search(title):
+                    continue
+                if x.get("country_code") != "US":
+                    continue
+                jd = _strip_html(" ".join(x.get(k) or "" for k in ("description", "qualifications", "responsibilities")))
+                posted = iso(x.get("posted_date") or x.get("create_date"))
+                out.append({"id": str(rid), "title": title, "url": f"https://{host}/careers-home/jobs/{x.get('slug') or rid}",
+                            "company": company, "location": x.get("full_location") or x.get("location_name") or "",
+                            "category": ((x.get("categories") or [{}])[0] or {}).get("name") or "", "posted": posted,
+                            "updated": max(posted or 0, iso(x.get("update_date")) or 0) or None,
+                            "kind": classify.kind(title, []), "field": tech.title_field(title),
+                            "check": master_check("", "", NOT_THIS_ROLE.sub("", jd), title)})
+            if len(jobs) < 100 or page * 100 >= (d.get("totalCount") or 0):
+                break
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
 FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all, "workday": fetch_workday_all,
-              "apple": fetch_apple_all, "eightfold": fetch_eightfold_all}
+              "apple": fetch_apple_all, "eightfold": fetch_eightfold_all, "oracle": fetch_oracle_all,
+              "jibe": fetch_jibe_all}
 
 
 def _amazon_search_all(now) -> list[dict]:

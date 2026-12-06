@@ -2372,3 +2372,37 @@ def test_jobs_about_the_intern_program_are_not_internships():
     assert ats.STAFF_TITLE.search("Business Program Manager, Global Intern Experience & Innovation")
     assert not ats.STAFF_TITLE.search("Program Manager Intern")
     assert ats.tab_tech("Researcher Intern, CoreAI")
+
+
+def test_ms_phd_title_is_masters_ok():
+    assert ats.title_degree("Digital IC Design Engineering Intern - MS/PhD")[0] == "ms_ok"
+    assert ats.title_degree("Systems Engineering Intern - MEMS")[0] is None
+    assert ats.title_degree("PhD Machine Learning Engineer, Intern")[0] == "phd_only"
+
+
+def test_oracle_full_list_keeps_us_intern_titles(monkeypatch):
+    reqs = [{"Id": "1", "Title": "Systems Engineering Intern - Edge AI", "PrimaryLocation": "Dallas, TX, United States",
+             "PrimaryLocationCountry": "US", "PostedDate": "2026-11-30"},
+            {"Id": "2", "Title": "Analog IC Design Engineer", "PrimaryLocation": "Dallas, TX, United States",
+             "PrimaryLocationCountry": "US", "PostedDate": "2026-11-30"},
+            {"Id": "3", "Title": "Software Engineering Intern", "PrimaryLocation": "Ra'anana, Israel",
+             "PrimaryLocationCountry": "IL", "PostedDate": "2026-12-04"}]
+    monkeypatch.setattr(ats, "_patient_json", lambda url, body=None: {"items": [{"requisitionList": reqs}]})
+    monkeypatch.setattr(ats, "get_json", lambda url, **k: {"items": [{"ExternalQualificationsStr":
+                        "Currently pursuing a Master's degree in Electrical Engineering"}]})
+    monkeypatch.setattr(ats.time, "sleep", lambda s: None)
+    rows = ats.fetch_oracle_all("h|CX", "Texas Instruments", cache={})
+    assert [r["id"] for r in rows] == ["1"] and rows[0]["check"]["degree"] == "ms_only"
+
+
+def test_jibe_full_list_reads_inline_descriptions(monkeypatch):
+    jobs = [{"data": {"req_id": "7", "slug": "7", "title": "Software Engineering Intern", "country_code": "US",
+                      "full_location": "Austin, Texas", "posted_date": "2026-11-01T00:00:00+0000",
+                      "description": "Pursuing a Master's degree in Computer Science", "categories": [{"name": "Engineering"}]}},
+            {"data": {"req_id": "8", "title": "Software Engineering Intern", "country_code": "SG"}},
+            {"data": {"req_id": "9", "title": "University Relations Recruiter (Contract)", "country_code": "US"}}]
+    monkeypatch.setattr(ats, "_patient_json", lambda url, body=None: {"jobs": jobs, "totalCount": 3})
+    monkeypatch.setattr(ats.time, "sleep", lambda s: None)
+    rows = ats.fetch_jibe_all("careers.amd.com", "AMD")
+    assert [r["id"] for r in rows] == ["7"] and rows[0]["url"].endswith("/careers-home/jobs/7")
+    assert rows[0]["posted"] == ats.iso("2026-11-01T00:00:00+00:00")

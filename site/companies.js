@@ -32,11 +32,17 @@
     ["coinbase", "Coinbase", "Coinbase's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
     ["lyft", "Lyft", "Lyft's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
     ["figma", "Figma", "Figma's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["amd", "AMD", "careers.amd.com (its own site) · intern / co-op titles, US only · read every 6 h", /^(amd\b|advanced micro devices)/i],
+    ["ti", "Texas Instruments", "TI's own careers site (Oracle Cloud) · intern / co-op titles, US only · read every 6 h, each description read once", /^texas instruments/i],
+    ["micron", "Micron", "Micron's own Workday site · its Intern job type · read every 6 h, each description read once", /^micron/i],
+    ["analogdevices", "Analog Devices", "Analog Devices' own Workday site · its Intern job type, US only · read every 6 h, each description read once", /^analog devices/i],
+    ["marvell", "Marvell", "Marvell's own Workday site · its Intern job type, US only · read every 6 h, each description read once", /^marvell/i],
+    ["broadcom", "Broadcom", "Broadcom's own Workday site · intern / co-op searches · read every 6 h, each description read once", /^broadcom/i],
   ];
   const RECENT = [
     ["meta", "Meta", /^(meta\b|facebook)/i],
     ["tesla", "Tesla", /^tesla/i],
-    ["amd", "AMD", /^(amd\b|advanced micro devices)/i], ["ibm", "IBM", /^ibm\b/i],
+    ["ibm", "IBM", /^ibm\b/i],
     ["netflix", "Netflix", /^netflix/i],
     ["cisco", "Cisco", /^cisco/i],
   ];
