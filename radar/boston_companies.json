@@ -2070,7 +2070,7 @@
   "bitsight": {
    "company": "Bitsight",
    "url": "https://www.bitsight.com/careers",
-   "why": "JS-rendered; ATS not identified",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "blue-cross-blue-shield-of-ma": {
@@ -2118,7 +2118,7 @@
   "brightcove": {
    "company": "Brightcove",
    "url": "https://www.brightcove.com/en/company/careers/",
-   "why": "now Bending Spoons; ATS not identified",
+   "why": "now Bending Spoons: Pinpoint board, whose robots.txt asks readers to stay out",
    "sector": "startups"
   },
   "broad-institute": {
@@ -2178,7 +2178,7 @@
   "corvus-insurance": {
    "company": "Corvus Insurance",
    "url": "https://www.corvusinsurance.com/careers",
-   "why": "owned by Travelers; ATS not identified",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "cybereason": {
@@ -2190,13 +2190,13 @@
   "cynet": {
    "company": "Cynet",
    "url": "https://www.cynet.com/careers/",
-   "why": "ATS not identified",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "datarobot": {
    "company": "DataRobot",
    "url": "https://www.datarobot.com/careers/open-positions/",
-   "why": "custom jobs pages (/job/<id>); ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "dell": {
@@ -2232,7 +2232,7 @@
   "embark-veterinary": {
    "company": "Embark Veterinary",
    "url": "https://embarkvet.com/careers/",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "emulate": {
@@ -2286,7 +2286,7 @@
   "humatics": {
    "company": "Humatics",
    "url": "https://humatics.com/careers/",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "ibm": {
@@ -2298,7 +2298,7 @@
   "imprivata": {
    "company": "Imprivata",
    "url": "https://www.imprivata.com/careers",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "indico-data": {
@@ -2328,7 +2328,7 @@
   "kensho": {
    "company": "Kensho (S&P Global)",
    "url": "https://kensho.com/careers",
-   "why": "S&P Global uses Workday; Kensho board not confirmed; posted Product Design Intern Summer 2",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "kopin": {
@@ -2340,7 +2340,7 @@
   "kyruus-health": {
    "company": "Kyruus Health",
    "url": "https://kyruushealth.com/careers/",
-   "why": "page links jobs.lever.co/kyruushealth but Lever API did not return a list",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "l3harris": {
@@ -2358,7 +2358,7 @@
   "laudio": {
    "company": "Laudio",
    "url": "https://www.laudio.com/careers",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "legit-security": {
@@ -2400,7 +2400,7 @@
   "mentor-collective": {
    "company": "Mentor Collective",
    "url": "https://www.mentorcollective.org/careers",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "mercury-systems": {
@@ -2430,7 +2430,7 @@
   "mimecast": {
    "company": "Mimecast",
    "url": "https://careers.mimecast.com/",
-   "why": "ATS not identified",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "mit-lincoln-laboratory": {
@@ -2484,7 +2484,7 @@
   "offerfit": {
    "company": "OfferFit",
    "url": "https://www.offerfit.ai/careers",
-   "why": "ATS not identified (acquired by Braze 2025)",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "outcomes4me": {
@@ -2496,13 +2496,13 @@
   "outsystems": {
    "company": "OutSystems",
    "url": "https://www.outsystems.com/careers/",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "paytronix": {
    "company": "Paytronix",
    "url": "https://www.paytronix.com/careers",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "physical-sciences-inc": {
@@ -2520,7 +2520,7 @@
   "preveil": {
    "company": "PreVeil",
    "url": "https://www.preveil.com/careers/",
-   "why": "ATS not identified",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "progress-software": {
@@ -2538,7 +2538,7 @@
   "quickbase": {
    "company": "Quickbase",
    "url": "https://www.quickbase.com/careers",
-   "why": "ATS not identified",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "rapid7": {
@@ -2550,7 +2550,7 @@
   "reggora": {
    "company": "Reggora",
    "url": "https://www.reggora.com/careers",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "reify-health": {
@@ -2568,7 +2568,7 @@
   "robin": {
    "company": "Robin",
    "url": "https://robinpowered.com/careers",
-   "why": "ATS not identified",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "schneider-electric": {
@@ -2598,7 +2598,7 @@
   "silverfort": {
    "company": "Silverfort",
    "url": "https://www.silverfort.com/careers/",
-   "why": "ATS not identified (likely Comeet)",
+   "why": "opened in a browser 2026-12-06: no public job feed (Greenhouse, Ashby, Lever, Workable, BambooHR, Rippling...) found",
    "sector": "startups"
   },
   "skyworks-solutions": {
@@ -2670,7 +2670,7 @@
   "veson-nautical": {
    "company": "Veson Nautical",
    "url": "https://veson.com/careers/",
-   "why": "ATS not identified",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "startups"
   },
   "vicarious-surgical": {
@@ -2700,7 +2700,7 @@
   "voyager-therapeutics": {
    "company": "Voyager Therapeutics",
    "url": "https://www.voyagertherapeutics.com/careers",
-   "why": "GH token returns empty jobs list; real board not confirmed.",
+   "why": "its careers site's robots.txt asks readers to stay out (checked 2026-12-06)",
    "sector": "bio"
   },
   "waters-corporation": {
@@ -2730,7 +2730,7 @@
   "yesware": {
    "company": "Yesware",
    "url": "https://www.yesware.com/careers/",
-   "why": "ATS not identified",
+   "why": "now part of Vendasta: careers on vendasta.com, no public feed found",
    "sector": "startups"
   }
  }
