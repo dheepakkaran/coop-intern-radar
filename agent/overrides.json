@@ -20,6 +20,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "intel|gpu compiler engineer intern": {
+  "company": "Intel",
+  "confidence": 93,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be currently enrolled as a graduate student in the U.S. pursuing a Master's degree in Computer Science, Computer Engineering, Electrical Engineering, Software Engineering, or a related technical field"
+  },
+  "read_at": 1796557658,
+  "tech": "Software",
+  "title": "GPU Compiler Engineer Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "mckinstry|ai software development intern": {
   "company": "McKinstry",
   "confidence": 85,
