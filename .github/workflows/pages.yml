@@ -1,0 +1,54 @@
+name: pages
+
+# The site's own deploy (2026-12-06). It used to ride on update.yml's push run, which shares the `update` queue with
+# the 30-min data runs: GitHub keeps one pending run per queue, so a newer data run cancelled the push run and the
+# site change never went live (Companies redesign ebd6e93). Here the site has its own queue.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false   # a newer push may replace a pending one: it carries the newer site anyway
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Latest data files as the site's last fallback (API, then the data branch, then this copy)
+        run: |
+          mkdir -p site/data
+          if git fetch -q --depth 1 origin data; then
+            git archive --format=tar origin/data | tar -x -C site/data
+            rm -f site/data/seen.json.gz
+          else
+            echo "No data branch yet: the site reads the API only."
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - uses: actions/configure-pages@v6
+      - id: deploy
+        continue-on-error: true   # Pages deploys fail now and then on GitHub's side: retry once below
+        uses: actions/deploy-pages@v5
+      - name: Wait before retrying the Pages deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5

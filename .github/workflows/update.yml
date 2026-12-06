@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 # Two jobs (2026-12-04): `update` builds the data and publishes it (radar API + the data branch); `pages` deploys
-# the site only when its code changed (a push) or when no API is set up yet. Before this every 30-min run
+# the site only when no API is set up yet; site code changes deploy in pages.yml. Before this every 30-min run
 # redeployed the whole site to change a few JSON files (500+ Pages deployments in ~10 days).
 jobs:
   update:
@@ -99,20 +99,12 @@ jobs:
       - name: Deploy the site this run?
         id: pages
         run: |
-          # Only a push that changed site/ redeploys (the review agent's correction pushes do not touch site/).
+          # Site code deploys in pages.yml (its own queue, 2026-12-06); here only when no API is set up yet.
           deploy=false
           if [ -z "${{ vars.RADAR_API }}" ]; then
             deploy=true; why="no API set up yet"
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            before="${{ github.event.before }}"
-            if git fetch -q --depth 1 origin "$before" 2>/dev/null; then
-              if git diff --name-only "$before" "${{ github.sha }}" | grep -q '^site/'; then deploy=true; why="site/ changed"
-              else why="push did not change site/"; fi
-            else
-              deploy=true; why="could not compare with the previous commit"   # new branch / force push: deploy to be safe
-            fi
           else
-            why="data goes through the API"
+            why="data goes through the API; site code deploys in pages.yml"
           fi
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"; echo "Pages deploy: $deploy ($why)"
 
