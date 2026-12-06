@@ -93,7 +93,7 @@
     const c = coOf(st.co);
     const read = cos.filter((x) => x.at).length;
     $("coSrc").innerHTML = !data ? "Loading…" : st.co === "all"
-      ? `<b>All Boston</b> · ${cos.filter((x) => x.n).length} companies with roles in Massachusetts now, ${cos.length} companies read · built ${ago(data.at)}`
+      ? `<b>All Boston</b> · ${cos.filter((x) => x.n).length} companies with roles in Massachusetts now · ${read} of ${cos.length} companies read so far (the rest are read over the next updates) · built ${ago(data.at)}`
       : `<b>${esc(c.name)}</b> · ${c.big ? "its full list (Companies page), Massachusetts places" : `its own ${esc(KIND[c.kind] || c.kind)} job board, Massachusetts roles`} · ${c.at ? `read ${ago(c.at)}` : "not read yet"}`;
     $("supd").textContent = data ? `Boston built ${ago(data.at)}` : "Loading…";
     const all = rowsOf(st.co);
