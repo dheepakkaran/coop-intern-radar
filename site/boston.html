@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boston · Co-op Intern Radar</title>
+<meta name="description" content="Every intern and co-op role in Greater Boston, read from each company's own job board and checked for a master's student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-co page-bos">
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="./"><span class="mark" aria-hidden="true"></span>Co-op Intern Radar</a>
+    <nav class="navlinks" aria-label="Pages"><a href="./">Radar</a><a href="jobs.html">Job boards</a><a href="companies.html">Companies</a><a href="boston.html" aria-current="page">Boston</a></nav>
+    <div class="live"><i></i><span id="supd">Loading…</span></div>
+  </header>
+
+  <section class="phead">
+    <div>
+      <h1>Boston</h1>
+      <p class="sub">Every intern and co-op role in Greater Boston and Massachusetts, from each company's own job board, any age, checked for a master's student.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>Roles</dt><dd id="kRoles">–</dd></div>
+      <div><dt><i class="sw new"></i>New · 10 d</dt><dd id="kNew">–</dd></div>
+      <div><dt><i class="sw upd"></i>Updated · 10 d</dt><dd id="kUpd">–</dd></div>
+      <div><dt>Open to master's</dt><dd id="kMs">–</dd></div>
+    </dl>
+  </section>
+
+  <nav class="picker wrap" id="cos" role="tablist" aria-label="Company"></nav>
+  <p class="pnote" id="coSrc"></p>
+
+  <section class="tbar" aria-label="Search and filters">
+    <label class="search"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13 13-2.8-2.8"/></svg><input id="q" type="search" placeholder="Search title, company, team or place" aria-label="Search"></label>
+    <div class="seg" id="sort" role="group" aria-label="Sort"><button data-v="updated">Recently updated</button><button data-v="posted">Recently posted</button></div>
+    <label class="toggle strong" title="Show only roles that fit: AI/ML, Data or Software, open to master's, May 2028 fits, no citizenship / clearance / export-control block"><input type="checkbox" id="msOnly"><span></span>Open to master's</label>
+    <details class="fmenu">
+      <summary class="btn"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg>Filters<b class="count" id="fcount" hidden></b></summary>
+      <div class="fpanel" role="group" aria-label="More filters">
+        <div class="frow"><span class="flabel">Type</span>
+          <div class="seg sm" id="kind"><button data-v="all">All</button><button data-v="intern">Intern</button><button data-v="co-op">Co-op</button></div></div>
+        <div class="fsep"></div>
+        <label class="toggle"><input type="checkbox" id="freshOnly"><span></span>New &amp; updated in 10 days only</label>
+        <label class="toggle"><input type="checkbox" id="hideDone"><span></span>Hide applied &amp; skipped</label>
+        <button class="linkbtn" id="freset" type="button">Reset filters</button>
+      </div>
+    </details>
+  </section>
+
+  <main>
+    <div class="lhead">
+      <p id="count"></p>
+      <div class="lcols" aria-hidden="true"><span>Master's check</span><span>Verdict</span><span id="whenCol">Updated</span></div>
+    </div>
+    <ol class="roles" id="jobs"></ol>
+    <p class="empty" id="empty" hidden><span id="emptyMsg">No roles match these filters.</span> <button class="linkbtn" id="freset2" type="button">Reset filters</button></p>
+  </main>
+
+  <footer class="foot">
+    <section class="how" aria-label="How roles are read">
+      <div>
+        <h3>Sources</h3>
+        <dl>
+          <dt>Boston companies</dt><dd>Each company's own job board (Greenhouse, Ashby, Lever, Workday, SmartRecruiters, Oracle Cloud, Eightfold): its intern and co-op roles in the US that list a Massachusetts place. Small boards are read every 2 hours, big company sites every 6 hours, each description read once.</dd>
+          <dt>Big companies</dt><dd>Amazon, Microsoft, Analog Devices and the other full lists on the Companies page, filtered to Massachusetts places.</dd>
+          <dt>Massachusetts</dt><dd>A place counts when it says MA or Massachusetts, or names a town that is only in Massachusetts (Boston, Cambridge, Waltham, Somerville, Woburn…). Cambridge UK, Lexington KY and the like do not.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Companies read <span class="dim" id="coCount"></span></h3>
+        <p class="colist" id="coList">Loading…</p>
+      </div>
+    </section>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="boston.js"></script>
+</body>
+</html>

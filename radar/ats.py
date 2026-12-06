@@ -6,6 +6,7 @@ Only co-op / intern titles in the US are kept.
 """
 import html
 import json
+import os
 import re
 import sys
 import threading
@@ -795,7 +796,8 @@ def fetch_google_all(now=None) -> list[dict]:
 # AI labs name student roles Residency / Fellowship / Student Researcher more often than "intern".
 # Full-time jobs about the intern program are not internships (Microsoft "Senior Program Manager, Intern Program
 # Innovation", "Business Program Manager, Global Intern Experience", 2026-12-04)
-STAFF_TITLE = re.compile(r"\b(senior|sr\.|principal|director|head of|high school)\b|\bintern(ship)? (program|experience)\b", re.I)
+STAFF_TITLE = re.compile(r"\b(senior|sr\.|principal|director|head of|high school)\b|\bintern(ship)? (program|experience)\b"
+                         r"|\btalent (network|community|pool)\b|\bjoin our\b|\bgeneral (application|interest)\b", re.I)
 LAB_STUDENT = re.compile(r"\b(residen(t|cy)|fellows?(hip)?|student)\b", re.I)   # new grad = full-time, not an internship
 # tab key -> (board kind, board token, company name, read every N hours). Big companies' own sites rate-limit
 # fast reads (Microsoft 429 and Netflix 403 on a second request, 2026-12-04), so they are read every 6 h, each
@@ -836,6 +838,11 @@ NOT_THIS_ROLE = re.compile(r"[^.]{0,120}\b(?:do|does) not apply to (?:the|this) 
                            re.I | re.S)
 
 
+def order_places(places: list[str]) -> list[str]:
+    """Massachusetts places first (the Boston tab reads the first three), then other US places, then the rest."""
+    return sorted(places, key=lambda l: (not classify.is_ma(l), not classify.is_us([l], None)))
+
+
 def _lab_row(title, intern_type, locs, countries, jid, url, company, category, posted, updated, jd):
     """One full-list row, or None when it is not a US student role."""
     title = (title or "").strip()
@@ -847,7 +854,7 @@ def _lab_row(title, intern_type, locs, countries, jid, url, company, category, p
         return None
     jd = NOT_THIS_ROLE.sub("", jd or "")
     locs = [l for l in locs if l]
-    us_first = sorted(locs, key=lambda l: not classify.is_us([l], None))   # US places first
+    us_first = order_places(locs)
     return {"id": str(jid), "title": title, "url": url, "company": company,
             "location": " · ".join(us_first[:3]) + (f" +{len(locs) - 3}" if len(locs) > 3 else ""),
             "category": category or "", "posted": posted, "updated": updated,
@@ -943,7 +950,7 @@ def fetch_greenhouse_all(token: str, company: str, now=None, cache=None) -> list
     return out
 
 
-def fetch_workday_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+def fetch_workday_all(token: str, company: str, now=None, cache=None, keep_place=None) -> list[dict]:
     """Every US intern / co-op on a Workday site, any age. The site's own Job Type facet (Intern / Co-op) picks
     the roles when it has one (then the title need not say intern); the US location facet picks the country.
     posted = the posting's start date from its page (cached), else Workday's 'Posted N Days Ago'."""
@@ -985,11 +992,14 @@ def fetch_workday_all(token: str, company: str, now=None, cache=None) -> list[di
                 if STAFF_TITLE.search(title):
                     continue
                 url = base + path
+                listed = p.get("locationsText") or ""
+                if keep_place and listed and not re.match(r"^\d+ locations?$", listed, re.I) and not keep_place(listed):
+                    continue            # one place, and not one we want (Boston tab): no description read
                 c = cached_detail(cache, url, title, reader(path), budget)
                 if c and not c["us"]:
                     continue
-                places = (c or {}).get("places") or [x for x in [p.get("locationsText") or ""]
-                                                     if x and not re.match(r"^\d+ locations?$", x, re.I)]
+                places = order_places((c or {}).get("places") or [x for x in [listed]
+                                                                  if x and not re.match(r"^\d+ locations?$", x, re.I)])
                 if not us and not c and not any(classify.loc_country(l) == "US" for l in places):
                     continue
                 posted = (c or {}).get("posted") or workday_posted(p.get("postedOn"), now)
@@ -1058,7 +1068,7 @@ def _patient_json(url, body=None):
         return get_json(url, body=body)
 
 
-def fetch_eightfold_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+def fetch_eightfold_all(token: str, company: str, now=None, cache=None, keep_place=None) -> list[dict]:
     """Every US internship on an Eightfold careers site (Microsoft, Qualcomm, Netflix): /api/pcsx, which their
     robots.txt allows. The search matches loosely ('Internal Audit' for 'intern'), so the title must say intern /
     co-op. postedTs = posted; each description read once (cached)."""
@@ -1084,7 +1094,9 @@ def fetch_eightfold_all(token: str, company: str, now=None, cache=None) -> list[
                 codes = [x.rsplit(",", 1)[-1].strip() for x in places if x.count(",") >= 2]
                 if not (("US" in codes) if codes else classify.is_us(places, None)):
                     continue
-                places = [x for x in places if not codes or x.rsplit(",", 1)[-1].strip() == "US"] or places
+                places = order_places([x for x in places if not codes or x.rsplit(",", 1)[-1].strip() == "US"] or places)
+                if keep_place and not any(keep_place(x) for x in places):
+                    continue
                 url = f"https://{host}{p.get('positionUrl') or '/careers/job/' + str(pid)}"
 
                 def read(pid=pid):
@@ -1106,7 +1118,7 @@ def fetch_eightfold_all(token: str, company: str, now=None, cache=None) -> list[
 ORACLE_ALL_PAGES = 40   # 25 a page; the keyword search is loose (TI: ~490 hits for "intern"), the title decides
 
 
-def fetch_oracle_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+def fetch_oracle_all(token: str, company: str, now=None, cache=None, keep_place=None) -> list[dict]:
     """Every US intern / co-op on an Oracle Cloud HCM site (Texas Instruments), any age: the site's keyword
     search, then the title must say intern / co-op and a place must be in the US. Each description read once."""
     host, site = token.split("|")
@@ -1132,7 +1144,9 @@ def fetch_oracle_all(token: str, company: str, now=None, cache=None) -> list[dic
                 ccs = [c for c in [r.get("PrimaryLocationCountry")] + [x.get("CountryCode") for x in sec] if c]
                 if not classify.is_us(locs, ccs or None):
                     continue
-                us_locs = [l for i, l in enumerate(locs) if i >= len(ccs) or ccs[i] == "US"] or locs
+                us_locs = order_places([l for i, l in enumerate(locs) if i >= len(ccs) or ccs[i] == "US"] or locs)
+                if keep_place and not any(keep_place(x) for x in us_locs):
+                    continue
                 url = f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{rid}"
                 detail = _oracle_detail(host, site, rid)
 
@@ -1190,9 +1204,84 @@ def fetch_jibe_all(token: str, company: str, now=None, cache=None) -> list[dict]
     return out
 
 
+def fetch_lever_all(token: str, company: str, now=None, cache=None) -> list[dict]:
+    """Every US intern / co-op / student role on a Lever board, any age (description comes with the list)."""
+    d = get_json(f"https://api.lever.co/v0/postings/{urllib.parse.quote(token)}?mode=json")
+    out = []
+    for j in d if isinstance(d, list) else []:
+        cat = j.get("categories") or {}
+        locs = [x for x in (cat.get("allLocations") or [cat.get("location")]) if x]
+        created = int(j["createdAt"] / 1000) if j.get("createdAt") else None
+        jd = " ".join([j.get("descriptionPlain") or "", j.get("additionalPlain") or ""] +
+                      [_strip_html(x.get("content") or "") for x in j.get("lists") or []])
+        r = _lab_row(j.get("text"), bool(re.search(r"intern|co-?op", cat.get("commitment") or "", re.I)), locs,
+                     [j["country"]] if j.get("country") else None, j.get("id"), j.get("hostedUrl"), company,
+                     cat.get("team") or cat.get("department"), created, created, jd)
+        if r:
+            out.append(r)
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
+def fetch_smartrecruiters_all(token: str, company: str, now=None, cache=None, keep_place=None) -> list[dict]:
+    """Every US intern / co-op on a SmartRecruiters company board, any age: its search for intern and co-op,
+    the title must say so; each description read once (cached)."""
+    budget, out, seen = [FULL_NEW_JDS], [], set()
+    for q in ("intern", "co-op"):
+        for page in range(10):
+            d = get_json(f"https://api.smartrecruiters.com/v1/companies/{urllib.parse.quote(token)}/postings"
+                         f"?limit=100&offset={page * 100}&q={urllib.parse.quote(q)}")
+            rows = d.get("content") or []
+            for j in rows:
+                title, pid = (j.get("name") or "").strip(), j.get("id")
+                if not title or pid in seen:
+                    continue
+                seen.add(pid)
+                if not classify.INTERN.search(title) or classify.FOREIGN_TITLE.search(title) or STAFF_TITLE.search(title):
+                    continue
+                loc = j.get("location") or {}
+                place = ", ".join(x for x in (loc.get("city"), loc.get("region")) if x) or ("Remote" if loc.get("remote") else "")
+                if not classify.is_us([place], [loc.get("country")] if loc.get("country") else None):
+                    continue
+                if keep_place and not keep_place(place):
+                    continue
+                url = f"https://jobs.smartrecruiters.com/{token}/{pid}"
+                detail = _sr_detail(token, pid)
+
+                def read(detail=detail):
+                    text, _, _ = detail()
+                    return text, None, None, True
+                c = cached_detail(cache, url, title, read, budget)
+                posted = iso(j.get("releasedDate"))
+                out.append({"id": str(pid), "title": title, "url": url, "company": company, "location": place,
+                            "category": ((j.get("department") or {}).get("label") or ""), "posted": posted,
+                            "updated": posted, "kind": classify.kind(title, []), "field": tech.title_field(title),
+                            "check": c["check"] if c else _pending_check(title)})
+            if len(rows) < 100 or (page + 1) * 100 >= (d.get("totalFound") or 0):
+                break
+    out.sort(key=lambda r: r["posted"] or 0, reverse=True)
+    return out
+
+
 FULL_FETCH = {"ashby": fetch_ashby_all, "greenhouse": fetch_greenhouse_all, "workday": fetch_workday_all,
               "apple": fetch_apple_all, "eightfold": fetch_eightfold_all, "oracle": fetch_oracle_all,
-              "jibe": fetch_jibe_all}
+              "jibe": fetch_jibe_all, "lever": fetch_lever_all, "smartrecruiters": fetch_smartrecruiters_all}
+PLACE_FILTERED = {"workday", "eightfold", "oracle", "smartrecruiters"}   # can skip a role's description by place
+
+# ---- Boston tab (2026-12-06): every company in Greater Boston / Massachusetts, its own board, MA roles only ----
+# key -> (kind, token, company, hours). Big companies already in FULL_BOARDS (Amazon, Microsoft, Analog Devices...)
+# are not repeated here: their Massachusetts roles come from their full lists.
+_BOSTON = json.load(open(os.path.join(os.path.dirname(__file__), "boston_companies.json")))
+BOSTON_BOARDS: dict[str, tuple] = {k: (v["kind"], v["token"], v["company"], v["hours"])
+                                   for k, v in _BOSTON["boards"].items() if v["kind"] in FULL_FETCH}
+BOSTON_LINKS: dict[str, dict] = _BOSTON["links"]   # Boston companies with no readable board: listed with a link
+
+
+def fetch_boston(kind: str, token: str, company: str, now=None, cache=None) -> list[dict]:
+    """A Boston company's US intern / co-op roles that have a Massachusetts place."""
+    kw = {"keep_place": classify.is_ma} if kind in PLACE_FILTERED else {}
+    rows = FULL_FETCH[kind](token, company, now=now, cache=cache, **kw)
+    return [r for r in rows if classify.is_ma(r.get("location") or "")]
 
 
 def _amazon_search_all(now) -> list[dict]:

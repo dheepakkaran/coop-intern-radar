@@ -2406,3 +2406,51 @@ def test_jibe_full_list_reads_inline_descriptions(monkeypatch):
     rows = ats.fetch_jibe_all("careers.amd.com", "AMD")
     assert [r["id"] for r in rows] == ["7"] and rows[0]["url"].endswith("/careers-home/jobs/7")
     assert rows[0]["posted"] == ats.iso("2026-11-01T00:00:00+00:00")
+
+
+@pytest.mark.parametrize("place,ma", [
+    ("Boston, MA", True), ("US-MA-Boston", True), ("Cambridge, Massachusetts, United States", True),
+    ("Waltham (In-Office)", True), ("Austin, TX · Boston, MA", True), ("Andover, MA", True),
+    ("Cambridge, UK", False), ("Cambridge, ON", False), ("Lexington, KY", False), ("Bedford, NH", False),
+    ("Somerville, NJ", False), ("Remote", False), ("Casablanca, MA, Morocco", False), ("Andover", False),
+])
+def test_is_ma(place, ma):
+    assert classify.is_ma(place) is ma
+
+
+def test_places_put_massachusetts_first():
+    assert ats.order_places(["London, UK", "Austin, TX", "Boston, MA"]) == ["Boston, MA", "Austin, TX", "London, UK"]
+
+
+def test_lever_full_list(monkeypatch):
+    posts = [{"id": "a", "text": "Software Engineering Co-op", "hostedUrl": "https://jobs.lever.co/x/a", "createdAt": 1796000000000,
+              "country": "US", "categories": {"commitment": "Co-op", "allLocations": ["Boston, MA"], "team": "Eng"},
+              "descriptionPlain": "Pursuing a Master's degree in Computer Science", "lists": []},
+             {"id": "b", "text": "Account Executive", "hostedUrl": "u", "categories": {"commitment": "Full-time"}, "lists": []}]
+    monkeypatch.setattr(ats, "get_json", lambda url, **k: posts)
+    rows = ats.fetch_lever_all("x", "X")
+    assert [r["id"] for r in rows] == ["a"] and rows[0]["kind"] == "co-op" and rows[0]["check"]["degree"] == "ms_only"
+
+
+def test_boston_keeps_only_massachusetts_roles(monkeypatch):
+    rows = [{"title": "SWE Intern", "location": "Boston, MA", "url": "1"}, {"title": "SWE Intern", "location": "Austin, TX", "url": "2"}]
+    seen = {}
+
+    def fake(token, company, now=None, cache=None, **kw):
+        seen.update(kw)
+        return rows
+    monkeypatch.setitem(ats.FULL_FETCH, "workday", fake)
+    assert [r["url"] for r in ats.fetch_boston("workday", "t", "X")] == ["1"]
+    assert seen.get("keep_place") is classify.is_ma        # big sites skip non-MA descriptions before reading
+
+
+def test_boston_file_lists_every_company(monkeypatch):
+    from radar import build
+    monkeypatch.setattr(ats, "BOSTON_BOARDS", {"hubspot": ("greenhouse", "hubspot", "HubSpot", 2),
+                                               "quiet": ("lever", "quiet", "Quiet Co", 2)})
+    state = {"amazon_all": {"at": 5, "jobs": [{"title": "a", "location": "North Reading, Massachusetts, USA", "url": "x"},
+                                              {"title": "b", "location": "Seattle, WA", "url": "y"}]},
+             "bos-hubspot_all": {"at": 6, "jobs": [{"title": "c", "location": "Cambridge, MA", "url": "z"}]}}
+    b = build.boston_file(state, 9)
+    assert {c["key"]: c["n"] for c in b["companies"]} == {"amazon": 1, "hubspot": 1, "quiet": 0}
+    assert sorted(j["co"] for j in b["jobs"]) == ["amazon", "hubspot"]

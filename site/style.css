@@ -312,3 +312,9 @@ select { height: 30px; padding: 0 8px; border: 1px solid var(--line); border-rad
   .qrow { grid-template-columns: 1fr; gap: 2px; }
   .r-sub > span:not(.tag) { max-width: 100%; }
 }
+
+/* Boston: many companies, so the strip wraps instead of scrolling */
+.picker.wrap { flex-wrap: wrap; row-gap: 4px; mask-image: none; overflow: visible; }
+.colist { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.colist b { color: var(--fg2); font-weight: 600; }
+.dim { color: var(--faint); font-weight: 400; }

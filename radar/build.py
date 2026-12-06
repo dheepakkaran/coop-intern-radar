@@ -595,6 +595,8 @@ def run(state_path: str, out_dir: str, fetch=sources.fetch_json, resolve=sources
         if state.get(f"{name}_all"):
             with open(os.path.join(out_dir, f"{name}.json"), "w") as f:
                 json.dump(state[f"{name}_all"], f, separators=(",", ":"))
+    with open(os.path.join(out_dir, "boston.json"), "w") as f:
+        json.dump(boston_file(state, now), f, separators=(",", ":"))
     with open(os.path.join(out_dir, "review-queue.json"), "w") as f:
         json.dump({"meta": {"generated": now, "version": review.QUEUE_VERSION, "count": len(queue),
                             "rules_version": eligibility.RULES_VERSION,
@@ -632,7 +634,34 @@ def full_fns() -> dict:
             return ats.FULL_FETCH[kind](token, company, now=now, cache=cache)
         fn.every, fn.cached = int(hours * 3600), True
         out[k] = fn
+    for k, (kind, token, company, hours) in ats.BOSTON_BOARDS.items():   # Boston tab: state["bos-<key>_all"]
+        def fn(now, cache=None, kind=kind, token=token, company=company):
+            return ats.fetch_boston(kind, token, company, now=now, cache=cache)
+        fn.every, fn.cached = int(hours * 3600), True
+        out[f"bos-{k}"] = fn
     return out
+
+
+def boston_file(state: dict, now: int) -> dict:
+    """The Boston tab: every Boston company (its own board, Massachusetts roles) plus the big companies' full lists
+    filtered to Massachusetts. companies lists each one, with 0 roles too, so the tab shows who was read."""
+    cos, jobs = [], []
+    names = {"amazon": "Amazon", "google": "Google", **{k: v[2] for k, v in ats.FULL_BOARDS.items()}}
+    for k, name in names.items():
+        src = state.get(f"{k}_all") or {}
+        ma = [j for j in src.get("jobs") or [] if classify.is_ma(j.get("location") or "")]
+        if ma:
+            cos.append({"key": k, "name": name, "at": src.get("at"), "n": len(ma), "big": True})
+            jobs += [{**j, "co": k} for j in ma]
+    for k, (kind, token, company, hours) in ats.BOSTON_BOARDS.items():
+        src = state.get(f"bos-{k}_all") or {}
+        rows = src.get("jobs") or []
+        cos.append({"key": k, "name": company, "at": src.get("at"), "n": len(rows), "kind": kind})
+        jobs += [{**j, "co": k} for j in rows]
+    links = [{"key": k, "name": v["company"], "url": v.get("url") or "", "why": v.get("why") or ""}
+             for k, v in ats.BOSTON_LINKS.items()]
+    return {"at": now, "companies": sorted(cos, key=lambda c: (-c["n"], c["name"].lower())), "jobs": jobs,
+            "links": sorted(links, key=lambda x: x["name"].lower())}
 
 
 def main() -> None:

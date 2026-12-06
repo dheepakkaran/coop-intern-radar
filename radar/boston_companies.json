@@ -1,0 +1,1709 @@
+{
+ "_about": "Boston tab companies (2026-12-06 research: 4 agents + hand checks). boards: read from their own job board, Massachusetts roles only. links: Boston companies whose job site has no public feed the radar may read; the tab lists them with a link.",
+ "boards": {
+  "1uphealth": {
+   "company": "1upHealth",
+   "kind": "ashby",
+   "token": "1uphealth",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "7ai": {
+   "company": "7AI",
+   "kind": "ashby",
+   "token": "sevenai",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "abacus-insights": {
+   "company": "Abacus Insights",
+   "kind": "greenhouse",
+   "token": "abacusinsights",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "acquia": {
+   "company": "Acquia",
+   "kind": "greenhouse",
+   "token": "acquia",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "acuitymd": {
+   "company": "AcuityMD",
+   "kind": "greenhouse",
+   "token": "acuitymd",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "agero": {
+   "company": "Agero",
+   "kind": "greenhouse",
+   "token": "agero",
+   "where": "HQ Medford MA",
+   "hours": 2
+  },
+  "allegro-microsystems": {
+   "company": "Allegro MicroSystems",
+   "kind": "workday",
+   "token": "allegromicro.wd5.myworkdayjobs.com|allegromicro|AllegroCareers",
+   "where": "Marlborough office (HQ NH)",
+   "hours": 6
+  },
+  "allspice": {
+   "company": "AllSpice",
+   "kind": "ashby",
+   "token": "allspice",
+   "where": "office Boston + SF",
+   "hours": 2
+  },
+  "amwell": {
+   "company": "Amwell",
+   "kind": "greenhouse",
+   "token": "amwell",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "anduril-industries": {
+   "company": "Anduril Industries",
+   "kind": "greenhouse",
+   "token": "andurilindustries",
+   "where": "Boston, Lexington, Quincy",
+   "hours": 2
+  },
+  "applied-materials": {
+   "company": "Applied Materials",
+   "kind": "workday",
+   "token": "amat.wd1.myworkdayjobs.com|amat|External",
+   "where": "Gloucester",
+   "hours": 6
+  },
+  "arbella-insurance": {
+   "company": "Arbella Insurance",
+   "kind": "workday",
+   "token": "arbella.wd5.myworkdayjobs.com|arbella|Arbella",
+   "where": "HQ Quincy",
+   "hours": 6
+  },
+  "arcadia": {
+   "company": "Arcadia",
+   "kind": "lever",
+   "token": "arcadia",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "axcelis-technologies": {
+   "company": "Axcelis Technologies",
+   "kind": "workday",
+   "token": "axcelis.wd1.myworkdayjobs.com|axcelis|axcelis",
+   "where": "HQ Beverly",
+   "hours": 6
+  },
+  "babel-street": {
+   "company": "Babel Street",
+   "kind": "greenhouse",
+   "token": "babelstreet",
+   "where": "office Boston (HQ Reston VA)",
+   "hours": 2
+  },
+  "beacon-biosignals": {
+   "company": "Beacon Biosignals",
+   "kind": "greenhouse",
+   "token": "beaconbiosignals",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "benchling": {
+   "company": "Benchling",
+   "kind": "ashby",
+   "token": "benchling",
+   "where": "office Boston",
+   "hours": 2
+  },
+  "bj-s-wholesale-club": {
+   "company": "BJ's Wholesale Club",
+   "kind": "workday",
+   "token": "bjswholesaleclub.wd1.myworkdayjobs.com|bjswholesaleclub|BJsCareers",
+   "where": "HQ Marlborough",
+   "hours": 6,
+   "unverified": true
+  },
+  "blitzy": {
+   "company": "Blitzy",
+   "kind": "ashby",
+   "token": "blitzy",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "boeing-aurora-flight-sciences": {
+   "company": "Boeing / Aurora Flight Sciences",
+   "kind": "workday",
+   "token": "boeing.wd1.myworkdayjobs.com|boeing|EXTERNAL_CAREERS",
+   "where": "Cambridge (Aurora)",
+   "hours": 6
+  },
+  "bose": {
+   "company": "Bose",
+   "kind": "workday",
+   "token": "boseallaboutme.wd503.myworkdayjobs.com|boseallaboutme|Bose_Careers",
+   "where": "HQ Framingham",
+   "hours": 6
+  },
+  "boston-dynamics": {
+   "company": "Boston Dynamics",
+   "kind": "workday",
+   "token": "bostondynamics.wd1.myworkdayjobs.com|bostondynamics|Boston_Dynamics",
+   "where": "HQ Waltham",
+   "hours": 6
+  },
+  "cambridge-mobile-telematics": {
+   "company": "Cambridge Mobile Telematics",
+   "kind": "greenhouse",
+   "token": "cambridgemobiletelematics",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "cargurus": {
+   "company": "CarGurus",
+   "kind": "greenhouse",
+   "token": "cargurus",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "cascala-health": {
+   "company": "Cascala Health",
+   "kind": "greenhouse",
+   "token": "cascalahealth",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "catalant": {
+   "company": "Catalant",
+   "kind": "ashby",
+   "token": "catalant",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "centaur-labs": {
+   "company": "Centaur Labs",
+   "kind": "ashby",
+   "token": "centaur",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "cerence": {
+   "company": "Cerence",
+   "kind": "workday",
+   "token": "cerence.wd5.myworkdayjobs.com|cerence|Cerence",
+   "where": "HQ Burlington",
+   "hours": 6
+  },
+  "citizens-bank": {
+   "company": "Citizens Bank",
+   "kind": "oracle",
+   "token": "hcgn.fa.us2.oraclecloud.com|CX_1",
+   "where": "offices Boston",
+   "hours": 6
+  },
+  "civic-roundtable": {
+   "company": "Civic Roundtable",
+   "kind": "ashby",
+   "token": "Civic Roundtable",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "cloudzero": {
+   "company": "CloudZero",
+   "kind": "ashby",
+   "token": "cloudzero",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "cmt": {
+   "company": "Cambridge Mobile Telematics (interns board)",
+   "kind": "greenhouse",
+   "token": "cmt",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "codametrix": {
+   "company": "CodaMetrix",
+   "kind": "ashby",
+   "token": "codametrix",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "code-metal": {
+   "company": "Code Metal",
+   "kind": "ashby",
+   "token": "code-metal",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "cognex": {
+   "company": "Cognex",
+   "kind": "workday",
+   "token": "cognex.wd1.myworkdayjobs.com|cognex|External_Career_Site",
+   "where": "HQ Natick",
+   "hours": 6
+  },
+  "cohere-health": {
+   "company": "Cohere Health",
+   "kind": "greenhouse",
+   "token": "coherehealth",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "commonwealth-fusion-systems": {
+   "company": "Commonwealth Fusion Systems",
+   "kind": "lever",
+   "token": "cfsenergy",
+   "where": "HQ Devens",
+   "hours": 2
+  },
+  "constant-contact": {
+   "company": "Constant Contact",
+   "kind": "greenhouse",
+   "token": "constantcontact",
+   "where": "HQ Waltham",
+   "hours": 2
+  },
+  "converse": {
+   "company": "Converse (Nike)",
+   "kind": "workday",
+   "token": "nike.wd1.myworkdayjobs.com|nike|nke",
+   "where": "Converse HQ Boston",
+   "hours": 6
+  },
+  "datadog": {
+   "company": "Datadog",
+   "kind": "greenhouse",
+   "token": "datadog",
+   "where": "office Boston",
+   "hours": 2
+  },
+  "devoted-health": {
+   "company": "Devoted Health",
+   "kind": "workday",
+   "token": "devoted.wd1.myworkdayjobs.com|devoted|Devoted",
+   "where": "HQ Waltham",
+   "hours": 6
+  },
+  "draper": {
+   "company": "Draper",
+   "kind": "workday",
+   "token": "draper.wd5.myworkdayjobs.com|draper|Draper_Careers",
+   "where": "HQ Cambridge",
+   "hours": 6
+  },
+  "duckbill": {
+   "company": "Duckbill",
+   "kind": "ashby",
+   "token": "duckbill",
+   "where": "HQ Boston (per Failory)",
+   "hours": 2
+  },
+  "electric-hydrogen": {
+   "company": "Electric Hydrogen",
+   "kind": "greenhouse",
+   "token": "eh2",
+   "where": "Devens",
+   "hours": 2
+  },
+  "eleos-health": {
+   "company": "Eleos Health",
+   "kind": "greenhouse",
+   "token": "eleoshealth",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "entegris": {
+   "company": "Entegris",
+   "kind": "workday",
+   "token": "entegris.wd1.myworkdayjobs.com|entegris|EntegrisCareers",
+   "where": "Billerica, Bedford",
+   "hours": 6
+  },
+  "everbridge": {
+   "company": "Everbridge",
+   "kind": "lever",
+   "token": "everbridge",
+   "where": "HQ Burlington",
+   "hours": 2
+  },
+  "everquote": {
+   "company": "EverQuote",
+   "kind": "greenhouse",
+   "token": "everquote",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "eyebot": {
+   "company": "Eyebot",
+   "kind": "ashby",
+   "token": "eyebot",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "ezcater": {
+   "company": "ezCater",
+   "kind": "greenhouse",
+   "token": "ezcaterinc",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "factorial-energy": {
+   "company": "Factorial Energy",
+   "kind": "greenhouse",
+   "token": "factorialenergy",
+   "where": "HQ Woburn",
+   "hours": 2
+  },
+  "fidelity-investments": {
+   "company": "Fidelity Investments",
+   "kind": "workday",
+   "token": "fmr.wd1.myworkdayjobs.com|fmr|FidelityCareers",
+   "where": "HQ Boston",
+   "hours": 6
+  },
+  "flywire": {
+   "company": "Flywire",
+   "kind": "workday",
+   "token": "flywire.wd108.myworkdayjobs.com|flywire|flywirecareers",
+   "where": "HQ Boston",
+   "hours": 6
+  },
+  "form-energy": {
+   "company": "Form Energy",
+   "kind": "ashby",
+   "token": "formenergy",
+   "where": "HQ Somerville",
+   "hours": 2
+  },
+  "form-health": {
+   "company": "Form Health",
+   "kind": "greenhouse",
+   "token": "formhealth",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "formation-bio": {
+   "company": "Formation Bio",
+   "kind": "ashby",
+   "token": "formationbio",
+   "where": "office Boston (HQ NY)",
+   "hours": 2
+  },
+  "formlabs": {
+   "company": "Formlabs",
+   "kind": "greenhouse",
+   "token": "formlabs",
+   "where": "HQ Somerville",
+   "hours": 2
+  },
+  "found-energy": {
+   "company": "Found Energy",
+   "kind": "greenhouse",
+   "token": "foundenergy",
+   "where": "Boston/Cambridge",
+   "hours": 2
+  },
+  "franklin-templeton": {
+   "company": "Franklin Templeton (Putnam)",
+   "kind": "workday",
+   "token": "franklintempleton.wd5.myworkdayjobs.com|franklintempleton|Primary-External-1",
+   "where": "office Boston",
+   "hours": 6
+  },
+  "ge-aerospace": {
+   "company": "GE Aerospace",
+   "kind": "workday",
+   "token": "geaerospace.wd5.myworkdayjobs.com|geaerospace|GE_ExternalSite",
+   "where": "Lynn",
+   "hours": 6
+  },
+  "ge-vernova": {
+   "company": "GE Vernova",
+   "kind": "workday",
+   "token": "gevernova.wd5.myworkdayjobs.com|gevernova|Vernova_ExternalSite",
+   "where": "HQ Cambridge",
+   "hours": 6
+  },
+  "gecko-robotics": {
+   "company": "Gecko Robotics",
+   "kind": "ashby",
+   "token": "gecko-robotics",
+   "where": "office Boston (HQ Pittsburgh)",
+   "hours": 2
+  },
+  "globalization-partners": {
+   "company": "Globalization Partners (G-P)",
+   "kind": "greenhouse",
+   "token": "globalizationpartners",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "gradient-ai": {
+   "company": "Gradient AI",
+   "kind": "greenhouse",
+   "token": "gradientai",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "hasbro": {
+   "company": "Hasbro",
+   "kind": "greenhouse",
+   "token": "hasbro",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "hometap": {
+   "company": "Hometap",
+   "kind": "greenhouse",
+   "token": "hometap",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "hopper": {
+   "company": "Hopper",
+   "kind": "ashby",
+   "token": "hopper",
+   "where": "office Boston (HQ Montreal)",
+   "hours": 2
+  },
+  "hubspot": {
+   "company": "HubSpot",
+   "kind": "greenhouse",
+   "token": "hubspotjobs",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "iterative-health": {
+   "company": "Iterative Health",
+   "kind": "greenhouse",
+   "token": "iterativehealth",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "john-hancock": {
+   "company": "John Hancock (Manulife)",
+   "kind": "workday",
+   "token": "manulife.wd3.myworkdayjobs.com|manulife|MFCJH_Jobs",
+   "where": "US HQ Boston",
+   "hours": 6,
+   "unverified": true
+  },
+  "jpmorgan-chase": {
+   "company": "JPMorgan Chase",
+   "kind": "oracle",
+   "token": "jpmc.fa.oraclecloud.com|CX_1001",
+   "where": "office Boston",
+   "hours": 6
+  },
+  "kayak": {
+   "company": "KAYAK",
+   "kind": "ashby",
+   "token": "kayak",
+   "where": "office Concord / Cambridge",
+   "hours": 2
+  },
+  "klaviyo": {
+   "company": "Klaviyo",
+   "kind": "greenhouse",
+   "token": "klaviyo",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "later": {
+   "company": "Later",
+   "kind": "greenhouse",
+   "token": "later",
+   "where": "office Boston (HQ Vancouver)",
+   "hours": 2
+  },
+  "layer-health": {
+   "company": "Layer Health",
+   "kind": "greenhouse",
+   "token": "layerhealth",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "liberate": {
+   "company": "Liberate",
+   "kind": "greenhouse",
+   "token": "liberate",
+   "where": "office Boston + SF",
+   "hours": 2
+  },
+  "lightmatter": {
+   "company": "Lightmatter",
+   "kind": "greenhouse",
+   "token": "lightmatter",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "lila-sciences": {
+   "company": "Lila Sciences",
+   "kind": "greenhouse",
+   "token": "lilasciences",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "linksquares": {
+   "company": "LinkSquares",
+   "kind": "greenhouse",
+   "token": "linksquaresinc",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "liquid-ai": {
+   "company": "Liquid AI",
+   "kind": "ashby",
+   "token": "liquid-ai",
+   "where": "HQ Cambridge/Boston + SF",
+   "hours": 2
+  },
+  "lockheed-martin": {
+   "company": "Lockheed Martin",
+   "kind": "eightfold",
+   "token": "lockheedmartin.eightfold.ai|lockheedmartin.com",
+   "where": "Chelmsford",
+   "hours": 6
+  },
+  "locus-robotics": {
+   "company": "Locus Robotics",
+   "kind": "greenhouse",
+   "token": "locusrobotics",
+   "where": "HQ Wilmington",
+   "hours": 2
+  },
+  "logrocket": {
+   "company": "LogRocket",
+   "kind": "lever",
+   "token": "logrocket",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "lovepop": {
+   "company": "Lovepop",
+   "kind": "lever",
+   "token": "lovepop",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "lumafield": {
+   "company": "Lumafield",
+   "kind": "lever",
+   "token": "lumafield",
+   "where": "office Cambridge/Boston + SF",
+   "hours": 2
+  },
+  "mabl": {
+   "company": "mabl",
+   "kind": "greenhouse",
+   "token": "mabl",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "markforged": {
+   "company": "Markforged",
+   "kind": "greenhouse",
+   "token": "markforged",
+   "where": "Waltham",
+   "hours": 2
+  },
+  "maven-agi": {
+   "company": "Maven AGI",
+   "kind": "ashby",
+   "token": "maven-agi",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "memfault": {
+   "company": "Memfault",
+   "kind": "ashby",
+   "token": "memfault",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "mendix": {
+   "company": "Mendix",
+   "kind": "lever",
+   "token": "mendix",
+   "where": "US HQ Boston (Siemens)",
+   "hours": 2
+  },
+  "mitre": {
+   "company": "MITRE",
+   "kind": "workday",
+   "token": "mitre.wd5.myworkdayjobs.com|mitre|MITRE",
+   "where": "Bedford",
+   "hours": 6
+  },
+  "mks-instruments": {
+   "company": "MKS Instruments",
+   "kind": "workday",
+   "token": "mksinst.wd1.myworkdayjobs.com|mksinst|MKSCareersUniversity",
+   "where": "HQ Andover",
+   "hours": 6
+  },
+  "modulate": {
+   "company": "Modulate",
+   "kind": "lever",
+   "token": "modulate",
+   "where": "HQ Somerville",
+   "hours": 2
+  },
+  "morgan-stanley": {
+   "company": "Morgan Stanley (Eaton Vance)",
+   "kind": "eightfold",
+   "token": "morganstanley.eightfold.ai|morganstanley.com",
+   "where": "office Boston",
+   "hours": 6
+  },
+  "motional": {
+   "company": "Motional",
+   "kind": "greenhouse",
+   "token": "motional",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "mytra": {
+   "company": "Mytra",
+   "kind": "ashby",
+   "token": "mytra",
+   "where": "HQ Brighton",
+   "hours": 2
+  },
+  "nasuni": {
+   "company": "Nasuni",
+   "kind": "greenhouse",
+   "token": "nasuni",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "nexamp": {
+   "company": "Nexamp",
+   "kind": "greenhouse",
+   "token": "nexamp",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "onapsis": {
+   "company": "Onapsis",
+   "kind": "greenhouse",
+   "token": "onapsis",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "oracle": {
+   "company": "Oracle",
+   "kind": "oracle",
+   "token": "eeho.fa.us2.oraclecloud.com|CX_45001",
+   "where": "office Burlington",
+   "hours": 6
+  },
+  "overjet": {
+   "company": "Overjet",
+   "kind": "ashby",
+   "token": "overjet",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "paperless-parts": {
+   "company": "Paperless Parts",
+   "kind": "greenhouse",
+   "token": "paperlessparts",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "pathai": {
+   "company": "PathAI",
+   "kind": "greenhouse",
+   "token": "pathai",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "pegasystems": {
+   "company": "Pegasystems",
+   "kind": "workday",
+   "token": "pega.wd3.myworkdayjobs.com|pega|Pega",
+   "where": "HQ Cambridge",
+   "hours": 6,
+   "unverified": true
+  },
+  "phasev": {
+   "company": "PhaseV",
+   "kind": "greenhouse",
+   "token": "phasev",
+   "where": "HQ Cambridge (R&D Tel Aviv)",
+   "hours": 2
+  },
+  "philips": {
+   "company": "Philips",
+   "kind": "workday",
+   "token": "philips.wd3.myworkdayjobs.com|philips|jobs-and-careers",
+   "where": "NA HQ Cambridge",
+   "hours": 6,
+   "unverified": true
+  },
+  "philo": {
+   "company": "Philo",
+   "kind": "ashby",
+   "token": "philo",
+   "where": "office Cambridge (HQ SF)",
+   "hours": 2
+  },
+  "piaggio-fast-forward": {
+   "company": "Piaggio Fast Forward",
+   "kind": "greenhouse",
+   "token": "piaggiofastforward",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "pickle-robot": {
+   "company": "Pickle Robot",
+   "kind": "lever",
+   "token": "picklerobot",
+   "where": "HQ Charlestown",
+   "hours": 2
+  },
+  "pison": {
+   "company": "Pison",
+   "kind": "lever",
+   "token": "pison",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "pixability": {
+   "company": "Pixability",
+   "kind": "greenhouse",
+   "token": "pixability",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "proof": {
+   "company": "Proof",
+   "kind": "lever",
+   "token": "proof",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "ptc": {
+   "company": "PTC",
+   "kind": "workday",
+   "token": "ptc.wd1.myworkdayjobs.com|ptc|PTC",
+   "where": "HQ Boston",
+   "hours": 6
+  },
+  "quera-computing": {
+   "company": "QuEra Computing",
+   "kind": "greenhouse",
+   "token": "queracomputinginc",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "rai-institute": {
+   "company": "RAI Institute",
+   "kind": "lever",
+   "token": "rai",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "re-build-manufacturing": {
+   "company": "Re:Build Manufacturing",
+   "kind": "greenhouse",
+   "token": "rebuildmanufacturing",
+   "where": "HQ Framingham",
+   "hours": 2
+  },
+  "recorded-future": {
+   "company": "Recorded Future",
+   "kind": "greenhouse",
+   "token": "recordedfuture",
+   "where": "HQ Somerville/Boston",
+   "hours": 2
+  },
+  "red-hat": {
+   "company": "Red Hat",
+   "kind": "workday",
+   "token": "redhat.wd5.myworkdayjobs.com|redhat|jobs",
+   "where": "office Boston",
+   "hours": 6
+  },
+  "rocket-software": {
+   "company": "Rocket Software",
+   "kind": "workday",
+   "token": "rocket.wd5.myworkdayjobs.com|rocket|rocket_careers",
+   "where": "HQ Waltham",
+   "hours": 6
+  },
+  "rockwell-automation": {
+   "company": "Rockwell Automation",
+   "kind": "workday",
+   "token": "rockwellautomation.wd1.myworkdayjobs.com|rockwellautomation|External_Rockwell_Automation",
+   "where": "Chelmsford",
+   "hours": 6
+  },
+  "rtx": {
+   "company": "RTX (Raytheon, Collins, BBN)",
+   "kind": "workday",
+   "token": "globalhr.wd5.myworkdayjobs.com|globalhr|REC_RTX_Ext_Gateway",
+   "where": "Andover, Tewksbury, Marlborough, Cambridge",
+   "hours": 6
+  },
+  "rue-gilt-groupe": {
+   "company": "Rue Gilt Groupe",
+   "kind": "greenhouse",
+   "token": "ruelala",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "salesloft": {
+   "company": "Salesloft (Drift)",
+   "kind": "greenhouse",
+   "token": "salesloft",
+   "where": "office Boston",
+   "hours": 2
+  },
+  "salsify": {
+   "company": "Salsify",
+   "kind": "greenhouse",
+   "token": "salsify",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "santander-us": {
+   "company": "Santander US",
+   "kind": "workday",
+   "token": "santander.wd3.myworkdayjobs.com|santander|SantanderCareers",
+   "where": "US HQ Boston",
+   "hours": 6
+  },
+  "sensata-technologies": {
+   "company": "Sensata Technologies",
+   "kind": "workday",
+   "token": "sensata.wd1.myworkdayjobs.com|sensata|Sensata-Careers",
+   "where": "HQ Attleboro",
+   "hours": 6
+  },
+  "ses-ai": {
+   "company": "SES AI",
+   "kind": "greenhouse",
+   "token": "sesai",
+   "where": "HQ Woburn",
+   "hours": 2
+  },
+  "seurat-technologies": {
+   "company": "Seurat Technologies",
+   "kind": "greenhouse",
+   "token": "seurat",
+   "where": "HQ Wilmington",
+   "hours": 2
+  },
+  "sharkninja": {
+   "company": "SharkNinja",
+   "kind": "greenhouse",
+   "token": "sharkninjaoperatingllc",
+   "where": "HQ Needham",
+   "hours": 2
+  },
+  "simplisafe": {
+   "company": "SimpliSafe",
+   "kind": "greenhouse",
+   "token": "simplisafe",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "simspace": {
+   "company": "SimSpace",
+   "kind": "ashby",
+   "token": "simspace-corporation",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "smartbear": {
+   "company": "SmartBear",
+   "kind": "greenhouse",
+   "token": "smartbear",
+   "where": "HQ Somerville",
+   "hours": 2
+  },
+  "snyk": {
+   "company": "Snyk",
+   "kind": "ashby",
+   "token": "snyk",
+   "where": "office Boston",
+   "hours": 2
+  },
+  "sonos": {
+   "company": "Sonos",
+   "kind": "workday",
+   "token": "sonos.wd1.myworkdayjobs.com|sonos|Sonos",
+   "where": "office Boston",
+   "hours": 6
+  },
+  "staples": {
+   "company": "Staples",
+   "kind": "oracle",
+   "token": "fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com|StaplesInc",
+   "where": "HQ Framingham",
+   "hours": 6
+  },
+  "starburst": {
+   "company": "Starburst",
+   "kind": "greenhouse",
+   "token": "starburst",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "state-street": {
+   "company": "State Street",
+   "kind": "workday",
+   "token": "statestreet.wd1.myworkdayjobs.com|statestreet|Global",
+   "where": "HQ Boston",
+   "hours": 6
+  },
+  "suno": {
+   "company": "Suno",
+   "kind": "ashby",
+   "token": "suno",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "synthpop": {
+   "company": "Synthpop",
+   "kind": "ashby",
+   "token": "synthpop",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "systems-technology-research": {
+   "company": "Systems & Technology Research",
+   "kind": "greenhouse",
+   "token": "systemstechnologyresearch",
+   "where": "HQ Woburn",
+   "hours": 2
+  },
+  "tamr": {
+   "company": "Tamr",
+   "kind": "ashby",
+   "token": "tamr",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "tjx": {
+   "company": "TJX",
+   "kind": "workday",
+   "token": "tjx.wd1.myworkdayjobs.com|tjx|TJX_EXTERNAL",
+   "where": "HQ Framingham",
+   "hours": 6
+  },
+  "toast": {
+   "company": "Toast",
+   "kind": "greenhouse",
+   "token": "toast",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "tomorrow-io": {
+   "company": "Tomorrow.io",
+   "kind": "greenhouse",
+   "token": "tomorrow",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "toyota-research-institute": {
+   "company": "Toyota Research Institute",
+   "kind": "lever",
+   "token": "tri",
+   "where": "Cambridge",
+   "hours": 2
+  },
+  "tripadvisor": {
+   "company": "Tripadvisor",
+   "kind": "greenhouse",
+   "token": "tripadvisor",
+   "where": "HQ Needham",
+   "hours": 2
+  },
+  "tulip-interfaces": {
+   "company": "Tulip Interfaces",
+   "kind": "greenhouse",
+   "token": "tulip",
+   "where": "HQ Somerville",
+   "hours": 2
+  },
+  "tutor-intelligence": {
+   "company": "Tutor Intelligence",
+   "kind": "lever",
+   "token": "tutorintelligence",
+   "where": "HQ Watertown",
+   "hours": 2
+  },
+  "ukg": {
+   "company": "UKG",
+   "kind": "eightfold",
+   "token": "apply.ukg.com|ukg.com",
+   "where": "HQ Lowell",
+   "hours": 6
+  },
+  "veracode": {
+   "company": "Veracode",
+   "kind": "greenhouse",
+   "token": "veracode",
+   "where": "HQ Burlington MA",
+   "hours": 2
+  },
+  "vestmark": {
+   "company": "Vestmark",
+   "kind": "greenhouse",
+   "token": "vestmark",
+   "where": "HQ Wakefield MA",
+   "hours": 2
+  },
+  "via-separations": {
+   "company": "Via Separations",
+   "kind": "lever",
+   "token": "viaseparations",
+   "where": "HQ Watertown",
+   "hours": 2
+  },
+  "vitvio": {
+   "company": "VitVio",
+   "kind": "ashby",
+   "token": "vitvio",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "wasabi-technologies": {
+   "company": "Wasabi Technologies",
+   "kind": "greenhouse",
+   "token": "wasabi",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "wellington-management": {
+   "company": "Wellington Management",
+   "kind": "workday",
+   "token": "wellington.wd5.myworkdayjobs.com|wellington|External",
+   "where": "HQ Boston",
+   "hours": 6
+  },
+  "whoop": {
+   "company": "WHOOP",
+   "kind": "ashby",
+   "token": "whoop",
+   "where": "HQ Boston",
+   "hours": 2
+  },
+  "wistia": {
+   "company": "Wistia",
+   "kind": "ashby",
+   "token": "wistia",
+   "where": "HQ Cambridge",
+   "hours": 2
+  },
+  "zipcar": {
+   "company": "Zipcar",
+   "kind": "workday",
+   "token": "avisbudget.wd1.myworkdayjobs.com|avisbudget|Zipcar_Careers",
+   "where": "HQ Boston",
+   "hours": 6
+  },
+  "zoominfo": {
+   "company": "ZoomInfo",
+   "kind": "greenhouse",
+   "token": "zoominfo",
+   "where": "office Waltham",
+   "hours": 2
+  }
+ },
+ "links": {
+  "24m-technologies": {
+   "company": "24M Technologies",
+   "url": "https://24-m.com/careers/",
+   "why": "job platform not found"
+  },
+  "6k": {
+   "company": "6K",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "aerodyne-research": {
+   "company": "Aerodyne Research",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "akamai": {
+   "company": "Akamai",
+   "url": "https://www.akamai.com/careers",
+   "why": "job site blocks readers (403)"
+  },
+  "akili": {
+   "company": "Akili",
+   "url": "https://www.akiliinteractive.com/",
+   "why": "acquired by Virtual Therapeutics 2024; no board found"
+  },
+  "alsym-energy": {
+   "company": "Alsym Energy",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "analog-photonics": {
+   "company": "Analog Photonics",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "aptima": {
+   "company": "Aptima",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "ascend-elements": {
+   "company": "Ascend Elements",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "bae-systems": {
+   "company": "BAE Systems",
+   "url": "https://jobs.baesystems.com/global/en",
+   "why": "Phenom site"
+  },
+  "bain-company": {
+   "company": "Bain & Company",
+   "url": "https://www.bain.com/careers/find-a-role/",
+   "why": "own site"
+  },
+  "bcg": {
+   "company": "BCG",
+   "url": "https://careers.bcg.com/global/en/search-results?keywords=intern",
+   "why": "Phenom site"
+  },
+  "berkshire-grey": {
+   "company": "Berkshire Grey",
+   "url": "https://berkshiregrey.bamboohr.com/careers",
+   "why": "BambooHR"
+  },
+  "bitsight": {
+   "company": "Bitsight",
+   "url": "https://www.bitsight.com/careers",
+   "why": "JS-rendered; ATS not identified"
+  },
+  "black-kite": {
+   "company": "Black Kite",
+   "url": "https://ats.rippling.com/black-kite/jobs",
+   "why": "Rippling; JSON https://ats.rippling.com/api/v2/board/black-kite/jobs works (robots only bl"
+  },
+  "blue-cross-blue-shield-of-ma": {
+   "company": "Blue Cross Blue Shield of MA",
+   "url": "https://careers.bluecrossma.org/us/en/search-results?keywords=intern",
+   "why": "Phenom site"
+  },
+  "blueconic": {
+   "company": "BlueConic",
+   "url": "https://www.blueconic.com/careers",
+   "why": "ATS not identified"
+  },
+  "boston-engineering": {
+   "company": "Boston Engineering",
+   "url": "https://www.boston-engineering.com/careers/",
+   "why": "SmartRecruiters (API robots: LinkedIn only)"
+  },
+  "boston-metal": {
+   "company": "Boston Metal",
+   "url": "https://apply.workable.com/boston-metal/",
+   "why": "Workable"
+  },
+  "boston-micro-fabrication": {
+   "company": "Boston Micro Fabrication",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "botkeeper": {
+   "company": "Botkeeper",
+   "url": "https://botkeeper.applytojob.com",
+   "why": "JazzHR; HTML only, no public JSON"
+  },
+  "brightcove": {
+   "company": "Brightcove",
+   "url": "https://www.brightcove.com/en/company/careers/",
+   "why": "now Bending Spoons; ATS not identified"
+  },
+  "buoy-health": {
+   "company": "Buoy Health",
+   "url": "https://buoyhealth.bamboohr.com/careers",
+   "why": "BambooHR JSON /careers/list returns 0 jobs"
+  },
+  "busek": {
+   "company": "Busek",
+   "url": "https://busek.applytojob.com/apply",
+   "why": "JazzHR"
+  },
+  "charles-river-analytics": {
+   "company": "Charles River Analytics",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "chewy": {
+   "company": "Chewy",
+   "url": "https://careers.chewy.com/us/en/search-results?keywords=intern",
+   "why": "Phenom site"
+  },
+  "cogito": {
+   "company": "Cogito",
+   "url": "https://cogitocorp.com/careers/",
+   "why": "ATS not identified"
+  },
+  "cogo-labs": {
+   "company": "Cogo Labs",
+   "url": "https://www.cogolabs.com/careers",
+   "why": "no current openings anywhere (Built In / Wellfound)"
+  },
+  "common-sense-machines": {
+   "company": "Common Sense Machines",
+   "url": "https://www.csm.ai/careers",
+   "why": "ATS not identified"
+  },
+  "corvus-insurance": {
+   "company": "Corvus Insurance",
+   "url": "https://www.corvusinsurance.com/careers",
+   "why": "owned by Travelers; ATS not identified"
+  },
+  "cybereason": {
+   "company": "Cybereason",
+   "url": "https://www.cybereason.com/company/careers",
+   "why": "now merged with Trustwave; careers link to Dayforce portal jobs.dayforcehcm.com/.../twh/SI"
+  },
+  "cynet": {
+   "company": "Cynet",
+   "url": "https://www.cynet.com/careers/",
+   "why": "ATS not identified"
+  },
+  "datarobot": {
+   "company": "DataRobot",
+   "url": "https://www.datarobot.com/careers/open-positions/",
+   "why": "custom jobs pages (/job/<id>); ATS not identified"
+  },
+  "dell": {
+   "company": "Dell (Hopkinton)",
+   "url": "https://jobs.dell.com/en/search-jobs/intern/375/1",
+   "why": "Radancy site"
+  },
+  "draftkings": {
+   "company": "DraftKings",
+   "url": "https://careers.draftkings.com/jobs",
+   "why": "own candidate portal"
+  },
+  "dunkin": {
+   "company": "Dunkin' (Inspire Brands)",
+   "url": "https://careers.inspirebrands.com/",
+   "why": "chatbot apply, no API"
+  },
+  "dynatrace": {
+   "company": "Dynatrace",
+   "url": "https://www.dynatrace.com/careers/jobs",
+   "why": "SmartRecruiters: its API robots.txt allows only LinkedIn"
+  },
+  "elucid": {
+   "company": "Elucid",
+   "url": "https://elucid.applytojob.com",
+   "why": "JazzHR; HTML only"
+  },
+  "embark-veterinary": {
+   "company": "Embark Veterinary",
+   "url": "https://embarkvet.com/careers/",
+   "why": "ATS not identified"
+  },
+  "eversource": {
+   "company": "Eversource",
+   "url": "https://jobs.eversource.com/",
+   "why": "Radancy site"
+  },
+  "evolv-technology": {
+   "company": "Evolv Technology",
+   "url": "https://apply.workable.com/evolv-technology/",
+   "why": "Workable API https://apply.workable.com/api/v1/widget/accounts/evolv-technology ; 25 jobs,"
+  },
+  "firefly-health": {
+   "company": "Firefly Health",
+   "url": "https://apply.workable.com/firefly-health/",
+   "why": "Workable API live, 0 jobs"
+  },
+  "flexcompute": {
+   "company": "Flexcompute",
+   "url": "https://apply.workable.com/flexcompute/",
+   "why": "Workable API; 28 jobs, 16 MA; simulation software"
+  },
+  "general-dynamics-mission-systems": {
+   "company": "General Dynamics Mission Systems",
+   "url": "https://gdmissionsystems.com/careers",
+   "why": "iCIMS; clearance roles"
+  },
+  "gradiant": {
+   "company": "Gradiant",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "hanover-insurance": {
+   "company": "Hanover Insurance",
+   "url": "https://www.hanover.com/careers",
+   "why": "Dayforce"
+  },
+  "humatics": {
+   "company": "Humatics",
+   "url": "https://humatics.com/careers/",
+   "why": "ATS not identified"
+  },
+  "hycu": {
+   "company": "HYCU",
+   "url": "https://hycu.bamboohr.com/careers",
+   "why": "BambooHR; JSON https://hycu.bamboohr.com/careers/list (robots allows); 10 jobs"
+  },
+  "hydrow": {
+   "company": "Hydrow",
+   "url": "https://hydrow.com/careers",
+   "why": "ATS not identified"
+  },
+  "ibm": {
+   "company": "IBM (Cambridge)",
+   "url": "https://www.ibm.com/careers/search?q=intern",
+   "why": "own search, no public JSON"
+  },
+  "imprivata": {
+   "company": "Imprivata",
+   "url": "https://www.imprivata.com/careers",
+   "why": "ATS not identified"
+  },
+  "indico-data": {
+   "company": "Indico Data",
+   "url": "https://indico.io/careers",
+   "why": "ATS not identified"
+  },
+  "inkbit": {
+   "company": "Inkbit",
+   "url": "https://apply.workable.com/inkbit/",
+   "why": "Workable"
+  },
+  "ipg-photonics": {
+   "company": "IPG Photonics",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "irobot": {
+   "company": "iRobot",
+   "url": "https://careers.irobot.com/",
+   "why": "Radancy site, no public JSON"
+  },
+  "jebbit": {
+   "company": "Jebbit",
+   "url": "https://www.jebbit.com/careers",
+   "why": "ATS not identified"
+  },
+  "kensho": {
+   "company": "Kensho (S&P Global)",
+   "url": "https://kensho.com/careers",
+   "why": "S&P Global uses Workday; Kensho board not confirmed; posted Product Design Intern Summer 2"
+  },
+  "kopin": {
+   "company": "Kopin",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "kyruus-health": {
+   "company": "Kyruus Health",
+   "url": "https://kyruushealth.com/careers/",
+   "why": "page links jobs.lever.co/kyruushealth but Lever API did not return a list"
+  },
+  "l3harris": {
+   "company": "L3Harris",
+   "url": "https://careers.l3harris.com/en",
+   "why": "SuccessFactors"
+  },
+  "laudio": {
+   "company": "Laudio",
+   "url": "https://www.laudio.com/careers",
+   "why": "ATS not identified"
+  },
+  "legit-security": {
+   "company": "Legit Security",
+   "url": "https://www.comeet.com/jobs/legitsecurity",
+   "why": "Comeet; JSON API needs a company token, not checked"
+  },
+  "liberty-mutual": {
+   "company": "Liberty Mutual",
+   "url": "https://jobs.libertymutualgroup.com/",
+   "why": "iCIMS, no public JSON"
+  },
+  "lightelligence": {
+   "company": "Lightelligence",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "macom": {
+   "company": "MACOM",
+   "url": "https://macomtech.csod.com/ux/ats/careersite/4/home?c=macomtech",
+   "why": "Cornerstone; some ITAR roles"
+  },
+  "massmutual": {
+   "company": "MassMutual",
+   "url": "https://careers.massmutual.com/search-jobs",
+   "why": "Radancy site"
+  },
+  "mathworks": {
+   "company": "MathWorks",
+   "url": "https://www.mathworks.com/company/jobs/opportunities/",
+   "why": "own job site, no public JSON"
+  },
+  "mentor-collective": {
+   "company": "Mentor Collective",
+   "url": "https://www.mentorcollective.org/careers",
+   "why": "ATS not identified"
+  },
+  "mercury-systems": {
+   "company": "Mercury Systems",
+   "url": "https://myjobs.adp.com/mercurysystemscareers/cx",
+   "why": "ADP"
+  },
+  "method-ai": {
+   "company": "Method AI",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "mfs-investment-management": {
+   "company": "MFS Investment Management",
+   "url": "https://www.mfs.com/en-us/what-we-do/careers.html",
+   "why": "job platform not found"
+  },
+  "mimecast": {
+   "company": "Mimecast",
+   "url": "https://careers.mimecast.com/",
+   "why": "ATS not identified"
+  },
+  "mit-lincoln-laboratory": {
+   "company": "MIT Lincoln Laboratory",
+   "url": "https://careers.ll.mit.edu/search/?q=intern",
+   "why": "SuccessFactors; most roles need US citizenship"
+  },
+  "mitsubishi-electric-research-labs": {
+   "company": "Mitsubishi Electric Research Labs (MERL)",
+   "url": "https://www.merl.com/internship/openings",
+   "why": "own internship list (MS/PhD research)"
+  },
+  "nano-c": {
+   "company": "Nano-C",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "national-grid": {
+   "company": "National Grid",
+   "url": "https://jobs-ats.nationalgrid.com/",
+   "why": "SuccessFactors; intern posts say no CPT/OPT"
+  },
+  "neurable": {
+   "company": "Neurable",
+   "url": "https://neurable.applytojob.com",
+   "why": "JazzHR; HTML only"
+  },
+  "new-balance": {
+   "company": "New Balance",
+   "url": "https://careers.newbalance.com/",
+   "why": "site did not answer"
+  },
+  "offerfit": {
+   "company": "OfferFit",
+   "url": "https://www.offerfit.ai/careers",
+   "why": "ATS not identified (acquired by Braze 2025)"
+  },
+  "outcomes4me": {
+   "company": "Outcomes4Me",
+   "url": "https://outcomes4me.applytojob.com",
+   "why": "JazzHR; HTML only"
+  },
+  "outsystems": {
+   "company": "OutSystems",
+   "url": "https://www.outsystems.com/careers/",
+   "why": "ATS not identified"
+  },
+  "paytronix": {
+   "company": "Paytronix",
+   "url": "https://www.paytronix.com/careers",
+   "why": "ATS not identified"
+  },
+  "physical-sciences-inc": {
+   "company": "Physical Sciences Inc",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "plymouth-rock-assurance": {
+   "company": "Plymouth Rock Assurance",
+   "url": "https://www.plymouthrock.com/careers",
+   "why": "ADP"
+  },
+  "preveil": {
+   "company": "PreVeil",
+   "url": "https://www.preveil.com/careers/",
+   "why": "ATS not identified"
+  },
+  "progress-software": {
+   "company": "Progress Software",
+   "url": "https://www.progress.com/company/careers",
+   "why": "job platform not found"
+  },
+  "qorvo": {
+   "company": "Qorvo",
+   "url": "https://careers.qorvo.com/",
+   "why": "SuccessFactors"
+  },
+  "quickbase": {
+   "company": "Quickbase",
+   "url": "https://www.quickbase.com/careers",
+   "why": "ATS not identified"
+  },
+  "rapid7": {
+   "company": "Rapid7",
+   "url": "https://careers.rapid7.com/jobs",
+   "why": "own job site, no public JSON"
+  },
+  "realtime-robotics": {
+   "company": "Realtime Robotics",
+   "url": "https://apply.workable.com/realtime-robotics/",
+   "why": "Workable"
+  },
+  "reggora": {
+   "company": "Reggora",
+   "url": "https://www.reggora.com/careers",
+   "why": "ATS not identified"
+  },
+  "reify-health": {
+   "company": "Reify Health (WCG)",
+   "url": "https://careers-wcgclinical.icims.com",
+   "why": "now part of WCG; iCIMS, no public JSON"
+  },
+  "righthand-robotics": {
+   "company": "RightHand Robotics",
+   "url": "https://righthand-robotics.breezy.hr/",
+   "why": "Breezy HR"
+  },
+  "robin": {
+   "company": "Robin",
+   "url": "https://robinpowered.com/careers",
+   "why": "ATS not identified"
+  },
+  "schneider-electric": {
+   "company": "Schneider Electric",
+   "url": "https://careers.se.com/",
+   "why": "Jibe/iCIMS"
+  },
+  "sea-machines-robotics": {
+   "company": "Sea Machines Robotics",
+   "url": "https://sea-machines.com/careers",
+   "why": "job platform not found"
+  },
+  "siemens": {
+   "company": "Siemens",
+   "url": "https://jobs.siemens.com/",
+   "why": "Avature"
+  },
+  "silverfort": {
+   "company": "Silverfort",
+   "url": "https://www.silverfort.com/careers/",
+   "why": "ATS not identified (likely Comeet)"
+  },
+  "skyworks-solutions": {
+   "company": "Skyworks Solutions",
+   "url": "https://careers.skyworksinc.com/",
+   "why": "SuccessFactors"
+  },
+  "soft-robotics": {
+   "company": "Soft Robotics",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "square-robot": {
+   "company": "Square Robot",
+   "url": "",
+   "why": "careers page has no readable job board yet"
+  },
+  "sublime-systems": {
+   "company": "Sublime Systems",
+   "url": "https://sublime-systems.com/careers",
+   "why": "job platform not found"
+  },
+  "symbotic": {
+   "company": "Symbotic",
+   "url": "https://www.symbotic.com/careers/open-positions/",
+   "why": "Workday site not exposed"
+  },
+  "teradar": {
+   "company": "Teradar",
+   "url": "https://www.teradar.com/careers",
+   "why": "job platform not found"
+  },
+  "teradyne": {
+   "company": "Teradyne",
+   "url": "https://jobs.teradyne.com/search/?q=intern",
+   "why": "SuccessFactors"
+  },
+  "textron-systems": {
+   "company": "Textron Systems",
+   "url": "https://www.textron.com/careers",
+   "why": "Taleo"
+  },
+  "vecna-robotics": {
+   "company": "Vecna Robotics",
+   "url": "https://www.vecnarobotics.com/careers/",
+   "why": "job platform not found"
+  },
+  "veson-nautical": {
+   "company": "Veson Nautical",
+   "url": "https://veson.com/careers/",
+   "why": "ATS not identified"
+  },
+  "vicarious-surgical": {
+   "company": "Vicarious Surgical",
+   "url": "https://www.vicarioussurgical.com/careers",
+   "why": "job platform not found"
+  },
+  "vicarius": {
+   "company": "Vicarius",
+   "url": "https://vicarius.teamtailor.com/jobs",
+   "why": "Teamtailor; jobs.rss returned 0 items"
+  },
+  "vicor": {
+   "company": "Vicor",
+   "url": "https://www.vicorpower.com/careers",
+   "why": "SuccessFactors"
+  },
+  "vistaprint": {
+   "company": "Vistaprint (Cimpress)",
+   "url": "https://jobs.vista.com/",
+   "why": "SuccessFactors, no public JSON"
+  },
+  "vulcanforms": {
+   "company": "VulcanForms",
+   "url": "https://ats.rippling.com/vulcanforms/jobs",
+   "why": "Rippling"
+  },
+  "walden-robotics": {
+   "company": "Walden Robotics",
+   "url": "https://ats.rippling.com/walden-robotics/jobs",
+   "why": "Rippling"
+  },
+  "wayfair": {
+   "company": "Wayfair",
+   "url": "https://www.wayfair.com/careers/jobs",
+   "why": "Greenhouse board token is not public"
+  },
+  "wellframe": {
+   "company": "Wellframe (HealthEdge)",
+   "url": "https://careers-healthedge.icims.com",
+   "why": "acquired by HealthEdge; iCIMS, no public JSON"
+  },
+  "yesware": {
+   "company": "Yesware",
+   "url": "https://www.yesware.com/careers/",
+   "why": "ATS not identified"
+  }
+ }
+}

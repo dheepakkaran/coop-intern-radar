@@ -87,6 +87,31 @@ def loc_country(s: str) -> str | None:
     return None
 
 
+# Greater Boston / Massachusetts. "MA" must be a separate upper-case token ("Boston, MA", "US-MA-Boston");
+# towns are listed only when the name is not also a common place elsewhere (no Andover/Bedford/Wilmington alone).
+NOT_MA = re.compile(r"\b(u\.k\.|united kingdom|england|ontario|canada|lincolnshire|cambridgeshire|kentucky|"
+                    r"new hampshire|delaware|north carolina|vermont|new jersey|texas|virginia|illinois|ohio|new york|"
+                    r"maryland|indiana|iowa|california)\b", re.I)
+NOT_MA_CODE = re.compile(r"(?<![A-Za-z])(UK|GB|KY|NH|DE|NC|VT|NJ|TX|VA|IL|OH|NY|MD|IN|IA|CA|ON)(?![A-Za-z])")
+ONLY_MA_TOWN = re.compile(r"\b(boston|cambridge|somerville|waltham|woburn|natick|framingham|needham|billerica|"
+                          r"westborough|hopkinton|devens|kendall square|marlborough|tewksbury)\b", re.I)
+
+
+def is_ma(text: str) -> bool:
+    """Is this place (or any of 'A · B · C') in Massachusetts? 'Boston, MA', 'US-MA-Boston', 'Cambridge,
+    Massachusetts, United States' -> True; 'Cambridge, UK', 'Lexington, KY', 'Remote' -> False."""
+    for part in re.split(r"\s+·\s+|;|\|", text or ""):
+        p = part.strip()
+        if not p:
+            continue
+        if re.search(r"(?<![A-Za-z])MA(?![A-Za-z])", p) or re.search(r"\bmassachusetts\b", p, re.I):
+            if not re.search(r"\bmorocco\b", p, re.I):
+                return True
+        if ONLY_MA_TOWN.search(p) and not NOT_MA.search(p) and not NOT_MA_CODE.search(p):
+            return True
+    return False
+
+
 def is_us(locations: list[str], countries: list[str] | None = None) -> bool:
     """Keep a job if any place is in the US, or if no place says where it is (e.g. just 'Remote')."""
     cs = {c.strip().lower() for c in (countries or []) if c}
