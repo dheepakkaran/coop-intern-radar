@@ -31,15 +31,24 @@
     </dl>
   </section>
 
-  <section class="dir" aria-label="Boston companies">
+  <section class="dir" aria-label="Boston companies by category">
     <div class="dir-top">
-      <div class="seg sm" id="sector" role="group" aria-label="Sector"><button data-v="all">All sectors</button><button data-v="big">Big tech</button><button data-v="tech">Tech &amp; finance</button><button data-v="startups">Startups</button><button data-v="hardware">Hardware, robotics &amp; defense</button><button data-v="bio">Biotech &amp; medtech</button></div>
-      <div class="dir-right">
-        <div class="seg sm" id="coShow" role="group" aria-label="Companies shown"><button data-v="roles">With roles</button><button data-v="all">Every company</button></div>
-        <label class="search sm"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13 13-2.8-2.8"/></svg><input id="coq" type="search" placeholder="Find a company" aria-label="Find a company"></label>
+      <h2 class="dir-h">Companies by category <span class="dim" id="dirSub"></span></h2>
+      <label class="search sm"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13 13-2.8-2.8"/></svg><input id="coq" type="search" placeholder="Find a company" aria-label="Find a company"></label>
+    </div>
+    <div class="cats" id="cats" role="tablist" aria-label="Category"></div>
+    <div class="cpanel" id="cpanel">
+      <div class="cpanel-in">
+        <div class="cp-head">
+          <div class="cp-title" id="cpTitle"></div>
+          <div class="cp-tools">
+            <label class="toggle"><input type="checkbox" id="onlyRoles"><span></span>Only with roles</label>
+            <div class="car-nav"><button class="car-btn" id="carPrev" type="button" aria-label="Scroll back">&#8249;</button><button class="car-btn" id="carNext" type="button" aria-label="Scroll on">&#8250;</button></div>
+          </div>
+        </div>
+        <div class="car" id="car" tabindex="0" aria-label="Companies"></div>
       </div>
     </div>
-    <nav class="dir-chips" id="cos" role="tablist" aria-label="Company"></nav>
     <p class="dir-note" id="dirNote"></p>
   </section>
 
@@ -81,7 +90,7 @@
       </div>
       <div>
         <h3>Companies <span class="dim" id="coCount"></span></h3>
-        <p class="colist">Every Boston company is a chip above. A grey chip has no Massachusetts intern or co-op role open now; it is read again every 2 to 6 hours. A chip with ↗ is a company whose job site has no feed the radar may read (Phenom, iCIMS, SuccessFactors, Workable...): it opens their site.</p>
+        <p class="colist">Every Boston company sits in one of five categories above: open a category to slide through its companies, pick one to see only its roles. A faded card has no Massachusetts intern or co-op role open now; it is read again every 2 to 6 hours. A card with ↗ is a company whose job site has no feed the radar may read (Phenom, iCIMS, SuccessFactors, Workable...): it opens their site.</p>
       </div>
     </section>
   </footer>
