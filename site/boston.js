@@ -5,7 +5,7 @@
   "use strict";
   const { $, store, marks, esc, ago, dateText, fullDate } = UI;
   const DEFAULTS = { kind: "all", fresh: false, hideDone: false };
-  const st = Object.assign({ co: "all", sort: "updated", ms: true, q: "", ...DEFAULTS }, store.get("radar.boston", {}));
+  const st = Object.assign({ co: "all", sort: "updated", ms: true, q: "", sector: "all", coShow: "all", coq: "", ...DEFAULTS }, store.get("radar.boston", {}));
   const save = () => store.set("radar.boston", st);
   let data = null;   // {at, companies: [{key, name, at, n, big?, kind?}], jobs: [... + co]}
   const coOf = (k) => (data ? data.companies.find((c) => c.key === k) : null);
@@ -78,6 +78,33 @@
     };
   }
 
+  // ---- company directory: every Boston company as a chip ------------------------------------------------------
+  const SECTOR = { big: "Big tech", tech: "Tech & finance", startups: "Startups", hardware: "Hardware, robotics & defense", bio: "Biotech & medtech" };
+  function directory(cos, ms) {
+    const word = st.coq.toLowerCase();
+    const inSector = (x) => st.sector === "all" || x.sector === st.sector;
+    const match = (x) => !word || x.name.toLowerCase().includes(word);
+    const shown = cos.filter((x) => inSector(x) && match(x) && (st.coShow === "all" || x.n || x.key === st.co))
+      .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+    const links = st.coShow === "all" && data ? (data.links || []).filter((x) => inSector(x) && match(x)) : [];
+    const n = data ? data.jobs.length : null;
+    $("cos").innerHTML = `<button class="chip all ${st.co === "all" ? "on" : ""}" data-v="all" role="tab" aria-selected="${st.co === "all"}">All Boston<span>${n ?? "…"}</span></button>`
+      + shown.map((x) => {
+        const f = ms(x.key);
+        const tip = `${SECTOR[x.sector] || ""}${x.where ? ` · ${x.where}` : ""} · ${x.big ? "full list on the Companies page" : `${KIND[x.kind] || x.kind} job board`} · ${x.at ? `read ${ago(x.at)}` : "not read yet"}`;
+        return `<button class="chip ${x.key === st.co ? "on" : ""} ${x.n ? "" : "zero"}" data-v="${esc(x.key)}" role="tab" aria-selected="${x.key === st.co}" title="${esc(tip)}">${
+          esc(x.name)}${f ? `<em>${f} fit</em>` : ""}<span>${x.at ? x.n : "–"}</span></button>`;
+      }).join("")
+      + links.map((x) => x.url
+        ? `<a class="chip link" href="${esc(UI.safeUrl(x.url))}" target="_blank" rel="noopener noreferrer" title="${esc(`${SECTOR[x.sector] || ""} · ${x.why}`)}">${esc(x.name)} ↗</a>`
+        : `<span class="chip link" title="${esc(x.why)}">${esc(x.name)}</span>`).join("");
+    $("cos").querySelectorAll("button.chip").forEach((b) => { b.onclick = () => {
+      st.co = b.dataset.v; open.clear(); save(); history.replaceState(null, "", `#${st.co}`); render();
+    }; });
+    UI.seg($("sector"), st.sector, (v) => { st.sector = v; save(); render(); });
+    UI.seg($("coShow"), st.coShow, (v) => { st.coShow = v; save(); render(); });
+  }
+
   // ---- drawing --------------------------------------------------------------------------------------------------
   const open = new Set();
   const moreCount = () => ["kind", "fresh", "hideDone"].filter((k) => st[k] !== DEFAULTS[k]).length;
@@ -85,14 +112,10 @@
     if (data && !known(st.co)) st.co = "all";
     const cos = data ? data.companies : [];
     const ms = (k) => rowsOf(k).filter((j) => j.check.verdict === "ok").length;
-    UI.picker($("cos"), [{ key: "all", label: "All Boston", count: data ? data.jobs.length : null, always: true },
-      { sep: "By company" },
-      ...cos.filter((c) => c.n).map((c) => ({ key: c.key, label: c.name, count: c.n, badge: ms(c.key) ? `${ms(c.key)} fit` : "",
-        tip: c.big ? "Big company: its full list on the Companies page, Massachusetts places" : `${KIND[c.kind] || c.kind} job board · Massachusetts roles` }))],
-    st.co, (v) => { st.co = v; open.clear(); save(); history.replaceState(null, "", `#${v}`); render(); });
+    directory(cos, ms);
     const c = coOf(st.co);
     const read = cos.filter((x) => x.at).length;
-    $("coSrc").innerHTML = !data ? "Loading…" : st.co === "all"
+    $("dirNote").innerHTML = !data ? "Loading…" : st.co === "all"
       ? `<b>All Boston</b> · ${cos.filter((x) => x.n).length} companies with roles in Massachusetts now · ${read} of ${cos.length} companies read so far (the rest are read over the next updates) · built ${ago(data.at)}`
       : `<b>${esc(c.name)}</b> · ${c.big ? "its full list (Companies page), Massachusetts places" : `its own ${esc(KIND[c.kind] || c.kind)} job board, Massachusetts roles`} · ${c.at ? `read ${ago(c.at)}` : "not read yet"}`;
     $("supd").textContent = data ? `Boston built ${ago(data.at)}` : "Loading…";
@@ -112,20 +135,14 @@
     UI.seg($("sort"), st.sort, (v) => { st.sort = v; save(); render(); });
     UI.seg($("kind"), st.kind, (v) => { st.kind = v; save(); render(); });
     UI.badge($("fcount"), moreCount());
-    if (data) {   // every company read, roles or not: the list says who is covered
-      const links = data.links || [];
-      $("coCount").textContent = `${read} of ${cos.length} read · ${links.length} more by link`;
-      $("coList").innerHTML = [...cos].sort((a, b) => a.name.localeCompare(b.name)).map((x) =>
-        `<span title="${x.at ? `read ${ago(x.at)}` : "not read yet"}">${x.n ? `<b>${esc(x.name)}</b> ${x.n}` : esc(x.name)}</span>`).join(" · ")
-        + (links.length ? `<br><br><b>Not readable, open their site:</b> ` + links.map((x) => x.url
-          ? `<a href="${esc(UI.safeUrl(x.url))}" target="_blank" rel="noopener noreferrer" title="${esc(x.why)}">${esc(x.name)}</a>`
-          : `<span title="${esc(x.why)}">${esc(x.name)}</span>`).join(" · ") : "");
-    }
+    if (data) $("coCount").textContent = `${read} of ${cos.length} read · ${(data.links || []).length} more by link`;
   }
 
   UI.toggle($("msOnly"), st.ms, (v) => { st.ms = v; save(); render(); });
   UI.toggle($("freshOnly"), st.fresh, (v) => { st.fresh = v; save(); render(); });
   UI.toggle($("hideDone"), st.hideDone, (v) => { st.hideDone = v; save(); render(); });
+  $("coq").value = st.coq;
+  $("coq").oninput = (e) => { st.coq = e.target.value.trim(); save(); render(); };
   $("q").value = st.q;
   $("q").oninput = (e) => { st.q = e.target.value.trim(); save(); render(); };
   const reset = () => {

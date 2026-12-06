@@ -318,3 +318,24 @@ select { height: 30px; padding: 0 8px; border: 1px solid var(--line); border-rad
 .colist { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
 .colist b { color: var(--fg2); font-weight: 600; }
 .dim { color: var(--faint); font-weight: 400; }
+
+/* Boston company directory: every company as a chip, by sector */
+.dir { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.dir-top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.dir-right { display: flex; gap: 8px; align-items: center; }
+.search.sm { height: 30px; min-width: 180px; }
+.search.sm input { font-size: 13px; }
+.dir-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 260px; overflow-y: auto; padding: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--fg2); font: inherit; font-size: 12.5px; font-weight: 500; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.chip:hover { background: var(--soft); color: var(--fg); }
+.chip span { font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--faint); }
+.chip em { font-style: normal; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--ok-bg); color: var(--ok); }
+.chip.zero { color: var(--faint); border-style: dashed; }
+.chip.link { color: var(--muted); border-style: dotted; }
+.chip.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.chip.on span { color: inherit; opacity: .7; }
+.chip.all { font-weight: 600; }
+.dir-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.dir-note b { color: var(--fg2); font-weight: 600; }
+.dir .search svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }

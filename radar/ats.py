@@ -1275,7 +1275,8 @@ PLACE_FILTERED = {"workday", "eightfold", "oracle", "smartrecruiters"}   # can s
 _BOSTON = json.load(open(os.path.join(os.path.dirname(__file__), "boston_companies.json")))
 BOSTON_BOARDS: dict[str, tuple] = {k: (v["kind"], v["token"], v["company"], v["hours"])
                                    for k, v in _BOSTON["boards"].items() if v["kind"] in FULL_FETCH}
-BOSTON_LINKS: dict[str, dict] = _BOSTON["links"]   # Boston companies with no readable board: listed with a link
+BOSTON_LINKS: dict[str, dict] = _BOSTON["links"]
+BOSTON_INFO: dict[str, dict] = _BOSTON["boards"]   # sector, where (HQ / office) per board key   # Boston companies with no readable board: listed with a link
 
 
 def fetch_boston(kind: str, token: str, company: str, now=None, cache=None) -> list[dict]:

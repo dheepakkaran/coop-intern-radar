@@ -654,14 +654,15 @@ def boston_file(state: dict, now: int) -> dict:
         src = state.get(f"{k}_all") or {}
         ma = [j for j in src.get("jobs") or [] if classify.is_ma(j.get("location") or "")]
         if ma:
-            cos.append({"key": k, "name": name, "at": src.get("at"), "n": len(ma), "big": True})
+            cos.append({"key": k, "name": name, "at": src.get("at"), "n": len(ma), "big": True, "sector": "big"})
             jobs += [{**j, "co": k} for j in ma]
     for k, (kind, token, company, hours) in ats.BOSTON_BOARDS.items():
         src = state.get(f"bos-{k}_all") or {}
         rows = src.get("jobs") or []
-        cos.append({"key": k, "name": company, "at": src.get("at"), "n": len(rows), "kind": kind})
+        cos.append({"key": k, "name": company, "at": src.get("at"), "n": len(rows), "kind": kind,
+                    "sector": (ats.BOSTON_INFO.get(k) or {}).get("sector", ""), "where": (ats.BOSTON_INFO.get(k) or {}).get("where", "")})
         jobs += [{**j, "co": k} for j in rows]
-    links = [{"key": k, "name": v["company"], "url": v.get("url") or "", "why": v.get("why") or ""}
+    links = [{"key": k, "name": v["company"], "url": v.get("url") or "", "why": v.get("why") or "", "sector": v.get("sector", "")}
              for k, v in ats.BOSTON_LINKS.items()]
     return {"at": now, "companies": sorted(cos, key=lambda c: (-c["n"], c["name"].lower())), "jobs": jobs,
             "links": sorted(links, key=lambda x: x["name"].lower())}

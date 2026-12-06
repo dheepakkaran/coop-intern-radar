@@ -31,8 +31,17 @@
     </dl>
   </section>
 
-  <nav class="picker wrap" id="cos" role="tablist" aria-label="Company"></nav>
-  <p class="pnote" id="coSrc"></p>
+  <section class="dir" aria-label="Boston companies">
+    <div class="dir-top">
+      <div class="seg sm" id="sector" role="group" aria-label="Sector"><button data-v="all">All sectors</button><button data-v="big">Big tech</button><button data-v="tech">Tech &amp; finance</button><button data-v="startups">Startups</button><button data-v="hardware">Hardware, robotics &amp; defense</button><button data-v="bio">Biotech &amp; medtech</button></div>
+      <div class="dir-right">
+        <div class="seg sm" id="coShow" role="group" aria-label="Companies shown"><button data-v="roles">With roles</button><button data-v="all">Every company</button></div>
+        <label class="search sm"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13 13-2.8-2.8"/></svg><input id="coq" type="search" placeholder="Find a company" aria-label="Find a company"></label>
+      </div>
+    </div>
+    <nav class="dir-chips" id="cos" role="tablist" aria-label="Company"></nav>
+    <p class="dir-note" id="dirNote"></p>
+  </section>
 
   <section class="tbar" aria-label="Search and filters">
     <label class="search"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13 13-2.8-2.8"/></svg><input id="q" type="search" placeholder="Search title, company, team or place" aria-label="Search"></label>
@@ -71,8 +80,8 @@
         </dl>
       </div>
       <div>
-        <h3>Companies read <span class="dim" id="coCount"></span></h3>
-        <p class="colist" id="coList">Loading…</p>
+        <h3>Companies <span class="dim" id="coCount"></span></h3>
+        <p class="colist">Every Boston company is a chip above. A grey chip has no Massachusetts intern or co-op role open now; it is read again every 2 to 6 hours. A chip with ↗ is a company whose job site has no feed the radar may read (Phenom, iCIMS, SuccessFactors, Workable...): it opens their site.</p>
       </div>
     </section>
   </footer>
