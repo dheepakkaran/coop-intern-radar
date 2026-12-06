@@ -2162,6 +2162,41 @@ def test_publish_holds_back_bad_files(tmp_path):
     assert "held back" in out["amazon.json"] and "jobs.json" not in out   # only files that were built
 
 
+
+def test_publish_skips_unchanged_files(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("publish", "scripts/publish.py")
+    pub = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pub)
+    live = {"at": 5, "jobs": [{"id": "1"}]}
+    (tmp_path / "apple.json").write_text(json.dumps(live))
+    (tmp_path / "intel.json").write_text('{"at": 9, "jobs": [{"id": "1"}]}')
+    calls = []
+
+    def req(url, token=None, data=None, method="GET"):
+        calls.append((method, url.rsplit("/", 1)[1]))
+        return 200, json.dumps(live).encode()
+    out = pub.publish(str(tmp_path), "https://w.dev", "t", req=req)
+    assert ("PUT", "apple.json") not in calls and ("PUT", "intel.json") in calls
+    assert out["apple.json"].startswith("unchanged")
+
+
+def test_greenhouse_places_come_from_offices(monkeypatch):
+    def job(i, title, loc, offices):
+        return {"id": i, "title": title, "location": {"name": loc}, "offices": offices, "absolute_url": f"u{i}",
+                "first_published": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T00:00:00Z", "content": ""}
+    board = {"jobs": [
+        job(1, "Software Engineer Intern (2027)", "In-Office", [{"name": "Lisbon, Portugal", "location": "Lisboa, Lisboa, Portugal"}]),
+        job(2, "Software Engineer Intern (2027) - Austin, TX", "In-Office", [{"name": "Austin, TX", "location": "Austin, TX, United States"}]),
+        job(3, "Software Engineer, Intern", "Bucharest", [{"name": "RO-Bucharest", "location": None}]),
+        job(4, "Software Engineer, Intern (Summer)", "San Francisco, Seattle", [{"name": "US", "location": None}]),
+        job(5, "High School Internship, Software Engineering", "Seattle", [{"name": "US-SF-HQ", "location": "San Francisco, California, United States"}]),
+        job(6, "Product Design New Grad (2027 Start)", "San Francisco, California", []),
+    ]}
+    monkeypatch.setattr(ats, "get_json", lambda url, **k: board)
+    assert sorted(r["id"] for r in ats.fetch_greenhouse_all("x", "X")) == ["2", "4"]
+
+
 def test_agent_reads_the_newest_queue():
     import importlib.util
     spec = importlib.util.spec_from_file_location("agent_audit", "scripts/agent_audit.py")

@@ -22,6 +22,16 @@
     ["salesforce", "Salesforce", "Salesforce's own Workday site · its Intern job types, US only · read every 6 h, each description read once"],
     ["qualcomm", "Qualcomm", "Qualcomm's own careers site (Eightfold) · intern titles, US only · read every 6 h, each description read once", /^qualcomm/i],
     ["microsoft", "Microsoft", "Microsoft's own careers site (Eightfold) · intern titles, US only · read every 6 h, each description read once", /^microsoft/i],
+    ["databricks", "Databricks", "Databricks's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["stripe", "Stripe", "Stripe's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["airbnb", "Airbnb", "Airbnb's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["pinterest", "Pinterest", "Pinterest's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["dropbox", "Dropbox", "Dropbox's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["robinhood", "Robinhood", "Robinhood's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["cloudflare", "Cloudflare", "Cloudflare's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["coinbase", "Coinbase", "Coinbase's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["lyft", "Lyft", "Lyft's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
+    ["figma", "Figma", "Figma's own Greenhouse job board · intern and student roles, US only · posted and updated times · read every 2 h"],
   ];
   const RECENT = [
     ["meta", "Meta", /^(meta\b|facebook)/i],

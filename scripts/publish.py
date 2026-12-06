@@ -2,6 +2,7 @@
 
     python scripts/publish.py site/data          (needs RADAR_API and RADAR_PUBLISH_TOKEN; without them: skip)
 
+A file that is the same as the live copy is not sent (Workers KV free plan: 1,000 writes a day).
 A file is held back (the API keeps serving the last good one) when it is not a radar file, or when it suddenly
 has no jobs while the live copy has some: a page or parser that changed must not empty a tab. Holding back is a
 warning, not a failure: the run still saves the seen store and the data branch.
@@ -58,6 +59,10 @@ def publish(data_dir: str, api: str, token: str, req=_req) -> dict:
         except (urllib.error.URLError, ValueError, OSError):
             live = None   # not published yet, or the API is down: the PUT below says which
         ok, why = verdict(text, live)
+        if ok and live is not None and json.loads(text) == live:
+            out[f] = "unchanged, not sent"   # Workers KV free plan: 1,000 writes a day, so only changed files go
+            print(f"{f}: unchanged, not sent")
+            continue
         if ok:
             try:
                 req(f"{api}/api/{f}", token, text.encode(), "PUT")

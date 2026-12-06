@@ -795,14 +795,14 @@ def fetch_google_all(now=None) -> list[dict]:
 # AI labs name student roles Residency / Fellowship / Student Researcher more often than "intern".
 # Full-time jobs about the intern program are not internships (Microsoft "Senior Program Manager, Intern Program
 # Innovation", "Business Program Manager, Global Intern Experience", 2026-12-04)
-STAFF_TITLE = re.compile(r"\b(senior|sr\.|principal|director|head of)\b|\bintern(ship)? (program|experience)\b", re.I)
-LAB_STUDENT = re.compile(r"\b(residen(t|cy)|fellows?(hip)?|student|university grad|new grad)\b", re.I)
+STAFF_TITLE = re.compile(r"\b(senior|sr\.|principal|director|head of|high school)\b|\bintern(ship)? (program|experience)\b", re.I)
+LAB_STUDENT = re.compile(r"\b(residen(t|cy)|fellows?(hip)?|student)\b", re.I)   # new grad = full-time, not an internship
 # tab key -> (board kind, board token, company name, read every N hours). Big companies' own sites rate-limit
 # fast reads (Microsoft 429 and Netflix 403 on a second request, 2026-12-04), so they are read every 6 h, each
 # role's description is checked once (FULL_CACHE) and at most FULL_NEW_JDS new descriptions are read per read.
 FULL_BOARDS = {
-    "openai": ("ashby", "openai", "OpenAI", 0),
-    "anthropic": ("greenhouse", "anthropic", "Anthropic", 0),
+    "openai": ("ashby", "openai", "OpenAI", 1),
+    "anthropic": ("greenhouse", "anthropic", "Anthropic", 1),
     "nvidia": ("workday", "nvidia.wd5.myworkdayjobs.com|nvidia|NVIDIAExternalCareerSite", "NVIDIA", 6),
     "adobe": ("workday", "adobe.wd5.myworkdayjobs.com|adobe|external_experienced", "Adobe", 6),
     "intel": ("workday", "intel.wd1.myworkdayjobs.com|intel|External", "Intel", 6),
@@ -810,6 +810,16 @@ FULL_BOARDS = {
     "apple": ("apple", "", "Apple", 6),
     "microsoft": ("eightfold", "apply.careers.microsoft.com|microsoft.com", "Microsoft", 6),
     "qualcomm": ("eightfold", "careers.qualcomm.com|qualcomm.com", "Qualcomm", 6),
+    "databricks": ("greenhouse", "databricks", "Databricks", 2),
+    "stripe": ("greenhouse", "stripe", "Stripe", 2),
+    "airbnb": ("greenhouse", "airbnb", "Airbnb", 2),
+    "pinterest": ("greenhouse", "pinterest", "Pinterest", 2),
+    "dropbox": ("greenhouse", "dropbox", "Dropbox", 2),
+    "robinhood": ("greenhouse", "robinhood", "Robinhood", 2),
+    "cloudflare": ("greenhouse", "cloudflare", "Cloudflare", 2),
+    "coinbase": ("greenhouse", "coinbase", "Coinbase", 2),
+    "lyft": ("greenhouse", "lyft", "Lyft", 2),
+    "figma": ("greenhouse", "figma", "Figma", 2),
 }
 FULL_NEW_JDS = 40
 FULL_READ_GAP = 2     # seconds between description reads on one site
@@ -900,6 +910,9 @@ def fetch_ashby_all(token: str, company: str, now=None, cache=None) -> list[dict
     return out
 
 
+GH_OFFICE_CC = re.compile(r"^([A-Z]{2})(?:-|$)")
+
+
 def fetch_greenhouse_all(token: str, company: str, now=None, cache=None) -> list[dict]:
     """Every US intern / residency / fellowship / student role on a Greenhouse board, any age.
     posted = first_published, updated = updated_at; the master's check reads the whole description."""
@@ -907,8 +920,14 @@ def fetch_greenhouse_all(token: str, company: str, now=None, cache=None) -> list
     out = []
     for j in d.get("jobs", []):
         loc = (j.get("location") or {}).get("name") or ""
+        # some boards put a work style there ("In-Office", "Hybrid") and the city in offices[]
+        offices = [o.get("location") or "" for o in (j.get("offices") or [])]   # names are codes ("RO-Bucharest")
+        places = [p for p in offices if p] or [p.strip() for p in re.split(r";|\|", loc)]
+        # office names that start with a country code ("RO-Bucharest", "US-NYC", "US") say the country
+        codes = [m.group(1) for o in (j.get("offices") or []) if (m := GH_OFFICE_CC.match(o.get("name") or ""))]
+        countries = codes if codes and len(codes) == len(j.get("offices") or []) else None
         posted = iso(j.get("first_published")) or iso(j.get("updated_at"))
-        r = _lab_row(j.get("title"), False, [p.strip() for p in re.split(r";|\|", loc)], None, j.get("id"),
+        r = _lab_row(j.get("title"), False, places, countries, j.get("id"),
                      j.get("absolute_url"), company, ((j.get("departments") or [{}])[0] or {}).get("name"),
                      posted, max(posted or 0, iso(j.get("updated_at")) or 0) or None,
                      _strip_html(html.unescape(j.get("content") or "")))
