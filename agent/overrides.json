@@ -22,6 +22,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "samsung research america internship|2027 spring summer intern memory and personalization": {
+  "company": "Samsung Research America Internship",
+  "confidence": 90,
+  "jd_hash": "429a50c3572a8ea0",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a MS/PhD in Computer Science or an equivalent field, with knowledge of long-term memory, LLMs, ML, or AI"
+  },
+  "read_at": 1796669109,
+  "tech": "AI/ML",
+  "title": "2027 Spring/Summer Intern, Memory and Personalization",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
  "solventum|data science intern": {
   "company": "Solventum",
   "confidence": 88,
