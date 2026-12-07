@@ -651,6 +651,8 @@ def boston_file(state: dict, now: int) -> dict:
     cos, jobs = [], []
     names = {"amazon": "Amazon", "google": "Google", **{k: v[2] for k, v in ats.FULL_BOARDS.items()}}
     for k, name in names.items():
+        if k in ats.BOSTON_BOARDS:       # also a Boston board (Lightmatter, Toast...): listed once, below
+            continue
         src = state.get(f"{k}_all") or {}
         ma = [j for j in src.get("jobs") or [] if classify.is_ma(j.get("location") or "")]
         if ma:

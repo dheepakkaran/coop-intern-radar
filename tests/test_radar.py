@@ -2532,3 +2532,23 @@ def test_boston_file_lists_every_company(monkeypatch):
     b = build.boston_file(state, 9)
     assert {c["key"]: c["n"] for c in b["companies"]} == {"amazon": 1, "hubspot": 1, "quiet": 0}
     assert sorted(j["co"] for j in b["jobs"]) == ["amazon", "hubspot"]
+
+
+def test_boston_file_lists_a_company_on_both_lists_once(monkeypatch):
+    """Lightmatter is a full-list company and a Boston board (same key): the Boston tab shows its roles once."""
+    from radar import build
+    monkeypatch.setattr(ats, "BOSTON_BOARDS", {"lightmatter": ("greenhouse", "lightmatter", "Lightmatter", 2)})
+    job = {"title": "Photonics Intern", "location": "Boston, MA", "url": "u"}
+    state = {"lightmatter_all": {"at": 5, "jobs": [job]}, "bos-lightmatter_all": {"at": 6, "jobs": [job]}}
+    b = build.boston_file(state, 9)
+    assert [(c["key"], c["n"]) for c in b["companies"]] == [("lightmatter", 1)]
+    assert len(b["jobs"]) == 1 and "big" not in b["companies"][0]
+
+
+def test_full_boards_are_on_the_companies_page():
+    """Every full-list company has a card (and a category) on the Companies page."""
+    import pathlib
+    js = (pathlib.Path(__file__).parent.parent / "site" / "companies.js").read_text()
+    for k in ats.FULL_BOARDS:
+        assert f'["{k}", ' in js, k
+        assert re.search(rf'(^|[\s{{,"]){re.escape(k)}"?: \["', js, re.M), f"{k} has no category"
