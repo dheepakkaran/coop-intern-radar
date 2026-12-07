@@ -43,10 +43,10 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "solventum|data science intern": {
-  "company": "Solventum",
-  "confidence": 88,
-  "jd_hash": null,
+ "wonder|process and data analysis engineer intern": {
+  "company": "Wonder",
+  "confidence": 85,
+  "jd_hash": "956da974986b0165",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -56,13 +56,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently enrolled in a Bachelor's or Master's degree program in Data Science, Statistics, Computer Science, Chemical Engineering, or a related quantitative field, with Senior standing or higher by Summer 2027 (verified prior to start)",
-   "sponsorship": "Must be legally authorized to work in country of employment without sponsorship for employment visa status (e.g., H1B status)."
+   "degree": "Currently pursuing a degree in Data Science, Industrial Engineering, Business Analytics, Operations Research, Computer Science, or a related quantitative field (preferred, not required)",
+   "sponsorship": "As a matter of company policy, Wonder does not sponsor applicants for employment visa status for this role."
   },
-  "read_at": 1796657986,
+  "read_at": 1796678123,
   "tech": "Data",
-  "title": "Data Science Intern",
+  "title": "Process and Data Analysis Engineer Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: degree"
  }
 }
