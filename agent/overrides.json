@@ -1,4 +1,46 @@
 {
+ "g2|ai engineering intern": {
+  "company": "G2",
+  "confidence": 88,
+  "jd_hash": "5ca591d3c661d3f2",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Formal degree requirements are not proposed; relevant coursework or equivalent practical learning is welcome."
+  },
+  "read_at": 1796686382,
+  "tech": "AI/ML",
+  "title": "AI Engineering Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "nebo|full stack engineering intern": {
+  "company": "Nebo",
+  "confidence": 88,
+  "jd_hash": "cbf6ad6f88bf4fcb",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a computer science or related program"
+  },
+  "read_at": 1796686382,
+  "tech": "Software",
+  "title": "Full Stack Engineering Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "rockwell automation|co op embedded software engineer jun dec 2027": {
   "company": "Rockwell Automation",
   "confidence": 85,
