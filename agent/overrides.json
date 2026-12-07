@@ -1,4 +1,27 @@
 {
+ "rockwell automation|co op embedded software engineer jun dec 2027": {
+  "company": "Rockwell Automation",
+  "confidence": 85,
+  "jd_hash": "a7e186266d379843",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be pursuing a bachelor's or advanced degree from an accredited college or university.",
+   "grad": "An anticipated graduation date of May 2028 or later",
+   "sponsorship": "We will not sponsor individuals for employment visas, now or in the future, for this job opening."
+  },
+  "read_at": 1796665509,
+  "tech": "Software",
+  "title": "Co-op, Embedded Software Engineer (Jun - Dec 2027)",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "solventum|data science intern": {
   "company": "Solventum",
   "confidence": 88,
