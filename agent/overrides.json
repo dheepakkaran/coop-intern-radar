@@ -43,6 +43,28 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
+ "stv|data analyst intern spring 2027": {
+  "company": "STV",
+  "confidence": 92,
+  "jd_hash": "dc5e9313f5879fa7",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing, or recently completed, a Bachelor's or Master's degree in Data Science, Analytics, Statistics, Computer Science, Engineering, GIS, Geography, Urban Planning or a related field",
+   "sponsorship": "This position is not eligible for sponsorship."
+  },
+  "read_at": 1796682746,
+  "tech": "Data",
+  "title": "Data Analyst Intern - Spring 2027",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "wonder|process and data analysis engineer intern": {
   "company": "Wonder",
   "confidence": 85,
