@@ -40,26 +40,5 @@
   "title": "GPU Compiler Engineer Intern",
   "us": true,
   "was": "unverified: no job description"
- },
- "mckinstry|ai software development intern": {
-  "company": "McKinstry",
-  "confidence": 85,
-  "jd_hash": "64eac3f292584216",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Junior standing or higher required."
-  },
-  "read_at": 1796430418,
-  "tech": "AI/ML",
-  "title": "AI Software Development Intern",
-  "us": true,
-  "was": "needs review: degree"
  }
 }
