@@ -1,25 +1,4 @@
 {
- "americo we re in this for life|cybersecurity intern": {
-  "company": "Americo: We\u2019re in this for life!",
-  "confidence": 88,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing or recently completed a degree in cybersecurity, computer science, information technology, or a related field, or equivalent training or certifications (e.g., Security+, CEH, eJPT, OSCP coursework, or similar)"
-  },
-  "read_at": 1796593662,
-  "tech": "Software",
-  "title": "Cybersecurity Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
  "intel|gpu compiler engineer intern": {
   "company": "Intel",
   "confidence": 93,
