@@ -41,6 +41,27 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
+ "asml|proto operations engineer intern": {
+  "company": "ASML",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in an accredited Bachelor's or Master's degree program."
+  },
+  "read_at": 1796795934,
+  "tech": "Software",
+  "title": "Proto Operations Engineer Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "autonomique|robotics physical ai manipulation intern": {
   "company": "Autonomique",
   "confidence": 95,
@@ -104,6 +125,27 @@
   "read_at": 1796783450,
   "tech": "Software",
   "title": "Gamma/Neutron Imaging Intern - Summer 2027",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "kentucky farm bureau|business research assistant intern": {
+  "company": "Kentucky Farm Bureau",
+  "confidence": 85,
+  "jd_hash": "cd5ccf635bc54e75",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in college level classes."
+  },
+  "read_at": 1796795934,
+  "tech": "Data",
+  "title": "Business Research Assistant Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
