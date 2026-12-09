@@ -41,6 +41,27 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
+ "autonomique|robotics physical ai manipulation intern": {
+  "company": "Autonomique",
+  "confidence": 95,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Education: Currently enrolled in a Bachelor's, Master's, or PhD program in Robotics, Computer Science, Mechanical/Electrical Engineering, or a related field."
+  },
+  "read_at": 1796791960,
+  "tech": "AI/ML",
+  "title": "Robotics/Physical AI Manipulation Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "geico|tdp software and ai intern": {
   "company": "GEICO",
   "confidence": 88,
@@ -172,27 +193,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "samsung research america internship|2027 summer intern ml research engineer ai agent security": {
-  "company": "Samsung Research America Internship",
-  "confidence": 88,
-  "jd_hash": "690c57b40e50009c",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a MS or Ph.D. in Computer Science, Electrical & Computer Engineering or a related field (M.S. students with first-author publications will be considered)"
-  },
-  "read_at": 1796778049,
-  "tech": "AI/ML",
-  "title": "2027 Summer Intern, ML Research Engineer (AI Agent Security)",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
  "samsung research america|2027 spring summer intern memory and personalization": {
   "company": "Samsung Research America",
   "confidence": 90,
@@ -211,6 +211,27 @@
   "read_at": 1796778049,
   "tech": "AI/ML",
   "title": "2027 Spring/Summer Intern - Memory and Personalization",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
+ "samsung research america|machine learning research engineer intern ai agent security": {
+  "company": "Samsung Research America",
+  "confidence": 85,
+  "jd_hash": "690c57b40e50009c",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a MS or Ph.D. in Computer Science, Electrical & Computer Engineering or a related field (M.S. students with first-author publications will be considered)"
+  },
+  "read_at": 1796791960,
+  "tech": "AI/ML",
+  "title": "Machine Learning Research Engineer Intern - AI Agent Security",
   "us": true,
   "was": "needs review: sponsorship"
  },
