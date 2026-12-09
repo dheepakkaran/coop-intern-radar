@@ -1,8 +1,8 @@
 {
- "g2|ai engineering intern": {
-  "company": "G2",
-  "confidence": 88,
-  "jd_hash": "5ca591d3c661d3f2",
+ "absci|ai research intern antibody design": {
+  "company": "Absci",
+  "confidence": 92,
+  "jd_hash": "120f5ed94f874306",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -12,15 +12,57 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Formal degree requirements are not proposed; relevant coursework or equivalent practical learning is welcome."
+   "degree": "We are looking for undergraduate and graduate students with backgrounds in deep learning, protein design and engineering, structure prediction, or molecular modeling to develop innovative approaches to creating and assessing therapeutic antibodies in silico."
   },
-  "read_at": 1796686382,
+  "read_at": 1796778049,
   "tech": "AI/ML",
-  "title": "AI Engineering Intern",
+  "title": "AI Research Intern - Antibody Design",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
+ "mercury|software engineer intern": {
+  "company": "Mercury",
+  "confidence": 93,
+  "jd_hash": "3b5ffdbde6c29297",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Our internship program is intended for individuals who are currently enrolled in an academic program (undergraduate, graduate, etc.)."
+  },
+  "read_at": 1796778049,
+  "tech": "Software",
+  "title": "Software Engineer Intern",
   "us": true,
   "was": "needs review: degree"
  },
- "nebo|full stack engineering intern": {
+ "meta|embodied ai intern advanced manufacturing": {
+  "company": "Meta",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently has, or is in the process of obtaining, a Bachelor's, Master's or PhD degree in Computer Science, Electrical Engineering, Mechanical Engineering, Robotics, Mechatronics or a related field"
+  },
+  "read_at": 1796778049,
+  "tech": "AI/ML",
+  "title": "Embodied AI Intern - Advanced Manufacturing",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "nebo|full stack engineer intern": {
   "company": "Nebo",
   "confidence": 88,
   "jd_hash": "cbf6ad6f88bf4fcb",
@@ -35,37 +77,35 @@
   "quotes": {
    "degree": "Currently enrolled in a computer science or related program"
   },
-  "read_at": 1796686382,
+  "read_at": 1796778049,
   "tech": "Software",
-  "title": "Full Stack Engineering Intern",
+  "title": "Full Stack Engineer Intern",
   "us": true,
   "was": "needs review: degree"
  },
- "rockwell automation|co op embedded software engineer jun dec 2027": {
-  "company": "Rockwell Automation",
-  "confidence": 85,
-  "jd_hash": "a7e186266d379843",
+ "samsung research america internship|2027 summer intern ml research engineer ai agent security": {
+  "company": "Samsung Research America Internship",
+  "confidence": 88,
+  "jd_hash": "690c57b40e50009c",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
+   "grad": "not_stated",
+   "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "degree": "Must be pursuing a bachelor's or advanced degree from an accredited college or university.",
-   "grad": "An anticipated graduation date of May 2028 or later",
-   "sponsorship": "We will not sponsor individuals for employment visas, now or in the future, for this job opening."
+   "degree": "Currently pursuing a MS or Ph.D. in Computer Science, Electrical & Computer Engineering or a related field (M.S. students with first-author publications will be considered)"
   },
-  "read_at": 1796665509,
-  "tech": "Software",
-  "title": "Co-op, Embedded Software Engineer (Jun - Dec 2027)",
+  "read_at": 1796778049,
+  "tech": "AI/ML",
+  "title": "2027 Summer Intern, ML Research Engineer (AI Agent Security)",
   "us": true,
-  "was": "needs review: degree"
+  "was": "needs review: sponsorship"
  },
- "samsung research america internship|2027 spring summer intern memory and personalization": {
-  "company": "Samsung Research America Internship",
+ "samsung research america|2027 spring summer intern memory and personalization": {
+  "company": "Samsung Research America",
   "confidence": 90,
   "jd_hash": "429a50c3572a8ea0",
   "labels": {
@@ -79,54 +119,52 @@
   "quotes": {
    "degree": "Currently pursuing a MS/PhD in Computer Science or an equivalent field, with knowledge of long-term memory, LLMs, ML, or AI"
   },
-  "read_at": 1796669109,
+  "read_at": 1796778049,
   "tech": "AI/ML",
-  "title": "2027 Spring/Summer Intern, Memory and Personalization",
+  "title": "2027 Spring/Summer Intern - Memory and Personalization",
   "us": true,
   "was": "needs review: sponsorship"
  },
- "stv|data analyst intern spring 2027": {
-  "company": "STV",
-  "confidence": 92,
-  "jd_hash": "dc5e9313f5879fa7",
+ "the american housing corporation|software engineering intern": {
+  "company": "The American Housing Corporation",
+  "confidence": 90,
+  "jd_hash": "02376f1c0e54a9d1",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
    "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
+   "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing, or recently completed, a Bachelor's or Master's degree in Data Science, Analytics, Statistics, Computer Science, Engineering, GIS, Geography, Urban Planning or a related field",
-   "sponsorship": "This position is not eligible for sponsorship."
+   "degree": "Currently pursuing a degree in computer science, software engineering, or a related field, or building equivalent skills through coursework and projects."
   },
-  "read_at": 1796682746,
-  "tech": "Data",
-  "title": "Data Analyst Intern - Spring 2027",
+  "read_at": 1796778049,
+  "tech": "Software",
+  "title": "Software Engineering Intern",
   "us": true,
-  "was": "needs review: degree"
+  "was": "needs review: degree, sponsorship"
  },
- "wonder|process and data analysis engineer intern": {
-  "company": "Wonder",
+ "viavi solutions|software engineer intern": {
+  "company": "Viavi Solutions",
   "confidence": 85,
-  "jd_hash": "956da974986b0165",
+  "jd_hash": "78f0fcc4e4cc862a",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
    "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
+   "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a degree in Data Science, Industrial Engineering, Business Analytics, Operations Research, Computer Science, or a related quantitative field (preferred, not required)",
-   "sponsorship": "As a matter of company policy, Wonder does not sponsor applicants for employment visa status for this role."
+   "degree": "Currently pursuing a degree in Computer Science, Computer Engineering, Electrical Engineering or a related field, with at least two years of undergraduate study completed."
   },
-  "read_at": 1796678123,
-  "tech": "Data",
-  "title": "Process and Data Analysis Engineer Intern",
+  "read_at": 1796778049,
+  "tech": "Software",
+  "title": "Software Engineer Intern",
   "us": true,
-  "was": "needs review: degree"
+  "was": "fails: degree"
  }
 }
