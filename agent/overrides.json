@@ -20,6 +20,27 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
+ "asml|algorithm deep learning intern": {
+  "company": "ASML",
+  "confidence": 93,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a master's degree or PhD in Computer Science, Electrical Engineering, Computer Engineering, Data Science, Artificial Intelligence, or a related technical field."
+  },
+  "read_at": 1796871307,
+  "tech": "AI/ML",
+  "title": "Algorithm/Deep Learning Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "autonomique|robotics physical ai manipulation intern": {
   "company": "Autonomique",
   "confidence": 95,
@@ -38,29 +59,6 @@
   "read_at": 1796791960,
   "tech": "AI/ML",
   "title": "Robotics/Physical AI Manipulation Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "elevance health|graduate clinical analytics intern": {
-  "company": "Elevance Health",
-  "confidence": 88,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a Graduate program of study in Business, Public Health, Business Analytics, Public Policy, Health Informatics, Data Analytics or related degree at an accredited college/university.",
-   "grad": "Graduation date between August 2027 to May 2028.",
-   "sponsorship": "Students must be authorized to work in the U.S. without future visa sponsorship requirements."
-  },
-  "read_at": 1796846234,
-  "tech": "Data",
-  "title": "Graduate Clinical Analytics Intern",
   "us": true,
   "was": "unverified: no job description"
  },
@@ -85,28 +83,51 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "geico|tdp software and ai intern": {
-  "company": "GEICO",
-  "confidence": 88,
-  "jd_hash": null,
+ "goaly|ai research scientist intern": {
+  "company": "Goaly",
+  "confidence": 95,
+  "jd_hash": "56e7eee788f0a3eb",
   "labels": {
    "citizenship": "not_required",
-   "cpt": "silent",
+   "cpt": "welcome",
    "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
+   "grad": "not_stated",
+   "sponsorship": "sponsors"
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a Bachelor's or Master's degree in Computer Science, Computer Engineering, Physics, Data Science, Machine Learning or other relevant engineering major, with expected graduation between December 2027 and May 2028.",
-   "grad": "Currently pursuing a Bachelor's or Master's degree in Computer Science, Computer Engineering, Physics, Data Science, Machine Learning or other relevant engineering major, with expected graduation between December 2027 and May 2028.",
-   "sponsorship": "At this time, GEICO will not sponsor a new applicant for employment authorization for this position."
+   "cpt": "H-1B sponsorship available; OPT/CPT candidates welcome.",
+   "degree": "This Summer 2027 internship is designed for PhD and MS students, as well as candidates with an equivalent record of original research.",
+   "sponsorship": "- Visa sponsorship: H-1B and OPT/CPT support available, with immigration counsel."
   },
-  "read_at": 1796779849,
-  "tech": "Software",
-  "title": "TDP Software and AI Intern",
+  "read_at": 1796871307,
+  "tech": "AI/ML",
+  "title": "AI Research Scientist Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: sponsorship"
+ },
+ "goaly|applied ai engineer intern": {
+  "company": "Goaly",
+  "confidence": 95,
+  "jd_hash": "381b0765db95d2ad",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "sponsors"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "H-1B sponsorship available; OPT/CPT candidates welcome.",
+   "degree": "This internship is designed for exceptional students currently pursuing a bachelor's or master's degree, or showing equivalent ability through what they've built.",
+   "sponsorship": "- Visa sponsorship: H-1B and OPT/CPT support available, with immigration counsel."
+  },
+  "read_at": 1796871307,
+  "tech": "AI/ML",
+  "title": "Applied AI Engineer Intern",
+  "us": true,
+  "was": "needs review: sponsorship"
  },
  "idaho national laboratory|gamma neutron imaging intern summer 2027": {
   "company": "Idaho National Laboratory",
@@ -127,27 +148,6 @@
   "read_at": 1796783450,
   "tech": "Software",
   "title": "Gamma/Neutron Imaging Intern - Summer 2027",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
- "kentucky farm bureau|business research assistant intern": {
-  "company": "Kentucky Farm Bureau",
-  "confidence": 85,
-  "jd_hash": "cd5ccf635bc54e75",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in college level classes."
-  },
-  "read_at": 1796795934,
-  "tech": "Data",
-  "title": "Business Research Assistant Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
@@ -174,7 +174,7 @@
   "us": true,
   "was": "match"
  },
- "lanteris space|intern 300 flight software engineering": {
+ "lanteris space|flight software engineering intern": {
   "company": "Lanteris Space",
   "confidence": 88,
   "jd_hash": "4504ea9cf3afc89d",
@@ -190,13 +190,13 @@
    "degree": "Currently enrolled in a bachelor's degree program in Computer Science, Software Engineering, or a related field with completion of 2 years or more, or currently enrolled in a master's degree program in Computer Science, Software Engineering, or a related field.",
    "sponsorship": "The Company is not able to provide employment-based visa sponsorship for this position, either now or in the future."
   },
-  "read_at": 1796846234,
+  "read_at": 1796871307,
   "tech": "Software",
-  "title": "Intern, 300 Flight Software Engineering",
+  "title": "Flight Software Engineering Intern",
   "us": true,
   "was": "needs review: citizenship, degree"
  },
- "lanteris space|intern flight software integrated computer unit icu": {
+ "lanteris space|flight software intern integrated computer unit icu": {
   "company": "Lanteris Space",
   "confidence": 88,
   "jd_hash": "4504ea9cf3afc89d",
@@ -209,12 +209,12 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Minimum Requirements: Currently enrolled in a bachelor's degree program in Computer Science, Software Engineering, or a related field with completion of 2 years or more, or currently enrolled in a master's degree program in Computer Science, Software Engineering, or a related field.",
+   "degree": "Currently enrolled in a bachelor's degree program in Computer Science, Software Engineering, or a related field with completion of 2 years or more, or currently enrolled in a master's degree program in Computer Science, Software Engineering, or a related field.",
    "sponsorship": "The Company is not able to provide employment-based visa sponsorship for this position, either now or in the future."
   },
-  "read_at": 1796846234,
+  "read_at": 1796871307,
   "tech": "Software",
-  "title": "Intern, Flight Software Integrated Computer Unit (ICU)",
+  "title": "Flight Software Intern, Integrated Computer Unit (ICU)",
   "us": true,
   "was": "needs review: citizenship, degree"
  },
@@ -239,8 +239,31 @@
   "us": true,
   "was": "needs review: degree"
  },
- "meta|embodied ai intern advanced manufacturing": {
-  "company": "Meta",
+ "motorola solutions|edge ai engineer intern": {
+  "company": "Motorola Solutions",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "Must be a US Citizen, permanent resident or be an MS student with work authorization (F1 Visa on CPT accepted only for masters-level students).",
+   "degree": "Pursuing a Bachelor's or Master's degree in Computer Science, Computer Engineering or related field.",
+   "grad": "Must graduate on or after December 2027."
+  },
+  "read_at": 1796871307,
+  "tech": "AI/ML",
+  "title": "Edge AI Engineer Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "roche|rds sequencing network intern sequencing software chapter": {
+  "company": "Roche",
   "confidence": 92,
   "jd_hash": null,
   "labels": {
@@ -252,34 +275,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently has, or is in the process of obtaining, a Bachelor's, Master's or PhD degree in Computer Science, Electrical Engineering, Mechanical Engineering, Robotics, Mechatronics or a related field"
+   "degree": "Must be pursuing a Master's Degree (enrolled student)."
   },
-  "read_at": 1796778049,
-  "tech": "AI/ML",
-  "title": "Embodied AI Intern - Advanced Manufacturing",
+  "read_at": 1796871307,
+  "tech": "Software",
+  "title": "RDS Sequencing Network Intern - Sequencing Software Chapter",
   "us": true,
   "was": "unverified: no job description"
- },
- "nebo|full stack engineer intern": {
-  "company": "Nebo",
-  "confidence": 88,
-  "jd_hash": "cbf6ad6f88bf4fcb",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a computer science or related program"
-  },
-  "read_at": 1796778049,
-  "tech": "Software",
-  "title": "Full Stack Engineer Intern",
-  "us": true,
-  "was": "needs review: degree"
  },
  "samsung research america|machine learning research engineer intern ai agent security": {
   "company": "Samsung Research America",
@@ -302,10 +304,10 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "the american housing corporation|software engineering intern": {
-  "company": "The American Housing Corporation",
+ "stifel|data analyst intern summer 2027": {
+  "company": "Stifel",
   "confidence": 90,
-  "jd_hash": "02376f1c0e54a9d1",
+  "jd_hash": "c51ab49b8a63de29",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -315,33 +317,12 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a degree in computer science, software engineering, or a related field, or building equivalent skills through coursework and projects."
+   "degree": "Currently pursuing a degree in Information Technology, Computer Science, Finance, Business, or a related field with at least one year of college completed."
   },
-  "read_at": 1796778049,
-  "tech": "Software",
-  "title": "Software Engineering Intern",
+  "read_at": 1796871307,
+  "tech": "Data",
+  "title": "Data Analyst Intern - Summer 2027",
   "us": true,
-  "was": "needs review: degree, sponsorship"
- },
- "viavi solutions|software engineer intern": {
-  "company": "Viavi Solutions",
-  "confidence": 85,
-  "jd_hash": "78f0fcc4e4cc862a",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a degree in Computer Science, Computer Engineering, Electrical Engineering or a related field, with at least two years of undergraduate study completed."
-  },
-  "read_at": 1796778049,
-  "tech": "Software",
-  "title": "Software Engineer Intern",
-  "us": true,
-  "was": "fails: degree"
+  "was": "needs review: degree"
  }
 }
