@@ -1,25 +1,4 @@
 {
- "analog devices|enterprise applications management intern": {
-  "company": "Analog Devices",
-  "confidence": 88,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a Bachelor's or Master's Degree in Computer Science, Information Technology, Information Systems, or a related field."
-  },
-  "read_at": 1796781650,
-  "tech": "Software",
-  "title": "Enterprise Applications Management Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
  "asml|algorithm deep learning intern": {
   "company": "ASML",
   "confidence": 93,
@@ -217,6 +196,27 @@
   "title": "Flight Software Intern, Integrated Computer Unit (ICU)",
   "us": true,
   "was": "needs review: citizenship, degree"
+ },
+ "mass general brigham|digital research ai co op": {
+  "company": "Mass General Brigham",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in an undergraduate or graduate program (e.g., computer science, data science, engineering, biomedical informatics, public health, or related field)"
+  },
+  "read_at": 1796874908,
+  "tech": "AI/ML",
+  "title": "Digital Research AI Co-op",
+  "us": true,
+  "was": "unverified: no job description"
  },
  "mercury|software engineer intern": {
   "company": "Mercury",
