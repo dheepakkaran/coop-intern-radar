@@ -41,6 +41,27 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "genentech|2027 fall intern multiple teams": {
+  "company": "Genentech",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be pursuing a Master's Degree (enrolled student)."
+  },
+  "read_at": 1796921374,
+  "tech": "AI/ML",
+  "title": "2027 Fall Intern - Multiple Teams",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "goaly|ai research scientist intern": {
   "company": "Goaly",
   "confidence": 95,
@@ -324,5 +345,24 @@
   "title": "Summer 2027 Corporate Intern: APD Automation Engineer - Masters",
   "us": true,
   "was": "needs review: sponsorship, degree"
+ },
+ "world mechanics|fellow": {
+  "company": "World Mechanics",
+  "confidence": 85,
+  "jd_hash": "3cf2328ad5bbd63d",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {},
+  "read_at": 1796921374,
+  "tech": "AI/ML",
+  "title": "Fellow",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  }
 }
