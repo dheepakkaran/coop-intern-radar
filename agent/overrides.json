@@ -41,6 +41,27 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "excellus bcbs|ai engineering college intern": {
+  "company": "Excellus BCBS",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "The Spring College Internship is a paid internship experience that provides undergraduate and graduate students with the opportunity to attend development workshops, network, and be part of our company."
+  },
+  "read_at": 1796945137,
+  "tech": "AI/ML",
+  "title": "AI Engineering College Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "genentech|2027 fall intern multiple teams": {
   "company": "Genentech",
   "confidence": 90,
@@ -130,6 +151,51 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
+ "idaho national laboratory|gamma neutron imaging intern summer 2027": {
+  "company": "Idaho National Laboratory",
+  "confidence": 85,
+  "jd_hash": "f75a8929aceb6c6b",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "Authorization to work in the U.S. (including CPT and OPT)",
+   "degree": "Enrolled full time in a Undergraduate Junior/Senior level degree program, Master degree program, or Doctorate degree program, at an accredited college/university studying Nuclear Engineering or Electrical Engineering with a Nuclear Focus or closely related."
+  },
+  "read_at": 1796783450,
+  "tech": "Software",
+  "title": "Gamma/Neutron Imaging Intern - Summer 2027",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "john deere|data science and engineering student intern": {
+  "company": "John Deere",
+  "confidence": 90,
+  "jd_hash": "58f9d1c428b79693",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Ideally, you will be Pursuing a Bachelor's, Master's, or PhD degree in an analytical discipline including but not limited to Computer Science, Data Science, Engineering, Math, or Statistics",
+   "grad": "Graduation date of Spring of 2028 or later.",
+   "sponsorship": "VISA Sponsorship is NOT available for this position"
+  },
+  "read_at": 1796945137,
+  "tech": "Data",
+  "title": "Data Science and Engineering Student Intern",
+  "us": true,
+  "was": "needs review: sponsorship, grad"
+ },
  "kla|edge ai smart sensors intern": {
   "company": "KLA",
   "confidence": 85,
@@ -216,31 +282,10 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "mercury|software engineer intern": {
-  "company": "Mercury",
-  "confidence": 93,
-  "jd_hash": "3b5ffdbde6c29297",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Our internship program is intended for individuals who are currently enrolled in an academic program (undergraduate, graduate, etc.)."
-  },
-  "read_at": 1796778049,
-  "tech": "Software",
-  "title": "Software Engineer Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "motorola solutions|edge ai engineer intern": {
   "company": "Motorola Solutions",
-  "confidence": 92,
-  "jd_hash": null,
+  "confidence": 93,
+  "jd_hash": "036c9818003ced2f",
   "labels": {
    "citizenship": "not_required",
    "cpt": "welcome",
@@ -254,11 +299,11 @@
    "degree": "Pursuing a Bachelor's or Master's degree in Computer Science, Computer Engineering or related field.",
    "grad": "Must graduate on or after December 2027."
   },
-  "read_at": 1796871307,
+  "read_at": 1796945137,
   "tech": "AI/ML",
   "title": "Edge AI Engineer Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: citizenship"
  },
  "roche|rds sequencing network intern sequencing software chapter": {
   "company": "Roche",
@@ -280,6 +325,27 @@
   "title": "RDS Sequencing Network Intern - Sequencing Software Chapter",
   "us": true,
   "was": "unverified: no job description"
+ },
+ "samsung research america internship|2027 summer intern software engineer knox security": {
+  "company": "Samsung Research America Internship",
+  "confidence": 85,
+  "jd_hash": "13c19cda06676411",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pusuring a M.S. or Ph.D. in Computer Science, Electrical & Computer Engineering or relevant fields"
+  },
+  "read_at": 1796945137,
+  "tech": "Software",
+  "title": "2027 Summer Intern, Software Engineer, Knox Security",
+  "us": true,
+  "was": "needs review: sponsorship"
  },
  "samsung research america|machine learning research engineer intern ai agent security": {
   "company": "Samsung Research America",
