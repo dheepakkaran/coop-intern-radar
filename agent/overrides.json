@@ -1,25 +1,4 @@
 {
- "asml|algorithm deep learning intern": {
-  "company": "ASML",
-  "confidence": 93,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a master's degree or PhD in Computer Science, Electrical Engineering, Computer Engineering, Data Science, Artificial Intelligence, or a related technical field."
-  },
-  "read_at": 1796871307,
-  "tech": "AI/ML",
-  "title": "Algorithm/Deep Learning Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
  "autonomique|robotics physical ai manipulation intern": {
   "company": "Autonomique",
   "confidence": 95,
@@ -107,28 +86,6 @@
   "title": "Applied AI Engineer Intern",
   "us": true,
   "was": "needs review: sponsorship"
- },
- "idaho national laboratory|gamma neutron imaging intern summer 2027": {
-  "company": "Idaho National Laboratory",
-  "confidence": 85,
-  "jd_hash": "f75a8929aceb6c6b",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "welcome",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "cpt": "Authorization to work in the U.S. (including CPT and OPT)",
-   "degree": "Enrolled full time in a Undergraduate Junior/Senior level degree program, Master degree program, or Doctorate degree program, at an accredited college/university studying Nuclear Engineering or Electrical Engineering with a Nuclear Focus or closely related."
-  },
-  "read_at": 1796783450,
-  "tech": "Software",
-  "title": "Gamma/Neutron Imaging Intern - Summer 2027",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
  },
  "kroll bond rating agency|quantitative modeling intern": {
   "company": "Kroll Bond Rating Agency",
@@ -324,5 +281,28 @@
   "title": "Data Analyst Intern - Summer 2027",
   "us": true,
   "was": "needs review: degree"
+ },
+ "walmart|summer 2027 corporate intern apd automation engineer masters": {
+  "company": "Walmart",
+  "confidence": 85,
+  "jd_hash": "4b97c129e57a3dfc",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "It is open to students graduating with a Master's Degree between December 2027 and August 2028.",
+   "grad": "It is open to students graduating with a Master's Degree between December 2027 and August 2028.",
+   "sponsorship": "IMMIGRATION SPONSORSHIP IS NOT AVAILABLE FOR THIS ROLE"
+  },
+  "read_at": 1796917774,
+  "tech": "Data",
+  "title": "Summer 2027 Corporate Intern: APD Automation Engineer - Masters",
+  "us": true,
+  "was": "needs review: sponsorship, degree"
  }
 }
