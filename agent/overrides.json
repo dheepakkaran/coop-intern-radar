@@ -193,6 +193,50 @@
   "us": true,
   "was": "needs review: citizenship, sponsorship, degree"
  },
+ "genius sports|engineering intern": {
+  "company": "Genius Sports",
+  "confidence": 88,
+  "jd_hash": "d1fd07812d757ae2",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Enrolled in an undergraduate or master's program with an expected graduation date in 2028",
+   "grad": "Enrolled in an undergraduate or master's program with an expected graduation date in 2028"
+  },
+  "read_at": 1797026178,
+  "tech": "Software",
+  "title": "Engineering Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "genius sports|summer engineering internship 2027": {
+  "company": "Genius Sports",
+  "confidence": 88,
+  "jd_hash": "d1fd07812d757ae2",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Enrolled in an undergraduate or master's program with an expected graduation date in 2028",
+   "grad": "Enrolled in an undergraduate or master's program with an expected graduation date in 2028"
+  },
+  "read_at": 1797026178,
+  "tech": "Software",
+  "title": "Summer Engineering Internship 2027",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "hewlett packard enterprise|cloud developer intern": {
   "company": "Hewlett Packard Enterprise",
   "confidence": 94,
