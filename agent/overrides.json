@@ -1,8 +1,8 @@
 {
- "autonomique|robotics physical ai manipulation intern": {
-  "company": "Autonomique",
-  "confidence": 95,
-  "jd_hash": null,
+ "atlas copco group|applications engineer intern ai": {
+  "company": "Atlas Copco Group",
+  "confidence": 88,
+  "jd_hash": "431eaf5739a3030f",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -12,13 +12,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Education: Currently enrolled in a Bachelor's, Master's, or PhD program in Robotics, Computer Science, Mechanical/Electrical Engineering, or a related field."
+   "degree": "Pursuing a degree in Software Engineering, Computer Science, or a related field from an accredited university."
   },
-  "read_at": 1796791960,
+  "read_at": 1796996273,
   "tech": "AI/ML",
-  "title": "Robotics/Physical AI Manipulation Intern",
+  "title": "Applications Engineer Intern - AI",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: degree"
  },
  "basecamp research|ai for biology fellow": {
   "company": "Basecamp Research",
@@ -106,8 +106,8 @@
  },
  "genentech|2027 summer intern multimodal ai lab automation": {
   "company": "Genentech",
-  "confidence": 93,
-  "jd_hash": null,
+  "confidence": 95,
+  "jd_hash": "7b599b4d92c0e747",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -119,16 +119,16 @@
   "quotes": {
    "degree": "Must be pursuing a Master's Degree (enrolled student)."
   },
-  "read_at": 1796954578,
+  "read_at": 1796996273,
   "tech": "AI/ML",
   "title": "2027 Summer Intern - Multimodal AI - Lab Automation",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: degree"
  },
  "general dynamics information technology|artificial intelligence machine learning intern defense agencies": {
   "company": "General Dynamics Information Technology",
-  "confidence": 90,
-  "jd_hash": null,
+  "confidence": 88,
+  "jd_hash": "e73b5566f677fb56",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -141,11 +141,11 @@
    "degree": "Currently enrolled in an associate's, bachelor's or master's degree program in computer science, IT, engineering, or other STEM field from a United States-based college or university.",
    "sponsorship": "Sponsorship is not available for this role."
   },
-  "read_at": 1796948992,
+  "read_at": 1796996273,
   "tech": "AI/ML",
   "title": "Artificial Intelligence/Machine Learning Intern - Defense Agencies",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: citizenship, sponsorship"
  },
  "general dynamics information technology|cloud developer intern": {
   "company": "General Dynamics Information Technology",
@@ -169,6 +169,27 @@
   "title": "Cloud Developer Intern",
   "us": true,
   "was": "needs review: citizenship, sponsorship, degree"
+ },
+ "hewlett packard enterprise|cloud developer intern": {
+  "company": "Hewlett Packard Enterprise",
+  "confidence": 94,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Working towards a Bachelor's and/or Master's degree with a focus in computer science, computer engineering, software development, or other IT related field."
+  },
+  "read_at": 1796996273,
+  "tech": "Software",
+  "title": "Cloud Developer Intern",
+  "us": true,
+  "was": "unverified: no job description"
  },
  "hyundai motor company|adas perception machine learning engineering intern": {
   "company": "Hyundai Motor Company",
@@ -235,10 +256,10 @@
   "us": true,
   "was": "needs review: sponsorship, grad"
  },
- "kla|edge ai smart sensors intern": {
-  "company": "KLA",
-  "confidence": 85,
-  "jd_hash": null,
+ "komatsu|robotics intern": {
+  "company": "Komatsu",
+  "confidence": 88,
+  "jd_hash": "fc97786352856af8",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -248,13 +269,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Base Pay Range: $21.00 - $29.00 per hour based on pursuit of a Bachelors and Masters"
+   "degree": "Currently pursuing Master of Science degree in Robotics Systems Development, Robotics, Computer Vision, Electrical Engineering, Computer Engineering"
   },
-  "read_at": 1796919574,
-  "tech": "AI/ML",
-  "title": "Edge AI / Smart Sensors Intern",
+  "read_at": 1796996273,
+  "tech": "Software",
+  "title": "Robotics Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: degree"
  },
  "labcorp|tax treasury risk management data science analytics intern treasury risk management data science analytics": {
   "company": "LabCorp",
@@ -278,49 +299,26 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "lanteris space|flight software engineering intern": {
-  "company": "Lanteris Space",
-  "confidence": 88,
-  "jd_hash": "4504ea9cf3afc89d",
+ "nvidia|segment sales intern nvidia cloud partner summer 2027": {
+  "company": "NVIDIA",
+  "confidence": 93,
+  "jd_hash": "8eb9dc5a15be9a26",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
    "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
+   "sponsorship": "silent"
   },
-  "now": "match",
+  "now": "not an AI/ML, Data or Software role",
   "quotes": {
-   "degree": "Currently enrolled in a bachelor's degree program in Computer Science, Software Engineering, or a related field with completion of 2 years or more, or currently enrolled in a master's degree program in Computer Science, Software Engineering, or a related field.",
-   "sponsorship": "The Company is not able to provide employment-based visa sponsorship for this position, either now or in the future."
+   "degree": "Currently pursuing a Bachelor's, Master's, or MBA degree in business, economics, finance, engineering, computer science, or a related field."
   },
-  "read_at": 1796871307,
-  "tech": "Software",
-  "title": "Flight Software Engineering Intern",
+  "read_at": 1796996273,
+  "tech": null,
+  "title": "Segment Sales Intern, NVIDIA Cloud Partner - Summer 2027",
   "us": true,
-  "was": "needs review: citizenship, degree"
- },
- "lanteris space|flight software intern integrated computer unit icu": {
-  "company": "Lanteris Space",
-  "confidence": 88,
-  "jd_hash": "4504ea9cf3afc89d",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a bachelor's degree program in Computer Science, Software Engineering, or a related field with completion of 2 years or more, or currently enrolled in a master's degree program in Computer Science, Software Engineering, or a related field.",
-   "sponsorship": "The Company is not able to provide employment-based visa sponsorship for this position, either now or in the future."
-  },
-  "read_at": 1796871307,
-  "tech": "Software",
-  "title": "Flight Software Intern, Integrated Computer Unit (ICU)",
-  "us": true,
-  "was": "needs review: citizenship, degree"
+  "was": "match"
  },
  "post holdings|sap programming abap intern": {
   "company": "Post Holdings",
@@ -382,6 +380,49 @@
   "read_at": 1796871307,
   "tech": "Data",
   "title": "Data Analyst Intern - Summer 2027",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "tiktok|machine learning engineer intern tiktok privacy and security": {
+  "company": "TikTok",
+  "confidence": 85,
+  "jd_hash": "19b409f2de437afa",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a Master in CS, CE, ML or a related technical discipline."
+  },
+  "read_at": 1796996273,
+  "tech": "AI/ML",
+  "title": "Machine Learning Engineer Intern - TikTok Privacy and Security",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "trimble|devops engineering intern": {
+  "company": "Trimble",
+  "confidence": 91,
+  "jd_hash": "6469f84676b9c946",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a degree in Computer Science, Engineering, or other related field",
+   "sponsorship": "Applicants must be legally authorized to work in the United States without the need for employer sponsorship, now or in the future."
+  },
+  "read_at": 1796996273,
+  "tech": "Software",
+  "title": "DevOps Engineering Intern",
   "us": true,
   "was": "needs review: degree"
  },
