@@ -299,28 +299,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "labcorp|tax treasury risk management data science analytics intern treasury risk management data science analytics": {
-  "company": "LabCorp",
-  "confidence": 90,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Current enrollment in a Bachelor's or Master's degree program.",
-   "sponsorship": "This position is not eligible for visa sponsorship now or in the future."
-  },
-  "read_at": 1796954578,
-  "tech": "Data",
-  "title": "Tax, Treasury & Risk Management Data Science & Analytics Intern - Treasury & Risk Management - Data Science & Analytics",
-  "us": true,
-  "was": "unverified: no job description"
- },
  "nvidia|segment sales intern nvidia cloud partner summer 2027": {
   "company": "NVIDIA",
   "confidence": 93,
