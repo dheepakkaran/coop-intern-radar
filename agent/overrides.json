@@ -105,6 +105,28 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
+ "general dynamics information technology|artificial intelligence machine learning intern defense agencies": {
+  "company": "General Dynamics Information Technology",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in an associate's, bachelor's or master's degree program in computer science, IT, engineering, or other STEM field from a United States-based college or university.",
+   "sponsorship": "Sponsorship is not available for this role."
+  },
+  "read_at": 1796948992,
+  "tech": "AI/ML",
+  "title": "Artificial Intelligence/Machine Learning Intern - Defense Agencies",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "general dynamics information technology|summer 2027 cloud developer intern": {
   "company": "General Dynamics Information Technology",
   "confidence": 90,
@@ -173,9 +195,9 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "john deere|data science and engineering student intern": {
+ "john deere|student data science and engineering intern data science and engineering": {
   "company": "John Deere",
-  "confidence": 90,
+  "confidence": 88,
   "jd_hash": "58f9d1c428b79693",
   "labels": {
    "citizenship": "not_required",
@@ -190,9 +212,9 @@
    "grad": "Graduation date of Spring of 2028 or later.",
    "sponsorship": "VISA Sponsorship is NOT available for this position"
   },
-  "read_at": 1796945137,
+  "read_at": 1796948992,
   "tech": "Data",
-  "title": "Data Science and Engineering Student Intern",
+  "title": "Student Data Science and Engineering Intern - Data Science and Engineering",
   "us": true,
   "was": "needs review: sponsorship, grad"
  },
@@ -326,27 +348,6 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "samsung research america internship|2027 summer intern software engineer knox security": {
-  "company": "Samsung Research America Internship",
-  "confidence": 85,
-  "jd_hash": "13c19cda06676411",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pusuring a M.S. or Ph.D. in Computer Science, Electrical & Computer Engineering or relevant fields"
-  },
-  "read_at": 1796945137,
-  "tech": "Software",
-  "title": "2027 Summer Intern, Software Engineer, Knox Security",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
  "samsung research america|machine learning research engineer intern ai agent security": {
   "company": "Samsung Research America",
   "confidence": 85,
@@ -365,6 +366,27 @@
   "read_at": 1796791960,
   "tech": "AI/ML",
   "title": "Machine Learning Research Engineer Intern - AI Agent Security",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
+ "samsung research america|software engineer intern knox security": {
+  "company": "Samsung Research America",
+  "confidence": 88,
+  "jd_hash": "13c19cda06676411",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pusuring a M.S. or Ph.D. in Computer Science, Electrical & Computer Engineering or relevant fields"
+  },
+  "read_at": 1796948992,
+  "tech": "Software",
+  "title": "Software Engineer Intern - Knox Security",
   "us": true,
   "was": "needs review: sponsorship"
  },
