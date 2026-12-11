@@ -42,6 +42,28 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "barr|internship gis hybrid": {
+  "company": "Barr",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Education: pursuing a bachelor's or master's degree in GIS, geography, environmental science, or a related field.",
+   "sponsorship": "Must be legally authorized to work in the United States without the need for sponsorship by Barr, now or in the future."
+  },
+  "read_at": 1797024378,
+  "tech": "Data",
+  "title": "Internship \u2013 GIS (Hybrid)",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "basecamp research|ai for biology fellow": {
   "company": "Basecamp Research",
   "confidence": 85,
@@ -102,27 +124,6 @@
   "read_at": 1796945137,
   "tech": "AI/ML",
   "title": "AI Engineering College Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "excellus bcbs|college intern ai engineering": {
-  "company": "Excellus BCBS",
-  "confidence": 90,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "High School diploma along with proof of continuous college enrollment (enrolled in a full-time undergraduate or graduate degree program)."
-  },
-  "read_at": 1796954578,
-  "tech": "AI/ML",
-  "title": "College Intern - AI Engineering",
   "us": true,
   "was": "unverified: no job description"
  },
@@ -320,27 +321,6 @@
   "us": true,
   "was": "match"
  },
- "post holdings|sap programming abap intern": {
-  "company": "Post Holdings",
-  "confidence": 88,
-  "jd_hash": "3ee6b42874cced3e",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a degree in Computer Science, Software Engineering, MIS, or a related field"
-  },
-  "read_at": 1796954578,
-  "tech": "Software",
-  "title": "SAP Programming/ABAP Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "samsung research america|software engineer intern knox security": {
   "company": "Samsung Research America",
   "confidence": 88,
@@ -425,6 +405,27 @@
   "title": "DevOps Engineering Intern",
   "us": true,
   "was": "needs review: degree"
+ },
+ "vt industries|software qa intern": {
+  "company": "VT Industries",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Entering Sophomore, Junior, Senior year or Masters Level"
+  },
+  "read_at": 1797024378,
+  "tech": "Software",
+  "title": "Software QA Intern",
+  "us": true,
+  "was": "unverified: no job description"
  },
  "walmart|corporate intern apd automation engineer": {
   "company": "Walmart",
