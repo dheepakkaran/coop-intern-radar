@@ -1,4 +1,26 @@
 {
+ "adobe|design engineer intern": {
+  "company": "Adobe",
+  "confidence": 95,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a Bachelor's or Master's program and graduating between December 2027 and June 2028.",
+   "grad": "Currently enrolled in a Bachelor's or Master's program and graduating between December 2027 and June 2028."
+  },
+  "read_at": 1796998073,
+  "tech": "Software",
+  "title": "Design Engineer Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "atlas copco group|applications engineer intern ai": {
   "company": "Atlas Copco Group",
   "confidence": 88,
