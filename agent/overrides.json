@@ -20,9 +20,30 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "epri|energy supply student internship data analytics and data science intern": {
-  "company": "EPRI",
-  "confidence": 88,
+ "basecamp research|ai for biology fellow": {
+  "company": "Basecamp Research",
+  "confidence": 85,
+  "jd_hash": "c2e16e815101074d",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "We welcome postgraduates, researchers, PhD students and postdoctoral researchers with a deep interest in biological AI and a strong background in machine learning, computational biology or related fields."
+  },
+  "read_at": 1796954578,
+  "tech": "AI/ML",
+  "title": "AI for Biology Fellow",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "cdphp|college intern ai engineering": {
+  "company": "CDPHP",
+  "confidence": 90,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
@@ -33,11 +54,11 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Be in their junior or senior year as an undergraduate or in a graduate school as a master's or Ph.D. candidate."
+   "degree": "High School diploma along with proof of continuous college enrollment (enrolled in a full-time undergraduate or graduate degree program)."
   },
-  "read_at": 1796846234,
-  "tech": "Data",
-  "title": "Energy Supply Student Internship: Data Analytics and Data Science Intern",
+  "read_at": 1796954578,
+  "tech": "AI/ML",
+  "title": "College Intern - AI Engineering",
   "us": true,
   "was": "unverified: no job description"
  },
@@ -62,31 +83,30 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "fortive|verification and validation intern": {
-  "company": "Fortive",
-  "confidence": 88,
-  "jd_hash": "fe4f5bdc38598783",
+ "excellus bcbs|college intern ai engineering": {
+  "company": "Excellus BCBS",
+  "confidence": 90,
+  "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
-   "grad": "fits",
+   "grad": "not_stated",
    "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a degree in Electrical Engineering or Computer Science, with an expected graduation date of December 2027 or later",
-   "grad": "Currently pursuing a degree in Electrical Engineering or Computer Science, with an expected graduation date of December 2027 or later"
+   "degree": "High School diploma along with proof of continuous college enrollment (enrolled in a full-time undergraduate or graduate degree program)."
   },
-  "read_at": 1796947191,
-  "tech": "Software",
-  "title": "Verification and Validation Intern",
+  "read_at": 1796954578,
+  "tech": "AI/ML",
+  "title": "College Intern - AI Engineering",
   "us": true,
-  "was": "not an AI/ML, Data or Software role"
+  "was": "unverified: no job description"
  },
- "genentech|2027 fall intern multiple teams": {
+ "genentech|2027 summer intern multimodal ai lab automation": {
   "company": "Genentech",
-  "confidence": 90,
+  "confidence": 93,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
@@ -99,11 +119,11 @@
   "quotes": {
    "degree": "Must be pursuing a Master's Degree (enrolled student)."
   },
-  "read_at": 1796921374,
+  "read_at": 1796954578,
   "tech": "AI/ML",
-  "title": "2027 Fall Intern - Multiple Teams",
+  "title": "2027 Summer Intern - Multimodal AI - Lab Automation",
   "us": true,
-  "was": "not an AI/ML, Data or Software role"
+  "was": "unverified: no job description"
  },
  "general dynamics information technology|artificial intelligence machine learning intern defense agencies": {
   "company": "General Dynamics Information Technology",
@@ -127,7 +147,7 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "general dynamics information technology|summer 2027 cloud developer intern": {
+ "general dynamics information technology|cloud developer intern": {
   "company": "General Dynamics Information Technology",
   "confidence": 90,
   "jd_hash": "1ec67cc431d435e2",
@@ -135,65 +155,62 @@
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
-   "grad": "not_stated",
+   "grad": "fits",
    "sponsorship": "no_sponsorship"
   },
   "now": "match",
   "quotes": {
    "degree": "Currently enrolled in an associate's, bachelor's or master's degree program in computer science, information technology, software engineering, computer engineering, cybersecurity, or another STEM field at a United States-based college or university.",
+   "grad": "Applicants should have a minimum of one semester remaining in their studies after their internship concludes.",
    "sponsorship": "Work visa sponsorship is not available for this role."
   },
-  "read_at": 1796929914,
+  "read_at": 1796954578,
   "tech": "Software",
-  "title": "Summer 2027 Cloud Developer Intern",
+  "title": "Cloud Developer Intern",
   "us": true,
   "was": "needs review: citizenship, sponsorship, degree"
  },
- "goaly|ai research scientist intern": {
-  "company": "Goaly",
-  "confidence": 95,
-  "jd_hash": "56e7eee788f0a3eb",
+ "hyundai motor company|adas perception machine learning engineering intern": {
+  "company": "Hyundai Motor Company",
+  "confidence": 90,
+  "jd_hash": "51440647cbd0cf53",
   "labels": {
    "citizenship": "not_required",
-   "cpt": "welcome",
+   "cpt": "silent",
    "degree": "ms_ok",
    "grad": "not_stated",
-   "sponsorship": "sponsors"
+   "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "cpt": "H-1B sponsorship available; OPT/CPT candidates welcome.",
-   "degree": "This Summer 2027 internship is designed for PhD and MS students, as well as candidates with an equivalent record of original research.",
-   "sponsorship": "- Visa sponsorship: H-1B and OPT/CPT support available, with immigration counsel."
+   "degree": "Currently pursuing a full-time engineering degree in computer science, computer engineering, data science, electrical engineering, robotics, or a related field of study"
   },
-  "read_at": 1796871307,
+  "read_at": 1796954578,
   "tech": "AI/ML",
-  "title": "AI Research Scientist Intern",
+  "title": "ADAS Perception & Machine Learning Engineering Intern",
   "us": true,
-  "was": "needs review: sponsorship"
+  "was": "needs review: sponsorship, degree"
  },
- "goaly|applied ai engineer intern": {
-  "company": "Goaly",
-  "confidence": 95,
-  "jd_hash": "381b0765db95d2ad",
+ "idemia|full stack software engineer intern": {
+  "company": "IDEMIA",
+  "confidence": 90,
+  "jd_hash": "7effc059113f30ec",
   "labels": {
    "citizenship": "not_required",
-   "cpt": "welcome",
+   "cpt": "silent",
    "degree": "ms_ok",
    "grad": "not_stated",
-   "sponsorship": "sponsors"
+   "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "cpt": "H-1B sponsorship available; OPT/CPT candidates welcome.",
-   "degree": "This internship is designed for exceptional students currently pursuing a bachelor's or master's degree, or showing equivalent ability through what they've built.",
-   "sponsorship": "- Visa sponsorship: H-1B and OPT/CPT support available, with immigration counsel."
+   "degree": "Currently pursuing a degree in Computer Science, Software Engineering, or a related field."
   },
-  "read_at": 1796871307,
-  "tech": "AI/ML",
-  "title": "Applied AI Engineer Intern",
+  "read_at": 1796954578,
+  "tech": "Software",
+  "title": "Full Stack Software Engineer Intern",
   "us": true,
-  "was": "needs review: sponsorship"
+  "was": "needs review: degree"
  },
  "john deere|student data science and engineering intern data science and engineering": {
   "company": "John Deere",
@@ -236,6 +253,28 @@
   "read_at": 1796919574,
   "tech": "AI/ML",
   "title": "Edge AI / Smart Sensors Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "labcorp|tax treasury risk management data science analytics intern treasury risk management data science analytics": {
+  "company": "LabCorp",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Current enrollment in a Bachelor's or Master's degree program.",
+   "sponsorship": "This position is not eligible for visa sponsorship now or in the future."
+  },
+  "read_at": 1796954578,
+  "tech": "Data",
+  "title": "Tax, Treasury & Risk Management Data Science & Analytics Intern - Treasury & Risk Management - Data Science & Analytics",
   "us": true,
   "was": "unverified: no job description"
  },
@@ -283,10 +322,10 @@
   "us": true,
   "was": "needs review: citizenship, degree"
  },
- "mass general brigham|digital research ai co op": {
-  "company": "Mass General Brigham",
-  "confidence": 85,
-  "jd_hash": null,
+ "post holdings|sap programming abap intern": {
+  "company": "Post Holdings",
+  "confidence": 88,
+  "jd_hash": "3ee6b42874cced3e",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -296,78 +335,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently enrolled in an undergraduate or graduate program (e.g., computer science, data science, engineering, biomedical informatics, public health, or related field)"
+   "degree": "Currently pursuing a degree in Computer Science, Software Engineering, MIS, or a related field"
   },
-  "read_at": 1796874908,
-  "tech": "AI/ML",
-  "title": "Digital Research AI Co-op",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "motorola solutions|edge ai engineer intern": {
-  "company": "Motorola Solutions",
-  "confidence": 93,
-  "jd_hash": "036c9818003ced2f",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "welcome",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "cpt": "Must be a US Citizen, permanent resident or be an MS student with work authorization (F1 Visa on CPT accepted only for masters-level students).",
-   "degree": "Pursuing a Bachelor's or Master's degree in Computer Science, Computer Engineering or related field.",
-   "grad": "Must graduate on or after December 2027."
-  },
-  "read_at": 1796945137,
-  "tech": "AI/ML",
-  "title": "Edge AI Engineer Intern",
-  "us": true,
-  "was": "needs review: citizenship"
- },
- "roche|rds sequencing network intern sequencing software chapter": {
-  "company": "Roche",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Must be pursuing a Master's Degree (enrolled student)."
-  },
-  "read_at": 1796871307,
+  "read_at": 1796954578,
   "tech": "Software",
-  "title": "RDS Sequencing Network Intern - Sequencing Software Chapter",
+  "title": "SAP Programming/ABAP Intern",
   "us": true,
-  "was": "unverified: no job description"
- },
- "samsung research america|machine learning research engineer intern ai agent security": {
-  "company": "Samsung Research America",
-  "confidence": 85,
-  "jd_hash": "690c57b40e50009c",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a MS or Ph.D. in Computer Science, Electrical & Computer Engineering or a related field (M.S. students with first-author publications will be considered)"
-  },
-  "read_at": 1796791960,
-  "tech": "AI/ML",
-  "title": "Machine Learning Research Engineer Intern - AI Agent Security",
-  "us": true,
-  "was": "needs review: sponsorship"
+  "was": "needs review: degree"
  },
  "samsung research america|software engineer intern knox security": {
   "company": "Samsung Research America",
@@ -433,24 +407,5 @@
   "title": "Corporate Intern: APD Automation Engineer",
   "us": true,
   "was": "needs review: sponsorship, degree"
- },
- "world mechanics|fellow": {
-  "company": "World Mechanics",
-  "confidence": 85,
-  "jd_hash": "3cf2328ad5bbd63d",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "unclear",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {},
-  "read_at": 1796921374,
-  "tech": "AI/ML",
-  "title": "Fellow",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
  }
 }
