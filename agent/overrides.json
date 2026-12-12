@@ -1,25 +1,24 @@
 {
- "adobe|design engineer intern": {
-  "company": "Adobe",
-  "confidence": 95,
+ "asml|euv software engineer intern": {
+  "company": "ASML",
+  "confidence": 85,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
-   "grad": "fits",
+   "grad": "not_stated",
    "sponsorship": "silent"
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently enrolled in a Bachelor's or Master's program and graduating between December 2027 and June 2028.",
-   "grad": "Currently enrolled in a Bachelor's or Master's program and graduating between December 2027 and June 2028."
+   "degree": "Pursuit of a Graduate MS or Ph.D in relevant field is a plus."
   },
-  "read_at": 1796998073,
+  "read_at": 1797093464,
   "tech": "Software",
-  "title": "Design Engineer Intern",
+  "title": "EUV Software Engineer Intern",
   "us": true,
-  "was": "not an AI/ML, Data or Software role"
+  "was": "unverified: no job description"
  },
  "atlas copco group|applications engineer intern ai": {
   "company": "Atlas Copco Group",
@@ -42,95 +41,33 @@
   "us": true,
   "was": "needs review: degree"
  },
- "barr|internship gis hybrid": {
-  "company": "Barr",
+ "bristol myers squibb|data science intern ms phd": {
+  "company": "Bristol Myers Squibb",
   "confidence": 90,
-  "jd_hash": null,
+  "jd_hash": "911319cbfb3da810",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
-   "grad": "not_stated",
+   "grad": "fits",
    "sponsorship": "no_sponsorship"
   },
   "now": "match",
   "quotes": {
-   "degree": "Education: pursuing a bachelor's or master's degree in GIS, geography, environmental science, or a related field.",
-   "sponsorship": "Must be legally authorized to work in the United States without the need for sponsorship by Barr, now or in the future."
+   "degree": "-Currently in a quantitative sciences graduate program (Computer Science, Math's, Computational Biology, Data Science, Biomedical Informatics, Statistics or related fields), and should not have graduated from the program before the end of internship (Aug 2027)",
+   "grad": "-Currently in a quantitative sciences graduate program (Computer Science, Math's, Computational Biology, Data Science, Biomedical Informatics, Statistics or related fields), and should not have graduated from the program before the end of internship (Aug 2027)",
+   "sponsorship": "-Please note that immigration or visa sponsorship is not available for this position"
   },
-  "read_at": 1797024378,
-  "tech": "Data",
-  "title": "Internship \u2013 GIS (Hybrid)",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "basecamp research|ai for biology fellow": {
-  "company": "Basecamp Research",
-  "confidence": 85,
-  "jd_hash": "c2e16e815101074d",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "We welcome postgraduates, researchers, PhD students and postdoctoral researchers with a deep interest in biological AI and a strong background in machine learning, computational biology or related fields."
-  },
-  "read_at": 1796954578,
+  "read_at": 1797093464,
   "tech": "AI/ML",
-  "title": "AI for Biology Fellow",
+  "title": "Data Science Intern - MS/PhD",
   "us": true,
-  "was": "needs review: degree"
+  "was": "needs review: sponsorship, grad"
  },
- "cdphp|college intern ai engineering": {
-  "company": "CDPHP",
-  "confidence": 90,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "High School diploma along with proof of continuous college enrollment (enrolled in a full-time undergraduate or graduate degree program)."
-  },
-  "read_at": 1796954578,
-  "tech": "AI/ML",
-  "title": "College Intern - AI Engineering",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "excellus bcbs|ai engineering college intern": {
-  "company": "Excellus BCBS",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "The Spring College Internship is a paid internship experience that provides undergraduate and graduate students with the opportunity to attend development workshops, network, and be part of our company."
-  },
-  "read_at": 1796945137,
-  "tech": "AI/ML",
-  "title": "AI Engineering College Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "genentech|2027 summer intern multimodal ai lab automation": {
+ "genentech|technical development intern pharma engineering and computer science focus": {
   "company": "Genentech",
-  "confidence": 95,
-  "jd_hash": "7b599b4d92c0e747",
+  "confidence": 88,
+  "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -142,56 +79,11 @@
   "quotes": {
    "degree": "Must be pursuing a Master's Degree (enrolled student)."
   },
-  "read_at": 1796996273,
-  "tech": "AI/ML",
-  "title": "2027 Summer Intern - Multimodal AI - Lab Automation",
-  "us": true,
-  "was": "needs review: degree"
- },
- "general dynamics information technology|artificial intelligence machine learning intern defense agencies": {
-  "company": "General Dynamics Information Technology",
-  "confidence": 88,
-  "jd_hash": "e73b5566f677fb56",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in an associate's, bachelor's or master's degree program in computer science, IT, engineering, or other STEM field from a United States-based college or university.",
-   "sponsorship": "Sponsorship is not available for this role."
-  },
-  "read_at": 1796996273,
-  "tech": "AI/ML",
-  "title": "Artificial Intelligence/Machine Learning Intern - Defense Agencies",
-  "us": true,
-  "was": "needs review: citizenship, sponsorship"
- },
- "general dynamics information technology|cloud developer intern": {
-  "company": "General Dynamics Information Technology",
-  "confidence": 90,
-  "jd_hash": "1ec67cc431d435e2",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in an associate's, bachelor's or master's degree program in computer science, information technology, software engineering, computer engineering, cybersecurity, or another STEM field at a United States-based college or university.",
-   "grad": "Applicants should have a minimum of one semester remaining in their studies after their internship concludes.",
-   "sponsorship": "Work visa sponsorship is not available for this role."
-  },
-  "read_at": 1796954578,
+  "read_at": 1797093464,
   "tech": "Software",
-  "title": "Cloud Developer Intern",
+  "title": "Technical Development Intern - Pharma - Engineering and Computer Science Focus",
   "us": true,
-  "was": "needs review: citizenship, sponsorship, degree"
+  "was": "unverified: no job description"
  },
  "genius sports|engineering intern": {
   "company": "Genius Sports",
@@ -236,48 +128,6 @@
   "title": "Summer Engineering Internship 2027",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
- },
- "hewlett packard enterprise|cloud developer intern": {
-  "company": "Hewlett Packard Enterprise",
-  "confidence": 94,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Working towards a Bachelor's and/or Master's degree with a focus in computer science, computer engineering, software development, or other IT related field."
-  },
-  "read_at": 1796996273,
-  "tech": "Software",
-  "title": "Cloud Developer Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "hyundai motor company|adas perception machine learning engineering intern": {
-  "company": "Hyundai Motor Company",
-  "confidence": 90,
-  "jd_hash": "51440647cbd0cf53",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a full-time engineering degree in computer science, computer engineering, data science, electrical engineering, robotics, or a related field of study"
-  },
-  "read_at": 1796954578,
-  "tech": "AI/ML",
-  "title": "ADAS Perception & Machine Learning Engineering Intern",
-  "us": true,
-  "was": "needs review: sponsorship, degree"
  },
  "idemia|full stack software engineer intern": {
   "company": "IDEMIA",
@@ -344,10 +194,10 @@
   "us": true,
   "was": "needs review: degree"
  },
- "nvidia|segment sales intern nvidia cloud partner summer 2027": {
-  "company": "NVIDIA",
-  "confidence": 93,
-  "jd_hash": "8eb9dc5a15be9a26",
+ "philadelphia gas works|data science intern engineering services": {
+  "company": "Philadelphia Gas Works",
+  "confidence": 85,
+  "jd_hash": "a0b4aef064bbb849",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -355,15 +205,15 @@
    "grad": "not_stated",
    "sponsorship": "silent"
   },
-  "now": "not an AI/ML, Data or Software role",
+  "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a Bachelor's, Master's, or MBA degree in business, economics, finance, engineering, computer science, or a related field."
+   "degree": "The PGW Internship Program is designed for students currently enrolled FULL-TIME at an accredited college or university with a sophomore classification or above ONLY."
   },
-  "read_at": 1796996273,
-  "tech": null,
-  "title": "Segment Sales Intern, NVIDIA Cloud Partner - Summer 2027",
+  "read_at": 1797093464,
+  "tech": "Data",
+  "title": "Data Science Intern - Engineering Services",
   "us": true,
-  "was": "match"
+  "was": "needs review: degree, degree"
  },
  "samsung research america|software engineer intern knox security": {
   "company": "Samsung Research America",
@@ -386,10 +236,10 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "stifel|data analyst intern summer 2027": {
-  "company": "Stifel",
-  "confidence": 90,
-  "jd_hash": "c51ab49b8a63de29",
+ "t mobile|fintech platforms software engineer intern": {
+  "company": "T-Mobile",
+  "confidence": 85,
+  "jd_hash": "37c4eb338879ba17",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -399,13 +249,13 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Currently pursuing a degree in Information Technology, Computer Science, Finance, Business, or a related field with at least one year of college completed."
+   "degree": "Currently pursuing a Bachelor's or Master's degree in Computer Science, Software Engineering, Computer Engineering, Information Technology, or a related field."
   },
-  "read_at": 1796871307,
-  "tech": "Data",
-  "title": "Data Analyst Intern - Summer 2027",
+  "read_at": 1797093464,
+  "tech": "Software",
+  "title": "Fintech Platforms Software Engineer Intern",
   "us": true,
-  "was": "needs review: degree"
+  "was": "needs review: sponsorship"
  },
  "tiktok|machine learning engineer intern tiktok privacy and security": {
   "company": "TikTok",
@@ -425,28 +275,6 @@
   "read_at": 1796996273,
   "tech": "AI/ML",
   "title": "Machine Learning Engineer Intern - TikTok Privacy and Security",
-  "us": true,
-  "was": "needs review: degree"
- },
- "trimble|devops engineering intern": {
-  "company": "Trimble",
-  "confidence": 91,
-  "jd_hash": "6469f84676b9c946",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a degree in Computer Science, Engineering, or other related field",
-   "sponsorship": "Applicants must be legally authorized to work in the United States without the need for employer sponsorship, now or in the future."
-  },
-  "read_at": 1796996273,
-  "tech": "Software",
-  "title": "DevOps Engineering Intern",
   "us": true,
   "was": "needs review: degree"
  },
@@ -470,28 +298,5 @@
   "title": "Software QA Intern",
   "us": true,
   "was": "unverified: no job description"
- },
- "walmart|corporate intern apd automation engineer": {
-  "company": "Walmart",
-  "confidence": 85,
-  "jd_hash": "4b97c129e57a3dfc",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "It is open to students graduating with a Master's Degree between December 2027 and August 2028.",
-   "grad": "It is open to students graduating with a Master's Degree between December 2027 and August 2028.",
-   "sponsorship": "IMMIGRATION SPONSORSHIP IS NOT AVAILABLE FOR THIS ROLE"
-  },
-  "read_at": 1796923194,
-  "tech": "Data",
-  "title": "Corporate Intern: APD Automation Engineer",
-  "us": true,
-  "was": "needs review: sponsorship, degree"
  }
 }
