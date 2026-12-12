@@ -150,29 +150,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "john deere|student data science and engineering intern data science and engineering": {
-  "company": "John Deere",
-  "confidence": 88,
-  "jd_hash": "58f9d1c428b79693",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Ideally, you will be Pursuing a Bachelor's, Master's, or PhD degree in an analytical discipline including but not limited to Computer Science, Data Science, Engineering, Math, or Statistics",
-   "grad": "Graduation date of Spring of 2028 or later.",
-   "sponsorship": "VISA Sponsorship is NOT available for this position"
-  },
-  "read_at": 1796948992,
-  "tech": "Data",
-  "title": "Student Data Science and Engineering Intern - Data Science and Engineering",
-  "us": true,
-  "was": "needs review: sponsorship, grad"
- },
  "komatsu|robotics intern": {
   "company": "Komatsu",
   "confidence": 88,
