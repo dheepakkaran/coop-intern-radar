@@ -106,6 +106,27 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "panasonic holdings|legal technology ai intern": {
+  "company": "Panasonic Holdings",
+  "confidence": 88,
+  "jd_hash": "3c4f270ce64d96ad",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be currently pursuing an undergraduate or graduate degree throughout the entirety of the internship."
+  },
+  "read_at": 1797298836,
+  "tech": "AI/ML",
+  "title": "Legal Technology & AI Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "salesforce|ai builder intern": {
   "company": "Salesforce",
   "confidence": 92,
