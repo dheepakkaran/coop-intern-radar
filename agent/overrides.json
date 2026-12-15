@@ -64,6 +64,28 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
+ "freddie mac|software engineering and data intern": {
+  "company": "Freddie Mac",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a Bachelor's or Master's degree in Computer Science, Data Analytics or a related technology area.",
+   "grad": "Graduating in December 2027 or May 2028."
+  },
+  "read_at": 1797353384,
+  "tech": "Software",
+  "title": "Software Engineering and Data Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "genentech|computational sciences intern center of excellence": {
   "company": "Genentech",
   "confidence": 93,
@@ -126,6 +148,29 @@
   "title": "Translational Pharmacokinetics & Pharmacodynamics Intern - Translational Pharmacokinetics & Pharmacodynamics - Development Sciences",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
+ },
+ "motorola solutions|software developer intern": {
+  "company": "Motorola Solutions",
+  "confidence": 88,
+  "jd_hash": "5d18f9a38c7f4bda",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "(F1 Visa on CPT accepted only for Masters-level students).",
+   "degree": "Working towards Bachelor's or Master's degree in Computer Science, Computer Engineering, or related technical discipline and graduating December 1st, 2027 or later.",
+   "grad": "Working towards Bachelor's or Master's degree in Computer Science, Computer Engineering, or related technical discipline and graduating December 1st, 2027 or later."
+  },
+  "read_at": 1797353384,
+  "tech": "Software",
+  "title": "Software Developer Intern",
+  "us": true,
+  "was": "needs review: citizenship"
  },
  "panasonic holdings|legal technology ai intern": {
   "company": "Panasonic Holdings",
