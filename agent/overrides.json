@@ -215,9 +215,9 @@
   "us": true,
   "was": "needs review: degree"
  },
- "ralliant|ai product quality innovation intern summer 2027": {
+ "ralliant|ai product quality innovation intern": {
   "company": "Ralliant",
-  "confidence": 90,
+  "confidence": 92,
   "jd_hash": "10bbc5903f11e9d3",
   "labels": {
    "citizenship": "not_required",
@@ -230,9 +230,9 @@
   "quotes": {
    "degree": "Currently pursuing a degree in Computer Science, Data Science, Engineering, Information Systems, or a related field."
   },
-  "read_at": 1797365989,
+  "read_at": 1797373191,
   "tech": "AI/ML",
-  "title": "AI Product Quality & Innovation Intern (Summer 2027)",
+  "title": "AI Product Quality & Innovation Intern",
   "us": true,
   "was": "needs review: degree"
  },
