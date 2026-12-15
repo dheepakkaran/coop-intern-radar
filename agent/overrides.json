@@ -67,7 +67,7 @@
  "freddie mac|software engineering and data intern": {
   "company": "Freddie Mac",
   "confidence": 88,
-  "jd_hash": null,
+  "jd_hash": "1348ac1242590a41",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -80,11 +80,11 @@
    "degree": "Pursuing a Bachelor's or Master's degree in Computer Science, Data Analytics or a related technology area.",
    "grad": "Graduating in December 2027 or May 2028."
   },
-  "read_at": 1797353384,
-  "tech": "Software",
+  "read_at": 1797356984,
+  "tech": "Data",
   "title": "Software Engineering and Data Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: degree"
  },
  "genentech|computational sciences intern center of excellence": {
   "company": "Genentech",
@@ -236,50 +236,6 @@
   "title": "Mobile Networks Marketing & Strategy Intern",
   "us": true,
   "was": "match"
- },
- "siemens digital industries software|strategic student program software development intern eda": {
-  "company": "Siemens Digital Industries Software",
-  "confidence": 90,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a bachelor's degree or master's degree, in Computer Science, Computer Engineering, Electrical Engineering or related field.",
-   "sponsorship": "Authorized to work in the United States without the need for current sponsorship by the company"
-  },
-  "read_at": 1797185448,
-  "tech": "Software",
-  "title": "Strategic Student Program Software Development Intern, Eda",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "siemens digital industries software|strategic student program software development intern eda hav": {
-  "company": "Siemens Digital Industries Software",
-  "confidence": 88,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled as a university undergraduate, master's, or PhD student",
-   "sponsorship": "Authorized to work in the United States without the need for current sponsorship by the company"
-  },
-  "read_at": 1797185448,
-  "tech": "Software",
-  "title": "Strategic Student Program Software Development Intern, Eda Hav",
-  "us": true,
-  "was": "unverified: no job description"
  },
  "snap|machine learning engineer intern": {
   "company": "Snap",
