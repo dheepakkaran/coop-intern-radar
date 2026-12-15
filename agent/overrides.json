@@ -64,6 +64,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "cobot|swe intern platform": {
+  "company": "CoBot",
+  "confidence": 92,
+  "jd_hash": "6b85c7fa664cd709",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a bachelor's or master's degree in computer science, computer engineering, robotics, or a related field."
+  },
+  "read_at": 1797374991,
+  "tech": "Software",
+  "title": "SWE Intern, Platform",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
  "farm credit bank of texas|data engineer intern cloud data platform ml ai": {
   "company": "Farm Credit Bank of Texas",
   "confidence": 85,
