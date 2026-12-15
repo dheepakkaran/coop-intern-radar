@@ -1,4 +1,47 @@
 {
+ "bombardier|software engineer intern": {
+  "company": "Bombardier",
+  "confidence": 88,
+  "jd_hash": "fb76e608ee9def39",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "You must be enrolled in a degree program in a related field (e.g. Computer Science, Computer Technology, Engineering or Electronic Engineering Technology, Software Engineering)"
+  },
+  "read_at": 1797295236,
+  "tech": "Software",
+  "title": "Software Engineer Intern",
+  "us": true,
+  "was": "needs review: degree, degree"
+ },
+ "farm credit bank of texas|data engineer intern cloud data platform ml ai": {
+  "company": "Farm Credit Bank of Texas",
+  "confidence": 85,
+  "jd_hash": "649721493075ea51",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "Currently pursuing a Master's degree in Computer Science, Data Science, Software Engineering, or related field OR recently completed a Master's degree in Computer Science or a related field and eligible to work in the U.S. under Optional Practical Training (OPT)",
+   "degree": "Currently pursuing a Master's degree in Computer Science, Data Science, Software Engineering, or related field OR recently completed a Master's degree in Computer Science or a related field and eligible to work in the U.S. under Optional Practical Training (OPT)"
+  },
+  "read_at": 1797295236,
+  "tech": "Data",
+  "title": "Data Engineer Intern - Cloud Data Platform - ML & AI",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
  "freddie mac|software engineering and data intern": {
   "company": "Freddie Mac",
   "confidence": 88,
