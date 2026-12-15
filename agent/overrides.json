@@ -1,4 +1,112 @@
 {
+ "freddie mac|software engineering and data intern": {
+  "company": "Freddie Mac",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a Bachelor's or Master's degree in Computer Science, Data Analytics or a related technology area.",
+   "grad": "Graduating in December 2027 or May 2028."
+  },
+  "read_at": 1797293420,
+  "tech": "Software",
+  "title": "Software Engineering and Data Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "genentech|computational sciences intern center of excellence": {
+  "company": "Genentech",
+  "confidence": 93,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be pursuing a Master's Degree (enrolled student)."
+  },
+  "read_at": 1797293420,
+  "tech": "AI/ML",
+  "title": "Computational Sciences Intern - Center of Excellence",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "genentech|machine learning scientist intern ai for drug discovery aidd": {
+  "company": "Genentech",
+  "confidence": 95,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "You are an enrolled university student in your M.S. or PhD program in Computer Science, Applied Mathematics, Statistics, Physics, Engineering, Computational Biology, Bioinformatics, or a related technical field."
+  },
+  "read_at": 1797293420,
+  "tech": "AI/ML",
+  "title": "Machine Learning Scientist Intern - AI for Drug Discovery - AIDD",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "salesforce|ai builder intern": {
+  "company": "Salesforce",
+  "confidence": 92,
+  "jd_hash": "f2cb2f9d2e45c849",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a degree in Computer Science or a related engineering discipline, with an expected graduation between Winter 2027 and Spring 2028.",
+   "grad": "Currently pursuing a degree in Computer Science or a related engineering discipline, with an expected graduation between Winter 2027 and Spring 2028."
+  },
+  "read_at": 1797293420,
+  "tech": "AI/ML",
+  "title": "AI Builder Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "samsung|mobile networks marketing strategy intern": {
+  "company": "Samsung",
+  "confidence": 90,
+  "jd_hash": "219779271b181a13",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "not an AI/ML, Data or Software role",
+  "quotes": {
+   "degree": "Pursuing a graduate degree in related field preferred.",
+   "sponsorship": "This role is not eligible for immigration sponsorship."
+  },
+  "read_at": 1797293420,
+  "tech": null,
+  "title": "Mobile Networks Marketing & Strategy Intern",
+  "us": true,
+  "was": "match"
+ },
  "siemens digital industries software|strategic student program software development intern eda": {
   "company": "Siemens Digital Industries Software",
   "confidence": 90,
@@ -42,5 +150,49 @@
   "title": "Strategic Student Program Software Development Intern, Eda Hav",
   "us": true,
   "was": "unverified: no job description"
+ },
+ "t mobile|ai engineer intern": {
+  "company": "T-Mobile",
+  "confidence": 88,
+  "jd_hash": "1718b4ffc62c38ff",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "You must be actively enrolled in a degree program or have graduated within the past year.",
+   "sponsorship": "T-Mobile does not sponsor work visas for this position, including future sponsorship for F-1 students after graduation."
+  },
+  "read_at": 1797293420,
+  "tech": "AI/ML",
+  "title": "AI Engineer Intern",
+  "us": true,
+  "was": "needs review: cpt, degree"
+ },
+ "t mobile|ai engineering intern intentcx ai agents team": {
+  "company": "T-Mobile",
+  "confidence": 88,
+  "jd_hash": "1718b4ffc62c38ff",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "You must be actively enrolled in a degree program or have graduated within the past year.",
+   "sponsorship": "T-Mobile does not sponsor work visas for this position, including future sponsorship for F-1 students after graduation."
+  },
+  "read_at": 1797293420,
+  "tech": "AI/ML",
+  "title": "AI Engineering Intern - IntentCX AI Agents Team",
+  "us": true,
+  "was": "needs review: cpt, degree"
  }
 }
