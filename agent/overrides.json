@@ -45,7 +45,7 @@
  "freddie mac|software engineering and data intern": {
   "company": "Freddie Mac",
   "confidence": 88,
-  "jd_hash": null,
+  "jd_hash": "1348ac1242590a41",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -58,11 +58,11 @@
    "degree": "Pursuing a Bachelor's or Master's degree in Computer Science, Data Analytics or a related technology area.",
    "grad": "Graduating in December 2027 or May 2028."
   },
-  "read_at": 1797293420,
+  "read_at": 1797307784,
   "tech": "Software",
   "title": "Software Engineering and Data Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: degree"
  },
  "genentech|computational sciences intern center of excellence": {
   "company": "Genentech",
@@ -279,5 +279,47 @@
   "title": "AI Engineering Intern - IntentCX AI Agents Team",
   "us": true,
   "was": "needs review: cpt, degree"
+ },
+ "wsp|data science intern": {
+  "company": "WSP",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Junior, senior, or master's student pursuing PhD, Masters, Bachelor or Associate Degree in Data Analytics, Computer Science or similar or any related Science field."
+  },
+  "read_at": 1797307784,
+  "tech": "Data",
+  "title": "Data Science Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "wsp|gis intern": {
+  "company": "WSP",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing Phd, Masters, Bachelor or Associate Degree in Computer Science, Geography, Electrical Engineering, Computer Engineering, Geographic Information Systems (GIS) or minor/certificate in ArcGIS"
+  },
+  "read_at": 1797307784,
+  "tech": "Data",
+  "title": "GIS Intern",
+  "us": true,
+  "was": "unverified: no job description"
  }
 }
