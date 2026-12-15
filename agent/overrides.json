@@ -20,6 +20,28 @@
   "us": true,
   "was": "needs review: degree, degree"
  },
+ "caci|cyber security intern summer 2027": {
+  "company": "CACI",
+  "confidence": 85,
+  "jd_hash": "5b8c71035ece2d6a",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be currently enrolled in an undergraduate or graduate degree program in Engineering, Computer Science, Cybersecurity, or a related field",
+   "sponsorship": "Must be legally authorized to work in the United States without the need for employer sponsorship, now or at any me in the future"
+  },
+  "read_at": 1797351583,
+  "tech": "Software",
+  "title": "Cyber Security Intern - Summer 2027",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "farm credit bank of texas|data engineer intern cloud data platform ml ai": {
   "company": "Farm Credit Bank of Texas",
   "confidence": 85,
