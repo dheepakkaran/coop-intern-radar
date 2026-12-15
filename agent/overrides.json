@@ -326,27 +326,6 @@
   "us": true,
   "was": "needs review: cpt, degree"
  },
- "unisys|software engineer intern": {
-  "company": "Unisys",
-  "confidence": 85,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "\u2022 Student enrolled in Bachelor or Master degree program majoring in Computer Science, Computer Engineer, Mathematics or related discipline"
-  },
-  "read_at": 1797342582,
-  "tech": "Software",
-  "title": "Software Engineer Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
  "wsp|data science intern": {
   "company": "WSP",
   "confidence": 90,
