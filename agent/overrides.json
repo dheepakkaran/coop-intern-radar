@@ -279,28 +279,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "samsung|mobile networks marketing strategy intern": {
-  "company": "Samsung",
-  "confidence": 90,
-  "jd_hash": "219779271b181a13",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {
-   "degree": "Pursuing a graduate degree in related field preferred.",
-   "sponsorship": "This role is not eligible for immigration sponsorship."
-  },
-  "read_at": 1797293420,
-  "tech": null,
-  "title": "Mobile Networks Marketing & Strategy Intern",
-  "us": true,
-  "was": "match"
- },
  "snap|software engineer intern summer 2027": {
   "company": "Snap",
   "confidence": 93,
