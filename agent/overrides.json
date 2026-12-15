@@ -1,4 +1,26 @@
 {
+ "alcon|summer 2027 intern clinical r d": {
+  "company": "Alcon",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "Students on an F1 visa with CPT work authorization may be accommodated",
+   "degree": "Must be pursuing a master's or doctoral degree in Biomedical Engineering, Computer Science, Electrical Engineering, Data Science or a related technical field."
+  },
+  "read_at": 1797360589,
+  "tech": "AI/ML",
+  "title": "Summer 2027 Intern - Clinical R&D",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "bombardier|software engineer intern": {
   "company": "Bombardier",
   "confidence": 88,
