@@ -45,7 +45,7 @@
  "freddie mac|software engineering and data intern": {
   "company": "Freddie Mac",
   "confidence": 88,
-  "jd_hash": null,
+  "jd_hash": "1348ac1242590a41",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -58,11 +58,11 @@
    "degree": "Pursuing a Bachelor's or Master's degree in Computer Science, Data Analytics or a related technology area.",
    "grad": "Graduating in December 2027 or May 2028."
   },
-  "read_at": 1797315462,
+  "read_at": 1797337182,
   "tech": "Software",
   "title": "Software Engineering and Data Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: degree"
  },
  "genentech|computational sciences intern center of excellence": {
   "company": "Genentech",
