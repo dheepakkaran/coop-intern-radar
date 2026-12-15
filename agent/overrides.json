@@ -106,6 +106,27 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "genentech|translational pharmacokinetics pharmacodynamics intern translational pharmacokinetics pharmacodynamics development sciences": {
+  "company": "Genentech",
+  "confidence": 94,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be pursuing a master's degree (enrolled student)."
+  },
+  "read_at": 1797300637,
+  "tech": "AI/ML",
+  "title": "Translational Pharmacokinetics & Pharmacodynamics Intern - Translational Pharmacokinetics & Pharmacodynamics - Development Sciences",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "panasonic holdings|legal technology ai intern": {
   "company": "Panasonic Holdings",
   "confidence": 88,
