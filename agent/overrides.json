@@ -236,6 +236,51 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "snap|machine learning engineer intern": {
+  "company": "Snap",
+  "confidence": 93,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a Bachelor's or Master's program in a technical field such as Computer Science",
+   "grad": "Graduating between December 2027 and Spring 2028"
+  },
+  "read_at": 1797317285,
+  "tech": "AI/ML",
+  "title": "Machine Learning Engineer Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "snap|software engineer intern summer 2027": {
+  "company": "Snap",
+  "confidence": 93,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a Bachelor's or Master's program in a technical field such as Computer Science",
+   "grad": "Graduating between December 2027 and Spring 2028",
+   "sponsorship": "Visa sponsorship is not available for this position."
+  },
+  "read_at": 1797317285,
+  "tech": "Software",
+  "title": "Software Engineer Intern - Summer 2027",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "t mobile|ai engineer intern": {
   "company": "T-Mobile",
   "confidence": 88,
