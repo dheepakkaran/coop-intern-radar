@@ -21,6 +21,27 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
+ "angi|ai data engineering intern": {
+  "company": "Angi",
+  "confidence": 90,
+  "jd_hash": "560ebd1e1eb855e1",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Engineering, Data Science, or a related technical field (or a recent graduate / early-career engineer)"
+  },
+  "read_at": 1797384788,
+  "tech": "Data",
+  "title": "AI Data Engineering Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "bombardier|software engineer intern": {
   "company": "Bombardier",
   "confidence": 88,
@@ -64,6 +85,67 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "cobot|ai research engineer intern": {
+  "company": "CoBot",
+  "confidence": 92,
+  "jd_hash": "e69a75d24d87c4e3",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a master's or PhD program, or in the final year of an undergraduate program, in a relevant scientific discipline (e.g., Computer Science, AI/ML, Mathematics, Physics, Engineering, or a related field)."
+  },
+  "read_at": 1797384788,
+  "tech": "AI/ML",
+  "title": "AI Research Engineer Intern",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
+ "cobot|swe intern agentic robotics graduate": {
+  "company": "CoBot",
+  "confidence": 92,
+  "jd_hash": "7555187ae7a0259b",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a MS/MEng/PhD in Computer Science, Robotics, EE, ME or a related field."
+  },
+  "read_at": 1797384788,
+  "tech": "AI/ML",
+  "title": "SWE Intern, Agentic Robotics - Graduate",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
+ "cobot|swe intern autonomy": {
+  "company": "CoBot",
+  "confidence": 85,
+  "jd_hash": "fbb29ebc30f9344e",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {},
+  "read_at": 1797384788,
+  "tech": "Software",
+  "title": "SWE Intern, Autonomy",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
  "cobot|swe intern platform": {
   "company": "CoBot",
   "confidence": 92,
@@ -84,6 +166,50 @@
   "title": "SWE Intern, Platform",
   "us": true,
   "was": "needs review: sponsorship"
+ },
+ "csl|data engineering co op": {
+  "company": "CSL",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Current enrollment in a Master's Degree program with progression toward a higher education degree in Computer Science, Mathematics, Statistics, or related quantitative areas"
+  },
+  "read_at": 1797384788,
+  "tech": "Data",
+  "title": "Data Engineering Co-op",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "empire state realty trust|ai intern": {
+  "company": "Empire State Realty Trust",
+  "confidence": 85,
+  "jd_hash": "61627554b12d1994",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ug_preferred",
+   "grad": "fits",
+   "sponsorship": "silent"
+  },
+  "now": "needs review: degree",
+  "quotes": {
+   "degree": "A Junior enrolled in a four-year or five-year undergraduate program in the graduating class of 2028 is preferred; master's students are also encouraged to apply",
+   "grad": "A Junior enrolled in a four-year or five-year undergraduate program in the graduating class of 2028 is preferred; master's students are also encouraged to apply",
+   "tech": "Build and run evaluation sets to measure answer accuracy, citation quality, and hallucination rate"
+  },
+  "read_at": 1797384788,
+  "tech": "AI/ML",
+  "title": "AI Intern",
+  "us": true,
+  "was": "match"
  },
  "farm credit bank of texas|data engineer intern cloud data platform ml ai": {
   "company": "Farm Credit Bank of Texas",
@@ -106,6 +232,27 @@
   "title": "Data Engineer Intern - Cloud Data Platform - ML & AI",
   "us": true,
   "was": "needs review: sponsorship"
+ },
+ "intel|agentic ai graduate intern data science analytics": {
+  "company": "Intel",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Master's degree or PhD in computer Science, Software Engineering, Computer Engineering, or a related field"
+  },
+  "read_at": 1797384788,
+  "tech": "AI/ML",
+  "title": "Agentic AI Graduate Intern - Data Science & Analytics",
+  "us": true,
+  "was": "unverified: no job description"
  },
  "motorola solutions|software developer intern": {
   "company": "Motorola Solutions",
@@ -169,6 +316,27 @@
   "read_at": 1797373191,
   "tech": "AI/ML",
   "title": "AI Product Quality & Innovation Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "wps health solutions|data analyst intern": {
+  "company": "WPS Health Solutions",
+  "confidence": 85,
+  "jd_hash": "15f6f09ad33f79ea",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Be currently pursuing a degree in higher education or recent graduate."
+  },
+  "read_at": 1797384788,
+  "tech": "Data",
+  "title": "Data Analyst Intern",
   "us": true,
   "was": "needs review: degree"
  },
