@@ -85,67 +85,6 @@
   "us": true,
   "was": "needs review: degree"
  },
- "cobot|ai research engineer intern": {
-  "company": "CoBot",
-  "confidence": 92,
-  "jd_hash": "e69a75d24d87c4e3",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a master's or PhD program, or in the final year of an undergraduate program, in a relevant scientific discipline (e.g., Computer Science, AI/ML, Mathematics, Physics, Engineering, or a related field)."
-  },
-  "read_at": 1797384788,
-  "tech": "AI/ML",
-  "title": "AI Research Engineer Intern",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
- "cobot|swe intern agentic robotics graduate": {
-  "company": "CoBot",
-  "confidence": 92,
-  "jd_hash": "7555187ae7a0259b",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a MS/MEng/PhD in Computer Science, Robotics, EE, ME or a related field."
-  },
-  "read_at": 1797384788,
-  "tech": "AI/ML",
-  "title": "SWE Intern, Agentic Robotics - Graduate",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
- "cobot|swe intern autonomy": {
-  "company": "CoBot",
-  "confidence": 85,
-  "jd_hash": "fbb29ebc30f9344e",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "unclear",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {},
-  "read_at": 1797384788,
-  "tech": "Software",
-  "title": "SWE Intern, Autonomy",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
  "cobot|swe intern platform": {
   "company": "CoBot",
   "confidence": 92,
@@ -167,10 +106,10 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "csl|data engineering co op": {
-  "company": "CSL",
-  "confidence": 85,
-  "jd_hash": null,
+ "collaborative robotics|ai research engineer intern": {
+  "company": "Collaborative Robotics",
+  "confidence": 93,
+  "jd_hash": "e69a75d24d87c4e3",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -180,13 +119,53 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Current enrollment in a Master's Degree program with progression toward a higher education degree in Computer Science, Mathematics, Statistics, or related quantitative areas"
+   "degree": "Currently enrolled in a master's or PhD program, or in the final year of an undergraduate program, in a relevant scientific discipline (e.g., Computer Science, AI/ML, Mathematics, Physics, Engineering, or a related field)."
   },
-  "read_at": 1797384788,
-  "tech": "Data",
-  "title": "Data Engineering Co-op",
+  "read_at": 1797392818,
+  "tech": "AI/ML",
+  "title": "AI Research Engineer Intern",
   "us": true,
-  "was": "unverified: no job description"
+  "was": "needs review: sponsorship"
+ },
+ "collaborative robotics|software engineer intern agentic robotics": {
+  "company": "Collaborative Robotics",
+  "confidence": 88,
+  "jd_hash": "7555187ae7a0259b",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a MS/MEng/PhD in Computer Science, Robotics, EE, ME or a related field."
+  },
+  "read_at": 1797392818,
+  "tech": "AI/ML",
+  "title": "Software Engineer Intern - Agentic Robotics",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
+ "collaborative robotics|software engineer intern autonomy": {
+  "company": "Collaborative Robotics",
+  "confidence": 85,
+  "jd_hash": "fbb29ebc30f9344e",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {},
+  "read_at": 1797392818,
+  "tech": "Software",
+  "title": "Software Engineer Intern - Autonomy",
+  "us": true,
+  "was": "needs review: sponsorship"
  },
  "empire state realty trust|ai intern": {
   "company": "Empire State Realty Trust",
@@ -276,6 +255,27 @@
   "title": "Software Developer Intern",
   "us": true,
   "was": "needs review: citizenship"
+ },
+ "nvidia|marketing communications intern local ai summer 2027": {
+  "company": "NVIDIA",
+  "confidence": 95,
+  "jd_hash": "f9c12eed9f62850c",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "not an AI/ML, Data or Software role",
+  "quotes": {
+   "degree": "Pursuing a Bachelor's or Master's degree in Marketing, Communications, Public Relations, Film, Business, Visual Arts, or a related discipline."
+  },
+  "read_at": 1797392818,
+  "tech": null,
+  "title": "Marketing Communications Intern- Local AI Summer 2027",
+  "us": true,
+  "was": "match"
  },
  "panasonic holdings|legal technology ai intern": {
   "company": "Panasonic Holdings",
