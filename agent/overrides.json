@@ -297,6 +297,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "roche|digital pathology intern": {
+  "company": "Roche",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Must be pursuing a Master's Degree (enrolled student)."
+  },
+  "read_at": 1797458103,
+  "tech": "AI/ML",
+  "title": "Digital Pathology Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "samsung research america internship|2027 summer intern speech research voice isolation": {
   "company": "Samsung Research America Internship",
   "confidence": 92,
