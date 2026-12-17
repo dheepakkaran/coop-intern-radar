@@ -230,6 +230,28 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "motorola solutions|android platform software engineer intern": {
+  "company": "Motorola Solutions",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "welcome",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "cpt": "Must be a US Citizen, permanent resident or be an MS student with work authorization (F1 Visa on CPT accepted only for masters-level students)",
+   "degree": "Candidate must be pursuing a Bachelor's Degree or Master's Degree in one of the following degree programs : Computer Science, Software Engineering or Computer Engineering."
+  },
+  "read_at": 1797538419,
+  "tech": "Software",
+  "title": "Android Platform Software Engineer Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "nuclear promise x|software developer intern coming soon": {
   "company": "Nuclear Promise X",
   "confidence": 92,
