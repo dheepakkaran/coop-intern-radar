@@ -1,4 +1,25 @@
 {
+ "applied materials|ai machine learning engineering intern": {
+  "company": "Applied Materials",
+  "confidence": 95,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a Master's or Ph.D. degree in Computer Science, Electrical Engineering, Data Science, Applied Mathematics, Physics, or a related technical field."
+  },
+  "read_at": 1797534814,
+  "tech": "AI/ML",
+  "title": "AI/Machine Learning Engineering Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "asml|e beam inspection algorithm intern": {
   "company": "ASML",
   "confidence": 85,
@@ -20,27 +41,47 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
- "caci|cyber security intern summer 2027": {
-  "company": "CACI",
-  "confidence": 85,
-  "jd_hash": "5b8c71035ece2d6a",
+ "camping world|junior ai engineer intern": {
+  "company": "Camping World",
+  "confidence": 92,
+  "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
    "degree": "ms_ok",
    "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Undergraduate or graduate student in Computer Science, Engineering, or a related technical field, or a recent graduate."
+  },
+  "read_at": 1797534814,
+  "tech": "AI/ML",
+  "title": "Junior AI Engineer Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "clario|software engineer intern": {
+  "company": "Clario",
+  "confidence": 90,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
    "sponsorship": "no_sponsorship"
   },
   "now": "match",
   "quotes": {
-   "degree": "Must be currently enrolled in an undergraduate or graduate degree program in Engineering, Computer Science, Cybersecurity, or a related field",
-   "sponsorship": "Must be legally authorized to work in the United States without the need for employer sponsorship, now or at any me in the future"
+   "sponsorship": "Visa sponsorship is not available."
   },
-  "read_at": 1797351583,
+  "read_at": 1797534814,
   "tech": "Software",
-  "title": "Cyber Security Intern - Summer 2027",
+  "title": "Software Engineer Intern",
   "us": true,
-  "was": "needs review: degree"
+  "was": "unverified: no job description"
  },
  "clorox|data analytics intern": {
   "company": "Clorox",
@@ -168,6 +209,46 @@
   "us": true,
   "was": "match"
  },
+ "global partners|data engineer intern": {
+  "company": "Global Partners",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a Bachelor's, Master's in Computer Science, Data Engineering, Machine Learning, or a related field."
+  },
+  "read_at": 1797534814,
+  "tech": "Data",
+  "title": "Data Engineer Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "nuclear promise x|software developer intern coming soon": {
+  "company": "Nuclear Promise X",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "unclear",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "not US",
+  "quotes": {},
+  "read_at": 1797534814,
+  "tech": "Software",
+  "title": "Software Developer Intern (Coming Soon!)",
+  "us": false,
+  "was": "match"
+ },
  "roche|digital pathology intern": {
   "company": "Roche",
   "confidence": 92,
@@ -231,27 +312,6 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "sony|research intern self evolving multimodal foundation models": {
-  "company": "Sony",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in or recently graduated from a Master's or PhD program in Computer Science or a related field (PhD preferred)."
-  },
-  "read_at": 1797474436,
-  "tech": "AI/ML",
-  "title": "Research Intern - Self-evolving Multimodal Foundation Models",
-  "us": true,
-  "was": "unverified: no job description"
- },
  "tiktok|software engineer intern video on demand algorithm": {
   "company": "TikTok",
   "confidence": 88,
@@ -314,47 +374,5 @@
   "title": "Data Analyst Intern",
   "us": true,
   "was": "needs review: degree"
- },
- "wsp|data science intern": {
-  "company": "WSP",
-  "confidence": 90,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Junior, senior, or master's student pursuing PhD, Masters, Bachelor or Associate Degree in Data Analytics, Computer Science or similar or any related Science field."
-  },
-  "read_at": 1797307784,
-  "tech": "Data",
-  "title": "Data Science Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "wsp|gis intern": {
-  "company": "WSP",
-  "confidence": 88,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing Phd, Masters, Bachelor or Associate Degree in Computer Science, Geography, Electrical Engineering, Computer Engineering, Geographic Information Systems (GIS) or minor/certificate in ArcGIS"
-  },
-  "read_at": 1797307784,
-  "tech": "Data",
-  "title": "GIS Intern",
-  "us": true,
-  "was": "unverified: no job description"
  }
 }
