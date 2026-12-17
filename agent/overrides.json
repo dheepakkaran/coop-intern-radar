@@ -1,4 +1,25 @@
 {
+ "asml|e beam inspection algorithm intern": {
+  "company": "ASML",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing Bachelor's or Master's in electrical engineering, computer science, data science, applied math or other related fields"
+  },
+  "read_at": 1797470835,
+  "tech": "AI/ML",
+  "title": "E-Beam Inspection Algorithm Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "caci|cyber security intern summer 2027": {
   "company": "CACI",
   "confidence": 85,
@@ -210,27 +231,6 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "sony|research intern self evolving multimodal foundation models": {
-  "company": "Sony",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in or recently graduated from a Master's or PhD program in Computer Science or a related field (PhD preferred)."
-  },
-  "read_at": 1797443264,
-  "tech": "AI/ML",
-  "title": "Research Intern - Self-evolving Multimodal Foundation Models",
-  "us": true,
-  "was": "unverified: no job description"
- },
  "tiktok|software engineer intern video on demand algorithm": {
   "company": "TikTok",
   "confidence": 88,
@@ -249,6 +249,27 @@
   "read_at": 1797443264,
   "tech": "Software",
   "title": "Software Engineer Intern - Video-on-Demand Algorithm",
+  "us": true,
+  "was": "needs review: degree"
+ },
+ "university of phoenix|data engineer intern": {
+  "company": "University of Phoenix",
+  "confidence": 88,
+  "jd_hash": "5efb03986903b446",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a degree in a field related to focus of internship: Information Technology or Information System."
+  },
+  "read_at": 1797470835,
+  "tech": "Data",
+  "title": "Data Engineer Intern",
   "us": true,
   "was": "needs review: degree"
  },
