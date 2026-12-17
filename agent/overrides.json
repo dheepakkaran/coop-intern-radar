@@ -231,6 +231,27 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
+ "sony|research intern self evolving multimodal foundation models": {
+  "company": "Sony",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in or recently graduated from a Master's or PhD program in Computer Science or a related field (PhD preferred)."
+  },
+  "read_at": 1797474436,
+  "tech": "AI/ML",
+  "title": "Research Intern - Self-evolving Multimodal Foundation Models",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "tiktok|software engineer intern video on demand algorithm": {
   "company": "TikTok",
   "confidence": 88,
