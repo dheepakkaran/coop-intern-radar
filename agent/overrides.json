@@ -1,68 +1,4 @@
 {
- "alcon|summer 2027 intern clinical r d": {
-  "company": "Alcon",
-  "confidence": 85,
-  "jd_hash": "99e63f094facdd20",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "welcome",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "cpt": "Students on an F1 visa with CPT work authorization may be accommodated",
-   "degree": "Must be pursuing a master's or doctoral degree in Biomedical Engineering, Computer Science, Electrical Engineering, Data Science or a related technical field."
-  },
-  "read_at": 1797456303,
-  "tech": "AI/ML",
-  "title": "Summer 2027 Intern - Clinical R&D",
-  "us": true,
-  "was": "fails: citizenship"
- },
- "angi|ai data engineering intern": {
-  "company": "Angi",
-  "confidence": 90,
-  "jd_hash": "560ebd1e1eb855e1",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a degree in Computer Science, Engineering, Data Science, or a related technical field (or a recent graduate / early-career engineer)"
-  },
-  "read_at": 1797384788,
-  "tech": "Data",
-  "title": "AI Data Engineering Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
- "bombardier|software engineer intern": {
-  "company": "Bombardier",
-  "confidence": 88,
-  "jd_hash": "fb76e608ee9def39",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "You must be enrolled in a degree program in a related field (e.g. Computer Science, Computer Technology, Engineering or Electronic Engineering Technology, Software Engineering)"
-  },
-  "read_at": 1797295236,
-  "tech": "Software",
-  "title": "Software Engineer Intern",
-  "us": true,
-  "was": "needs review: degree, degree"
- },
  "caci|cyber security intern summer 2027": {
   "company": "CACI",
   "confidence": 85,
@@ -84,6 +20,27 @@
   "title": "Cyber Security Intern - Summer 2027",
   "us": true,
   "was": "needs review: degree"
+ },
+ "clorox|data analytics intern": {
+  "company": "Clorox",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a degree in Data Analytics, Industrial Engineering, Statistics, Computer Science, or related field."
+  },
+  "read_at": 1797469035,
+  "tech": "Data",
+  "title": "Data Analytics Intern",
+  "us": true,
+  "was": "unverified: no job description"
  },
  "cobot|swe intern platform": {
   "company": "CoBot",
@@ -190,113 +147,6 @@
   "us": true,
   "was": "match"
  },
- "intel|agentic ai graduate intern data science analytics": {
-  "company": "Intel",
-  "confidence": 85,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Master's degree or PhD in computer Science, Software Engineering, Computer Engineering, or a related field"
-  },
-  "read_at": 1797384788,
-  "tech": "AI/ML",
-  "title": "Agentic AI Graduate Intern - Data Science & Analytics",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "motorola solutions|software developer intern": {
-  "company": "Motorola Solutions",
-  "confidence": 88,
-  "jd_hash": "5d18f9a38c7f4bda",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "welcome",
-   "degree": "ms_ok",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "cpt": "(F1 Visa on CPT accepted only for Masters-level students).",
-   "degree": "Working towards Bachelor's or Master's degree in Computer Science, Computer Engineering, or related technical discipline and graduating December 1st, 2027 or later.",
-   "grad": "Working towards Bachelor's or Master's degree in Computer Science, Computer Engineering, or related technical discipline and graduating December 1st, 2027 or later."
-  },
-  "read_at": 1797353384,
-  "tech": "Software",
-  "title": "Software Developer Intern",
-  "us": true,
-  "was": "needs review: citizenship"
- },
- "nvidia|applied physics ml research intern summer 2027": {
-  "company": "NVIDIA",
-  "confidence": 93,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing a MS or PhD in mechanical, aerospace, or civil engineering, computational science or engineering, computer science, or a related technical field."
-  },
-  "read_at": 1797456303,
-  "tech": "AI/ML",
-  "title": "Applied Physics ML Research Intern - Summer 2027",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "nvidia|marketing communications intern local ai summer 2027": {
-  "company": "NVIDIA",
-  "confidence": 95,
-  "jd_hash": "f9c12eed9f62850c",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "not an AI/ML, Data or Software role",
-  "quotes": {
-   "degree": "Pursuing a Bachelor's or Master's degree in Marketing, Communications, Public Relations, Film, Business, Visual Arts, or a related discipline."
-  },
-  "read_at": 1797392818,
-  "tech": null,
-  "title": "Marketing Communications Intern- Local AI Summer 2027",
-  "us": true,
-  "was": "match"
- },
- "ralliant|ai product quality innovation intern": {
-  "company": "Ralliant",
-  "confidence": 92,
-  "jd_hash": "10bbc5903f11e9d3",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a degree in Computer Science, Data Science, Engineering, Information Systems, or a related field."
-  },
-  "read_at": 1797373191,
-  "tech": "AI/ML",
-  "title": "AI Product Quality & Innovation Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
  "roche|digital pathology intern": {
   "company": "Roche",
   "confidence": 92,
@@ -318,27 +168,6 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
- "samsung research america internship|2027 summer intern speech research voice isolation": {
-  "company": "Samsung Research America Internship",
-  "confidence": 92,
-  "jd_hash": "ab282bb4e1e3b126",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing MS or PhD in Computer Science or a related field."
-  },
-  "read_at": 1797456303,
-  "tech": "AI/ML",
-  "title": "2027 Summer Intern, Speech Research (Voice Isolation)",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
  "samsung research america|speech research intern asr interpretability": {
   "company": "Samsung Research America",
   "confidence": 92,
@@ -357,6 +186,27 @@
   "read_at": 1797456303,
   "tech": "AI/ML",
   "title": "Speech Research Intern - ASR Interpretability",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
+ "samsung research america|summer intern speech research voice isolation": {
+  "company": "Samsung Research America",
+  "confidence": 93,
+  "jd_hash": "ab282bb4e1e3b126",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing MS or PhD in Computer Science or a related field."
+  },
+  "read_at": 1797469035,
+  "tech": "AI/ML",
+  "title": "Summer Intern - Speech Research - Voice Isolation",
   "us": true,
   "was": "needs review: sponsorship"
  },
