@@ -365,6 +365,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "e ink|epaper display co op": {
+  "company": "E Ink",
+  "confidence": 90,
+  "jd_hash": "b790993e78218930",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a B.S. or M.S. in engineering, physics, physical chemistry, or computer science."
+  },
+  "read_at": 1797629711,
+  "tech": "Software",
+  "title": "Epaper Display Co-op",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "elevance health|data analytics intern": {
   "company": "Elevance Health",
   "confidence": 90,
@@ -596,27 +617,6 @@
   "title": "Application Delivery Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
- },
- "samsung research america|summer intern speech research voice isolation": {
-  "company": "Samsung Research America",
-  "confidence": 93,
-  "jd_hash": "ab282bb4e1e3b126",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing MS or PhD in Computer Science or a related field."
-  },
-  "read_at": 1797469035,
-  "tech": "AI/ML",
-  "title": "Summer Intern - Speech Research - Voice Isolation",
-  "us": true,
-  "was": "needs review: sponsorship"
  },
  "shell|digital technology intern": {
   "company": "Shell",
