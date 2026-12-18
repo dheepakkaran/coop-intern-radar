@@ -41,6 +41,29 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "corning|software engineering intern": {
+  "company": "Corning",
+  "confidence": 92,
+  "jd_hash": "429085bdf617ab93",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "fits",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Pursuing a degree in Computer Science, Software Engineering, Computer Engineering, or a closely related field.",
+   "grad": "Must be available for 10 weeks during Summer 2027 (May-July, 2027) with a graduation date of December 2027 or later.",
+   "sponsorship": "This position does not support immigration sponsorship."
+  },
+  "read_at": 1797622488,
+  "tech": "Software",
+  "title": "Software Engineering Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "corsair|ai automation intern": {
   "company": "Corsair",
   "confidence": 87,
@@ -84,6 +107,27 @@
   "title": "AI Innovation Intern",
   "us": true,
   "was": "needs review: sponsorship"
+ },
+ "corsair|customer care intern": {
+  "company": "Corsair",
+  "confidence": 85,
+  "jd_hash": "3dd5925185f52dd2",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "You are pursuing either an Associate's, Bachelor's, Master's, or Doctorate degree, and returning for at least a final term following the summer internship."
+  },
+  "read_at": 1797622488,
+  "tech": "AI/ML",
+  "title": "Customer Care Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "corsair|e commerce data analytics intern": {
   "company": "Corsair",
@@ -236,6 +280,28 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
+ "elevance health|data analytics intern summer 2027": {
+  "company": "Elevance Health",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in an accredited undergrad or graduate degree program in Data Analytics, Business Analytics, Data Science, Statistics, Computer Science, Information Systems, or a related field of study.",
+   "sponsorship": "Students must be authorized to work in the U.S. without future visa sponsorship requirements."
+  },
+  "read_at": 1797622488,
+  "tech": "Data",
+  "title": "Data Analytics Intern- Summer 2027",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "gm financial|data engineer intern": {
   "company": "GM Financial",
   "confidence": 85,
@@ -278,6 +344,27 @@
   "title": "Software Engineer Intern",
   "us": true,
   "was": "match"
+ },
+ "learfield|partner intelligence intern": {
+  "company": "Learfield",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a bachelor's or master's degree in data analytics, business analytics, information systems, statistics, computer science, sport management or a related field"
+  },
+  "read_at": 1797622488,
+  "tech": "Data",
+  "title": "Partner Intelligence Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "medical associates clinic health plans|it ai development intern": {
   "company": "Medical Associates Clinic & Health Plans",
@@ -425,6 +512,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "sidearm sports|partner intelligence intern": {
+  "company": "SIDEARM Sports",
+  "confidence": 88,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a bachelor's or master's degree in data analytics, business analytics, information systems, statistics, computer science, sport management or a related field"
+  },
+  "read_at": 1797622488,
+  "tech": "Data",
+  "title": "Partner Intelligence Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
  "sps commerce|software engineer intern": {
   "company": "SPS Commerce",
   "confidence": 90,
@@ -487,5 +595,28 @@
   "title": "GIS Intern",
   "us": true,
   "was": "needs review: sponsorship"
+ },
+ "vertiv|technical innovation intern summer 2027": {
+  "company": "Vertiv",
+  "confidence": 85,
+  "jd_hash": "3fe541ae9a3ffafc",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "rejected",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "fails: cpt",
+  "quotes": {
+   "cpt": "Individuals with temporary visas such as E, F-1, H-1, H-2, L, B, J, or TN or who need sponsorship for work authorization now or in the future, are not eligible for hire.",
+   "degree": "Pursuing a Bachelor's or Master's degree in Mechanical Engineering, Electrical Engineering, Electronics Engineering, Computer Engineering, Computer Science, Data Science, Artificial Intelligence, Statistics, Industrial Engineering, Physics, or a related field.",
+   "sponsorship": "This is not a position for which sponsorship will be provided."
+  },
+  "read_at": 1797622488,
+  "tech": "AI/ML",
+  "title": "Technical Innovation Intern (Summer 2027)",
+  "us": true,
+  "was": "match"
  }
 }
