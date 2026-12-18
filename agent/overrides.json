@@ -449,27 +449,6 @@
   "us": false,
   "was": "match"
  },
- "samsung research america|speech research intern asr interpretability": {
-  "company": "Samsung Research America",
-  "confidence": 92,
-  "jd_hash": "530ceefab55fbbf0",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing MS or PhD in Computer Science."
-  },
-  "read_at": 1797456303,
-  "tech": "AI/ML",
-  "title": "Speech Research Intern - ASR Interpretability",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
  "samsung research america|summer intern speech research voice isolation": {
   "company": "Samsung Research America",
   "confidence": 93,
