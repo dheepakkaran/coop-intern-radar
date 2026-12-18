@@ -1,46 +1,4 @@
 {
- "applied materials|ai machine learning engineering intern": {
-  "company": "Applied Materials",
-  "confidence": 95,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a Master's or Ph.D. degree in Computer Science, Electrical Engineering, Data Science, Applied Mathematics, Physics, or a related technical field."
-  },
-  "read_at": 1797534814,
-  "tech": "AI/ML",
-  "title": "AI/Machine Learning Engineering Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "asml|e beam inspection algorithm intern": {
-  "company": "ASML",
-  "confidence": 85,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Pursuing Bachelor's or Master's in electrical engineering, computer science, data science, applied math or other related fields"
-  },
-  "read_at": 1797470835,
-  "tech": "AI/ML",
-  "title": "E-Beam Inspection Algorithm Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
- },
  "camping world|junior ai engineer intern": {
   "company": "Camping World",
   "confidence": 92,
@@ -83,132 +41,6 @@
   "us": true,
   "was": "unverified: no job description"
  },
- "clorox|data analytics intern": {
-  "company": "Clorox",
-  "confidence": 88,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a degree in Data Analytics, Industrial Engineering, Statistics, Computer Science, or related field."
-  },
-  "read_at": 1797469035,
-  "tech": "Data",
-  "title": "Data Analytics Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
- "cobot|swe intern platform": {
-  "company": "CoBot",
-  "confidence": 92,
-  "jd_hash": "6b85c7fa664cd709",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a bachelor's or master's degree in computer science, computer engineering, robotics, or a related field."
-  },
-  "read_at": 1797374991,
-  "tech": "Software",
-  "title": "SWE Intern, Platform",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
- "collaborative robotics|ai research engineer intern": {
-  "company": "Collaborative Robotics",
-  "confidence": 93,
-  "jd_hash": "e69a75d24d87c4e3",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a master's or PhD program, or in the final year of an undergraduate program, in a relevant scientific discipline (e.g., Computer Science, AI/ML, Mathematics, Physics, Engineering, or a related field)."
-  },
-  "read_at": 1797392818,
-  "tech": "AI/ML",
-  "title": "AI Research Engineer Intern",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
- "collaborative robotics|software engineer intern agentic robotics": {
-  "company": "Collaborative Robotics",
-  "confidence": 88,
-  "jd_hash": "7555187ae7a0259b",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a MS/MEng/PhD in Computer Science, Robotics, EE, ME or a related field."
-  },
-  "read_at": 1797392818,
-  "tech": "AI/ML",
-  "title": "Software Engineer Intern - Agentic Robotics",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
- "collaborative robotics|software engineer intern autonomy": {
-  "company": "Collaborative Robotics",
-  "confidence": 85,
-  "jd_hash": "fbb29ebc30f9344e",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "unclear",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {},
-  "read_at": 1797392818,
-  "tech": "Software",
-  "title": "Software Engineer Intern - Autonomy",
-  "us": true,
-  "was": "needs review: sponsorship"
- },
- "empire state realty trust|ai intern": {
-  "company": "Empire State Realty Trust",
-  "confidence": 85,
-  "jd_hash": "61627554b12d1994",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ug_preferred",
-   "grad": "fits",
-   "sponsorship": "silent"
-  },
-  "now": "needs review: degree",
-  "quotes": {
-   "degree": "A Junior enrolled in a four-year or five-year undergraduate program in the graduating class of 2028 is preferred; master's students are also encouraged to apply",
-   "grad": "A Junior enrolled in a four-year or five-year undergraduate program in the graduating class of 2028 is preferred; master's students are also encouraged to apply",
-   "tech": "Build and run evaluation sets to measure answer accuracy, citation quality, and hallucination rate"
-  },
-  "read_at": 1797384788,
-  "tech": "AI/ML",
-  "title": "AI Intern",
-  "us": true,
-  "was": "match"
- },
  "global partners|data engineer intern": {
   "company": "Global Partners",
   "confidence": 92,
@@ -229,6 +61,69 @@
   "title": "Data Engineer Intern",
   "us": true,
   "was": "unverified: no job description"
+ },
+ "hitachi|industrial vlm knowledge ai intern": {
+  "company": "Hitachi",
+  "confidence": 93,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Hitachi America, Ltd. (www.hitachi-america.us) is seeking a highly motivated candidate currently pursuing an MS or Ph.D. degree (Ph.D. preferred) in Computer Science, Electrical Engineering, Mechanical Engineering, Industrial Engineering, Robotics, or a related field to join our Research & Development team as an Industrial VLM & Knowledge AI Intern."
+  },
+  "read_at": 1797556935,
+  "tech": "AI/ML",
+  "title": "Industrial VLM & Knowledge AI Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
+ "hitachi|robotics intern": {
+  "company": "Hitachi",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently pursuing a Master's or Ph.D. (Preferred) degree in Robotics, Computer Science, Electrical Engineering, Mechanical Engineering, Artificial Intelligence, or a related field."
+  },
+  "read_at": 1797556935,
+  "tech": "AI/ML",
+  "title": "Robotics Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
+ },
+ "itron|intern systems engineer spring 2027": {
+  "company": "Itron",
+  "confidence": 88,
+  "jd_hash": "069b622d9cb3ab56",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a related degree program (Computer Engineering, Computer Science, Electrical Engineering or related preferred)"
+  },
+  "read_at": 1797556935,
+  "tech": "Software",
+  "title": "Intern - Systems Engineer (Spring 2027)",
+  "us": true,
+  "was": "needs review: degree"
  },
  "motorola solutions|android platform software engineer intern": {
   "company": "Motorola Solutions",
@@ -270,27 +165,6 @@
   "title": "Software Developer Intern (Coming Soon!)",
   "us": false,
   "was": "match"
- },
- "roche|digital pathology intern": {
-  "company": "Roche",
-  "confidence": 92,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Must be pursuing a Master's Degree (enrolled student)."
-  },
-  "read_at": 1797458103,
-  "tech": "AI/ML",
-  "title": "Digital Pathology Intern",
-  "us": true,
-  "was": "not an AI/ML, Data or Software role"
  },
  "samsung research america|speech research intern asr interpretability": {
   "company": "Samsung Research America",
@@ -334,6 +208,27 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
+ "sps commerce|software engineer intern": {
+  "company": "SPS Commerce",
+  "confidence": 90,
+  "jd_hash": "0a779b7f1629beb6",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Student pursuing a degree in Computer Science or related field"
+  },
+  "read_at": 1797556935,
+  "tech": "Software",
+  "title": "Software Engineer Intern",
+  "us": true,
+  "was": "needs review: degree"
+ },
  "tiktok|software engineer intern video on demand algorithm": {
   "company": "TikTok",
   "confidence": 88,
@@ -376,10 +271,10 @@
   "us": true,
   "was": "needs review: degree"
  },
- "wps health solutions|data analyst intern": {
-  "company": "WPS Health Solutions",
-  "confidence": 85,
-  "jd_hash": "15f6f09ad33f79ea",
+ "velco|gis intern": {
+  "company": "VELCO",
+  "confidence": 93,
+  "jd_hash": "8153383f4c967f6a",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -389,12 +284,12 @@
   },
   "now": "match",
   "quotes": {
-   "degree": "Be currently pursuing a degree in higher education or recent graduate."
+   "degree": "Currently pursuing a Bachelor's or Master's degree in Geographic Information Systems (GIS), Geography, Environmental Science, Engineering, Geospatial Technology, Information Technology, or a related field."
   },
-  "read_at": 1797384788,
+  "read_at": 1797556935,
   "tech": "Data",
-  "title": "Data Analyst Intern",
+  "title": "GIS Intern",
   "us": true,
-  "was": "needs review: degree"
+  "was": "needs review: sponsorship"
  }
 }
