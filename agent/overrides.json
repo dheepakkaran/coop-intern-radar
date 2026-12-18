@@ -236,6 +236,49 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
+ "gm financial|data engineer intern": {
+  "company": "GM Financial",
+  "confidence": 85,
+  "jd_hash": "e5fd973f28d6895b",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ug_preferred",
+   "grad": "not_stated",
+   "sponsorship": "no_sponsorship"
+  },
+  "now": "needs review: degree",
+  "quotes": {
+   "degree": "Junior or Senior classification preferred.",
+   "sponsorship": "NOTE: We are unable to consider candidates who require visa sponsorship for this position"
+  },
+  "read_at": 1797620688,
+  "tech": "Software",
+  "title": "Data Engineer Intern",
+  "us": true,
+  "was": "match"
+ },
+ "gm financial|software engineer intern": {
+  "company": "GM Financial",
+  "confidence": 88,
+  "jd_hash": "ca6c042889a2a440",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ug_preferred",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "needs review: degree",
+  "quotes": {
+   "degree": "Junior or Senior classification preferred."
+  },
+  "read_at": 1797620688,
+  "tech": "Software",
+  "title": "Software Engineer Intern",
+  "us": true,
+  "was": "match"
+ },
  "medical associates clinic health plans|it ai development intern": {
   "company": "Medical Associates Clinic & Health Plans",
   "confidence": 90,
