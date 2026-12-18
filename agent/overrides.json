@@ -20,6 +20,27 @@
   "us": true,
   "was": "unverified: no job description"
  },
+ "corsair|data scientist intern": {
+  "company": "Corsair",
+  "confidence": 90,
+  "jd_hash": "c7689ac719e166d6",
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "You are pursuing either an Associate's, Bachelor's, Master's, or Doctorate degree, and returning for at least a final term following the summer internship."
+  },
+  "read_at": 1797573775,
+  "tech": "Data",
+  "title": "Data Scientist Intern",
+  "us": true,
+  "was": "needs review: sponsorship"
+ },
  "global partners|data engineer intern": {
   "company": "Global Partners",
   "confidence": 92,
@@ -82,27 +103,6 @@
   "title": "Robotics Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
- },
- "itron|intern systems engineer spring 2027": {
-  "company": "Itron",
-  "confidence": 88,
-  "jd_hash": "069b622d9cb3ab56",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in a related degree program (Computer Engineering, Computer Science, Electrical Engineering or related preferred)"
-  },
-  "read_at": 1797556935,
-  "tech": "Software",
-  "title": "Intern - Systems Engineer (Spring 2027)",
-  "us": true,
-  "was": "needs review: degree"
  },
  "lozier|enterprise analytics intern": {
   "company": "Lozier",
