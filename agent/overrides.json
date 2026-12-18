@@ -1,4 +1,25 @@
 {
+ "biogen|real world data analytics intern": {
+  "company": "Biogen",
+  "confidence": 92,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Currently enrolled in a Bachelors (junior or senior year), Masters, or PhD program."
+  },
+  "read_at": 1797626088,
+  "tech": "Data",
+  "title": "Real World Data Analytics Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "boston dynamics|software intern multiple teams": {
   "company": "Boston Dynamics",
   "confidence": 95,
@@ -280,9 +301,9 @@
   "us": true,
   "was": "needs review: sponsorship"
  },
- "elevance health|data analytics intern summer 2027": {
+ "elevance health|data analytics intern": {
   "company": "Elevance Health",
-  "confidence": 92,
+  "confidence": 90,
   "jd_hash": null,
   "labels": {
    "citizenship": "not_required",
@@ -296,9 +317,9 @@
    "degree": "Currently enrolled in an accredited undergrad or graduate degree program in Data Analytics, Business Analytics, Data Science, Statistics, Computer Science, Information Systems, or a related field of study.",
    "sponsorship": "Students must be authorized to work in the U.S. without future visa sponsorship requirements."
   },
-  "read_at": 1797622488,
+  "read_at": 1797626088,
   "tech": "Data",
-  "title": "Data Analytics Intern- Summer 2027",
+  "title": "Data Analytics Intern",
   "us": true,
   "was": "unverified: no job description"
  },
@@ -448,6 +469,27 @@
   "title": "Software Developer Intern (Coming Soon!)",
   "us": false,
   "was": "match"
+ },
+ "oil dri corporation of america|application delivery intern": {
+  "company": "Oil-Dri Corporation of America",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Education: Currently enrolled in a degree program related to Information Technology, Computer Science, or a related field."
+  },
+  "read_at": 1797626088,
+  "tech": "Software",
+  "title": "Application Delivery Intern",
+  "us": true,
+  "was": "not an AI/ML, Data or Software role"
  },
  "samsung research america|summer intern speech research voice isolation": {
   "company": "Samsung Research America",
