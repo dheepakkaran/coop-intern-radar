@@ -125,6 +125,27 @@
   "us": true,
   "was": "needs review: degree"
  },
+ "lozier|enterprise analytics intern": {
+  "company": "Lozier",
+  "confidence": 85,
+  "jd_hash": null,
+  "labels": {
+   "citizenship": "not_required",
+   "cpt": "silent",
+   "degree": "ms_ok",
+   "grad": "not_stated",
+   "sponsorship": "silent"
+  },
+  "now": "match",
+  "quotes": {
+   "degree": "Education: Current enrollment or recent graduate in a related degree program."
+  },
+  "read_at": 1797558735,
+  "tech": "Data",
+  "title": "Enterprise Analytics Intern",
+  "us": true,
+  "was": "unverified: no job description"
+ },
  "motorola solutions|android platform software engineer intern": {
   "company": "Motorola Solutions",
   "confidence": 88,
