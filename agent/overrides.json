@@ -386,28 +386,6 @@
   "us": true,
   "was": "not an AI/ML, Data or Software role"
  },
- "elevance health|data analytics intern": {
-  "company": "Elevance Health",
-  "confidence": 90,
-  "jd_hash": null,
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "no_sponsorship"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently enrolled in an accredited undergrad or graduate degree program in Data Analytics, Business Analytics, Data Science, Statistics, Computer Science, Information Systems, or a related field of study.",
-   "sponsorship": "Students must be authorized to work in the U.S. without future visa sponsorship requirements."
-  },
-  "read_at": 1797626088,
-  "tech": "Data",
-  "title": "Data Analytics Intern",
-  "us": true,
-  "was": "unverified: no job description"
- },
  "epri|data science student employee intern multiple teams": {
   "company": "EPRI",
   "confidence": 90,
@@ -474,8 +452,8 @@
  },
  "learfield|partner intelligence intern": {
   "company": "Learfield",
-  "confidence": 88,
-  "jd_hash": null,
+  "confidence": 90,
+  "jd_hash": "3278f4bc756274b1",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -487,7 +465,7 @@
   "quotes": {
    "degree": "Currently pursuing a bachelor's or master's degree in data analytics, business analytics, information systems, statistics, computer science, sport management or a related field"
   },
-  "read_at": 1797622488,
+  "read_at": 1797642601,
   "tech": "Data",
   "title": "Partner Intelligence Intern",
   "us": true,
@@ -538,7 +516,7 @@
  "millerknoll|ai solutions engineering intern": {
   "company": "MillerKnoll",
   "confidence": 90,
-  "jd_hash": null,
+  "jd_hash": "08fffa7d7b1da662",
   "labels": {
    "citizenship": "not_required",
    "cpt": "silent",
@@ -550,33 +528,11 @@
   "quotes": {
    "degree": "Currently enrolled in a college or university program, such as computer science, data science, information systems, engineering, or a related field, and returning to school after the internship."
   },
-  "read_at": 1797627910,
+  "read_at": 1797642601,
   "tech": "AI/ML",
   "title": "AI Solutions Engineering Intern",
   "us": true,
-  "was": "unverified: no job description"
- },
- "motorola solutions|android platform software engineer intern": {
-  "company": "Motorola Solutions",
-  "confidence": 90,
-  "jd_hash": "bf354bfef708dc6a",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "welcome",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "cpt": "Must be a US Citizen, permanent resident or be an MS student with work authorization (F1 Visa on CPT accepted only for masters-level students)",
-   "degree": "Candidate must be pursuing a Bachelor's Degree or Master's Degree in one of the following degree programs : Computer Science, Software Engineering or Computer Engineering."
-  },
-  "read_at": 1797560535,
-  "tech": "Software",
-  "title": "Android Platform Software Engineer Intern",
-  "us": true,
-  "was": "needs review: citizenship"
+  "was": "needs review: degree"
  },
  "nuclear promise x|software developer intern coming soon": {
   "company": "Nuclear Promise X",
@@ -659,68 +615,5 @@
   "title": "Partner Intelligence Intern",
   "us": true,
   "was": "not an AI/ML, Data or Software role"
- },
- "sps commerce|software engineer intern": {
-  "company": "SPS Commerce",
-  "confidence": 90,
-  "jd_hash": "0a779b7f1629beb6",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Student pursuing a degree in Computer Science or related field"
-  },
-  "read_at": 1797556935,
-  "tech": "Software",
-  "title": "Software Engineer Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
- "university of phoenix|data engineer intern": {
-  "company": "University of Phoenix",
-  "confidence": 88,
-  "jd_hash": "5efb03986903b446",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a degree in a field related to focus of internship: Information Technology or Information System."
-  },
-  "read_at": 1797470835,
-  "tech": "Data",
-  "title": "Data Engineer Intern",
-  "us": true,
-  "was": "needs review: degree"
- },
- "velco|gis intern": {
-  "company": "VELCO",
-  "confidence": 93,
-  "jd_hash": "8153383f4c967f6a",
-  "labels": {
-   "citizenship": "not_required",
-   "cpt": "silent",
-   "degree": "ms_ok",
-   "grad": "not_stated",
-   "sponsorship": "silent"
-  },
-  "now": "match",
-  "quotes": {
-   "degree": "Currently pursuing a Bachelor's or Master's degree in Geographic Information Systems (GIS), Geography, Environmental Science, Engineering, Geospatial Technology, Information Technology, or a related field."
-  },
-  "read_at": 1797556935,
-  "tech": "Data",
-  "title": "GIS Intern",
-  "us": true,
-  "was": "needs review: sponsorship"
  }
 }
